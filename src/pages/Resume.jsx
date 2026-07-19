@@ -172,7 +172,7 @@ const Resume = ({ data }) => {
                   Work Experience
                 </h3>
                 <div className="space-y-6">
-                  {data.work?.slice(0, 3).map((job, idx) => (
+                  {data.work?.map((job, idx) => (
                     <div key={job.id} className={idx !== 0 ? 'pt-6 border-t border-void-200 dark:border-starlight-800/30' : ''}>
                       <div className="flex justify-between items-start mb-2">
                         <div className="flex items-start space-x-3">

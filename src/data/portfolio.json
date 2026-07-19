@@ -186,7 +186,7 @@
       "degree": "Post Graduation Program",
       "field": "GenAI, Agentic AI and ML Applications for Engineers",
       "startDate": "May 2025",
-      "endDate": "March 2026 (Expected)",
+      "endDate": "March 2026",
       "logo": "/education/iitr.jpeg",
       "website": "https://www.iitr.ac.in/",
       "gpa": "In Progress",
@@ -751,7 +751,7 @@
     "pdfUrl": "/Resume.pdf",
     "lastUpdated": "2024-01-10",
     "sections": {
-      "summary": "Lead Software Engineer with 5+ years of experience building scalable, secure, and AI-driven enterprise platforms across SaaS, cloud-native, and distributed systems. Proven expertise in Agentic AI, multi-agent architectures, backend and microservices development, and Kubernetes-based infrastructure. Strong background in designing secure authentication and authorization systems (SSO, OAuth, IdP/SP), building high-performance data pipelines, and developing robust third-party integrations. Experienced in forward-deployed engineering, collaborating directly with global customers to drive onboarding, data integrations, security integrations, and production adoption.",
+      "summary": "Senior Forward Deployed AI Engineer with 5+ years of experience building scalable, secure, and AI-driven enterprise platforms across SaaS, cloud-native, and distributed systems. Proven expertise in Agentic AI, multi-agent architectures, backend and microservices development, and Kubernetes-based infrastructure. Strong background in designing secure authentication and authorization systems (SSO, OAuth, IdP/SP), building high-performance data pipelines, and developing robust third-party integrations. Experienced in forward-deployed engineering, collaborating directly with global customers to drive onboarding, data integrations, security integrations, and production adoption. Adept at delivering reliable, privacy-compliant, and highly scalable systems in fast-paced, multi-tenant environments.",
       "highlights": [
         "Pioneered agentic AI features by integrating LLM-based intelligent agents into workflows, automating repetitive tasks and improving customer productivity through AI-driven automation",
         "Built Model Context Protocol (MCP) server to expose in-house APIs as tools for Multi-Agent systems, enabling sophisticated agent-to-agent communication and workflow orchestration",
