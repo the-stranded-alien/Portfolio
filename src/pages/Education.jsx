@@ -53,16 +53,16 @@ export default function Education({ data }) {
           const gpa = edu.gpa?.match(/[\d.]+/)?.[0];
           return (
             <article key={edu.id} className="card overflow-hidden !p-0" data-reveal="tilt">
-              <div className="flex flex-wrap items-center gap-3 border-b-[2.5px] border-line p-4 sm:gap-5 sm:p-8" style={{ background: `color-mix(in srgb, ${color} 85%, transparent)`, color: '#120d2b' }}>
-                {edu.logo && <img src={getAssetPath(edu.logo)} alt={`${edu.institution} logo`} loading="lazy" className="h-14 w-14 rounded-xl border-[2.5px] border-[#120d2b] bg-white object-contain p-1 sm:h-20 sm:w-20 sm:rounded-2xl sm:p-1.5" />}
+              <div className="flex flex-wrap items-center gap-4 border-b-[2.5px] border-line p-4 sm:gap-6 sm:p-8" style={{ background: `color-mix(in srgb, ${color} 85%, transparent)`, color: '#120d2b' }}>
+                {edu.logo && <img src={getAssetPath(edu.logo)} alt={`${edu.institution} logo`} loading="lazy" className="h-20 w-20 rounded-2xl border-[2.5px] border-[#120d2b] bg-white object-contain p-1.5 shadow-[3px_3px_0_#120d2b] sm:h-28 sm:w-28 sm:p-2 sm:shadow-[4px_4px_0_#120d2b]" />}
                 <div className="min-w-0 flex-1">
-                  <div className="mono inline-flex items-center gap-1.5 text-xs font-bold sm:text-sm"><Calendar size={14} /> {edu.startDate} — {edu.endDate}</div>
-                  <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">{edu.degree}</h2>
-                  <p className="text-[15px] font-bold leading-snug sm:text-lg">{edu.field}</p>
+                  <div className="mono inline-flex items-center gap-1.5 text-sm font-bold sm:text-base"><Calendar size={16} /> {edu.startDate} — {edu.endDate}</div>
+                  <h2 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-5xl">{edu.degree}</h2>
+                  <p className="mt-0.5 text-[17px] font-bold leading-snug sm:text-2xl">{edu.field}</p>
                   {edu.website ? (
-                    <a href={edu.website} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-1.5 font-semibold">{edu.institution} <LinkIcon size={14} /></a>
+                    <a href={edu.website} target="_blank" rel="noopener noreferrer" className="link-u mt-1 inline-flex items-center gap-1.5 text-base font-semibold sm:text-xl">{edu.institution} <LinkIcon size={16} /></a>
                   ) : (
-                    <span className="font-semibold">{edu.institution}</span>
+                    <span className="mt-1 inline-block text-base font-semibold sm:text-xl">{edu.institution}</span>
                   )}
                 </div>
                 {gpa && (

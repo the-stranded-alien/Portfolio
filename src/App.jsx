@@ -82,9 +82,25 @@ function Shell() {
 
   // Warm the other sections' chunks once the page is idle
   useEffect(() => {
-    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500));
-    const id = idle(() => Object.values(LOADERS).forEach((l) => l()));
-    return () => (window.cancelIdleCallback || clearTimeout)(id);
+    // Wait until the page has fully loaded so this never competes with first paint,
+    // and skip it on data-saver / 2G connections (sections then load on demand)
+    const conn = navigator.connection;
+    if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return undefined;
+    let timer;
+    let idleId;
+    const warm = () => {
+      timer = setTimeout(() => {
+        const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1));
+        idleId = idle(() => Object.values(LOADERS).forEach((l) => l()));
+      }, 1500);
+    };
+    if (document.readyState === 'complete') warm();
+    else window.addEventListener('load', warm, { once: true });
+    return () => {
+      window.removeEventListener('load', warm);
+      clearTimeout(timer);
+      if (idleId) (window.cancelIdleCallback || clearTimeout)(idleId);
+    };
   }, []);
 
   useEffect(() => {
