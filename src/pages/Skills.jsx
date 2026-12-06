@@ -86,7 +86,7 @@ function SkillRadar({ cats, active }) {
     });
   }, [active, cats]);
 
-  return <div ref={box} className="h-[380px] w-full sm:h-[460px]" role="img" aria-label={`Skill depth by area: ${cats.map(([n, c]) => `${n} ${c.rating ?? 5} of 5`).join(', ')}`} />;
+  return <div ref={box} className="h-[320px] w-full sm:h-[460px]" role="img" aria-label={`Skill depth by area: ${cats.map(([n, c]) => `${n} ${c.rating ?? 5} of 5`).join(', ')}`} />;
 }
 
 export default function Skills({ data }) {
@@ -116,45 +116,45 @@ export default function Skills({ data }) {
       <PageHeader title="Skills" lede={`${total} tools and techniques across ${cats.length} areas, rated honestly from 1 to 5.`} />
 
       <section className="wrap grid gap-8 pb-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-        <div className="card p-4 sm:p-6" data-reveal="pop">
+        <div className="card p-2 sm:p-6" data-reveal="pop">
           <p className="eyebrow px-2 pt-1">Depth map</p>
           <SkillRadar cats={cats} active={active} />
         </div>
         <div data-reveal="right">
-          <h2 className="display text-5xl uppercase sm:text-6xl">Backend at heart, <span className="prism-text">AI</span> in the loop.</h2>
-          <p className="mt-5 text-lg leading-relaxed text-ink-2">
+          <h2 className="display text-4xl uppercase sm:text-6xl">Backend at heart, <span className="prism-text">AI</span> in the loop.</h2>
+          <p className="mt-4 text-base leading-relaxed text-ink-2 sm:mt-5 sm:text-lg">
             Five years of distributed systems and APIs underneath; agents, MCP and RAG on top. Hover a card below to see where it sits on the map.
           </p>
         </div>
       </section>
 
       <section className="wrap pb-10">
-        <div className="grid gap-6 md:grid-cols-2" data-stagger="up" data-step="80">
+        <div className="grid gap-5 sm:gap-6 md:grid-cols-2" data-stagger="up" data-step="80">
           {cats.map(([name, c], i) => {
             const m = META[name] || { Icon: Star, color: 'var(--amber)', fg: '#120d2b' };
             const r = c.rating ?? 5;
             return (
-              <article key={name} className="card brutal-hover p-6" onPointerEnter={() => setActive(i)} onPointerLeave={() => setActive(null)}>
+              <article key={name} className="card brutal-hover p-4 sm:p-6" onPointerEnter={() => setActive(i)} onPointerLeave={() => setActive(null)}>
                 <div className="flex items-center gap-4">
-                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-[2.5px] border-line shadow-[3px_3px_0_var(--shadow-ink)]" style={{ background: m.color, color: m.fg }}>
-                    <m.Icon size={26} />
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-[2.5px] border-line shadow-[3px_3px_0_var(--shadow-ink)] sm:h-14 sm:w-14 sm:rounded-2xl" style={{ background: m.color, color: m.fg }}>
+                    <m.Icon size={22} />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-xl font-extrabold tracking-tight">{name}</h3>
+                    <h3 className="text-[17px] font-extrabold leading-tight tracking-tight sm:text-xl">{name}</h3>
                     <div className="mono text-xs font-bold text-ink-3">{c.items.length} skills</div>
                   </div>
                   <div className="flex items-end gap-1" data-meter aria-label={`Rated ${r} out of 5`} role="img">
                     {[1, 2, 3, 4, 5].map((k) => {
                       const fill = Math.max(0, Math.min(1, r - (k - 1)));
                       return (
-                        <span key={k} className="relative block w-3 origin-bottom overflow-hidden rounded-[3px] border-2 border-line bg-surface" style={{ height: 10 + k * 5 }}>
+                        <span key={k} className="relative block w-2.5 origin-bottom sm:w-3 overflow-hidden rounded-[3px] border-2 border-line bg-surface" style={{ height: 10 + k * 5 }}>
                           <span className="absolute inset-x-0 bottom-0" style={{ height: `${fill * 100}%`, background: m.color }} />
                         </span>
                       );
                     })}
                   </div>
                 </div>
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5 sm:gap-2">
                   {c.items.map((s) => <span key={s} className="chip">{s}</span>)}
                 </div>
               </article>

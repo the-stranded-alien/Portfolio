@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { TourProvider, useTour } from './contexts/TourContext';
 import Backdrop from './components/Backdrop';
@@ -15,14 +15,28 @@ import ClickSpark from './components/vendor/reactbits/ClickSpark';
 import { SECTIONS, sectionIndex } from './lib/sections';
 import { prefersReduced, useGlassPointer } from './lib/motion';
 import Home from './pages/Home';
-import About from './pages/About';
-import Work from './pages/Work';
-import Education from './pages/Education';
-import Skills from './pages/Skills';
-import Projects from './pages/Projects';
-import Certifications from './pages/Certifications';
-import Reading from './pages/Reading';
-import Resume from './pages/Resume';
+
+// Home ships in the main bundle; every other section is its own chunk,
+// prefetched when the browser is idle and awaited behind the route curtain.
+const LOADERS = {
+  '/about': () => import('./pages/About'),
+  '/work': () => import('./pages/Work'),
+  '/education': () => import('./pages/Education'),
+  '/skills': () => import('./pages/Skills'),
+  '/projects': () => import('./pages/Projects'),
+  '/certifications': () => import('./pages/Certifications'),
+  '/reading': () => import('./pages/Reading'),
+  '/resume': () => import('./pages/Resume'),
+};
+const loadPage = (path) => (LOADERS[path] ? LOADERS[path]() : Promise.resolve());
+const About = lazy(LOADERS['/about']);
+const Work = lazy(LOADERS['/work']);
+const Education = lazy(LOADERS['/education']);
+const Skills = lazy(LOADERS['/skills']);
+const Projects = lazy(LOADERS['/projects']);
+const Certifications = lazy(LOADERS['/certifications']);
+const Reading = lazy(LOADERS['/reading']);
+const Resume = lazy(LOADERS['/resume']);
 import data from './data/portfolio.json';
 
 function Shell() {
@@ -35,7 +49,7 @@ function Shell() {
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('motion-ok', !prefersReduced());
     // Real lens refraction only where backdrop-filter: url() works (Chromium)
-    const chromium = /Chrome\//.test(navigator.userAgent);
+    const chromium = /Chrome\//.test(navigator.userAgent) && !/Mobile|Android/.test(navigator.userAgent);
     document.documentElement.classList.toggle('liquid', chromium);
   }, []);
 
@@ -49,11 +63,29 @@ function Shell() {
       setShown(location);
       window.scrollTo(0, 0);
     };
-    if (prefersReduced() || !curtain.current) return swap();
-    const tl = curtain.current.play(SECTIONS[sectionIndex(location.pathname)], swap);
+    const ready = loadPage(location.pathname);
+    if (prefersReduced() || !curtain.current) {
+      ready.finally(swap);
+      return undefined;
+    }
+    // Hold the curtain closed until the next section's chunk has arrived
+    const tl = curtain.current.play(SECTIONS[sectionIndex(location.pathname)], (timeline) => {
+      timeline.pause();
+      ready.finally(() => {
+        swap();
+        requestAnimationFrame(() => timeline.play());
+      });
+    });
     return () => tl.complete();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location]);
+
+  // Warm the other sections' chunks once the page is idle
+  useEffect(() => {
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500));
+    const id = idle(() => Object.values(LOADERS).forEach((l) => l()));
+    return () => (window.cancelIdleCallback || clearTimeout)(id);
+  }, []);
 
   useEffect(() => {
     markVisited(shown.pathname);
@@ -74,6 +106,7 @@ function Shell() {
       <div className="relative flex min-h-screen flex-col">
         <Navbar personalData={data.personal} />
         <main id="main" className="relative z-10 flex-1" key={shown.pathname}>
+          <Suspense fallback={<div className="min-h-screen" />}>
           <Routes location={shown}>
             <Route path="/" element={<Home data={data} />} />
             <Route path="/about" element={<About data={data} />} />
@@ -86,6 +119,7 @@ function Shell() {
             <Route path="/resume" element={<Resume data={data} />} />
             <Route path="*" element={<Home data={data} />} />
           </Routes>
+          </Suspense>
           <NextSection />
         </main>
         <Footer key={`footer-${shown.pathname}`} personalData={data.personal} />

@@ -13,7 +13,9 @@ const VIEWS = [
 
 export default function Resume({ data }) {
   const { personal, resume } = data;
-  const [view, setView] = useState('document');
+  // Phone browsers can't render a PDF inside an iframe: open on Details there
+  const isPhone = typeof window !== 'undefined' && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+  const [view, setView] = useState(isPhone ? 'details' : 'document');
   const tabs = useRef(null);
   const knob = useRef(null);
   const body = useRef(null);
@@ -42,7 +44,7 @@ export default function Resume({ data }) {
           <div ref={tabs} className="glass relative inline-flex rounded-2xl border-[2.5px] border-line p-1.5 shadow-[4px_4px_0_var(--shadow-ink)]" role="tablist" aria-label="Resume view">
             <span ref={knob} className="absolute bottom-1.5 left-0 top-1.5 rounded-xl border-2 border-line bg-amber" aria-hidden="true" />
             {VIEWS.map(({ id, label, Icon }) => (
-              <button key={id} data-v={id} role="tab" aria-selected={view === id} onClick={() => setView(id)} className={`relative z-10 inline-flex items-center gap-2 rounded-xl px-4 py-2 font-bold transition-colors ${view === id ? 'text-[#120d2b]' : ''}`}>
+              <button key={id} data-v={id} role="tab" aria-selected={view === id} onClick={() => setView(id)} className={`relative z-10 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold sm:px-4 sm:text-base transition-colors ${view === id ? 'text-[#120d2b]' : ''}`}>
                 <Icon size={17} /> {label}
               </button>
             ))}
@@ -56,15 +58,22 @@ export default function Resume({ data }) {
       <section className="wrap pb-10" style={{ perspective: 1400 }}>
         <div ref={body} key={view}>
           {view === 'document' ? (
+            isPhone ? (
+              <div className="card flex flex-col items-center gap-4 p-7 text-center">
+                <p className="text-lg font-bold">Open the PDF in your phone's viewer</p>
+                <a href={pdf} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><Eye size={18} /> Open PDF</a>
+              </div>
+            ) : (
             <div className="card overflow-hidden !p-2 sm:!p-3">
               <iframe src={`${pdf}#toolbar=0&navpanes=0&zoom=page-width`} title={`${personal?.name} resume (PDF)`} className="block h-[120vh] min-h-[900px] w-full rounded-xl border-[2.5px] border-line bg-white" />
             </div>
+            )
           ) : (
             <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-              <div className="card-solid p-6 sm:p-8">
-                <h2 className="display text-4xl sm:text-5xl">{personal?.name}</h2>
+              <div className="card-solid p-5 sm:p-8">
+                <h2 className="display text-3xl sm:text-5xl">{personal?.name}</h2>
                 <p className="mt-2 text-lg font-bold text-accent-ink">{personal?.title}</p>
-                <p className="mono mt-2 text-sm text-ink-3">{[personal?.email, personal?.phone, personal?.location].filter(Boolean).join('  ·  ')}</p>
+                <p className="mono mt-2 break-words text-xs text-ink-3 sm:text-sm">{[personal?.email, personal?.phone, personal?.location].filter(Boolean).join('  ·  ')}</p>
                 {resume?.sections?.summary && (
                   <>
                     <h3 className="eyebrow mt-8">Summary</h3>

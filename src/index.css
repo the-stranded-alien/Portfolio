@@ -363,6 +363,16 @@ html.motion-ok [data-reveal] { opacity: 0; }
 /* Kokonut Flick Card: let our faces own the look */
 .flick-face { border: var(--bw) solid var(--line) !important; background: var(--surface) !important; color: var(--text-1) !important; }
 
+/* ── Phones: lighter effects, denser layout ─────────────────────────── */
+@media (max-width: 640px) {
+  :root { --glass-blur: 10px; --bw: 2px; --hard: 4px; --radius-lg: 18px; }
+  .grain { display: none; }
+  .chip { padding: 4px 9px; font-size: 12px; box-shadow: 1.5px 1.5px 0 var(--shadow-ink); }
+  .btn { height: 48px; padding: 0 18px; font-size: 14.5px; box-shadow: 4px 4px 0 var(--shadow-ink); }
+  .sticker { font-size: 11px; padding: 5px 10px; }
+  .eyebrow { font-size: 11px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
   html.motion-ok [data-reveal] { opacity: 1; }

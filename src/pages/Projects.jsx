@@ -44,10 +44,10 @@ function ProjectModal({ project, index, onClose }) {
             <Close size={18} />
           </button>
         </div>
-        <div className="p-6 sm:p-8">
+        <div className="p-5 sm:p-8">
           <span data-in className="sticker" style={{ background: st.background }}><st.Icon size={14} /> {project.status}</span>
-          <h2 id="pm-title" data-in className="display mt-4 text-4xl sm:text-5xl">{project.name}</h2>
-          <p data-in className="mt-5 text-[17px] leading-relaxed text-ink-2">{project.longDescription || project.description}</p>
+          <h2 id="pm-title" data-in className="display mt-4 text-3xl sm:text-5xl">{project.name}</h2>
+          <p data-in className="mt-4 text-[15px] leading-relaxed text-ink-2 sm:mt-5 sm:text-[17px]">{project.longDescription || project.description}</p>
           {project.highlights?.length > 0 && (
             <ul data-in className="mt-6 grid gap-3 sm:grid-cols-2">
               {project.highlights.map((h) => (
@@ -103,16 +103,16 @@ export default function Projects({ data }) {
       <PageHeader title="Projects" lede="Voice agents, multi-agent platforms, retrieval systems and microservices. Click any card to open it." />
 
       <section className="wrap pb-10">
-        <div ref={tabs} className="glass relative mb-10 inline-flex rounded-2xl border-[2.5px] border-line p-1.5 shadow-[4px_4px_0_var(--shadow-ink)]" role="tablist" aria-label="Filter projects" data-reveal="up">
+        <div ref={tabs} className="glass relative mb-8 inline-flex max-w-full overflow-x-auto rounded-2xl sm:mb-10 border-[2.5px] border-line p-1.5 shadow-[4px_4px_0_var(--shadow-ink)]" role="tablist" aria-label="Filter projects" data-reveal="up">
           <span ref={knob} className="absolute bottom-1.5 left-0 top-1.5 rounded-xl border-2 border-line bg-amber" aria-hidden="true" />
           {filters.map((f) => (
-            <button key={f} data-f={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)} className={`relative z-10 rounded-xl px-4 py-2 text-sm font-bold transition-colors ${filter === f ? 'text-[#120d2b]' : ''}`}>
+            <button key={f} data-f={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)} className={`relative z-10 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-bold sm:px-4 sm:text-sm transition-colors ${filter === f ? 'text-[#120d2b]' : ''}`}>
               {f} <span className="mono ml-1 text-xs opacity-70">{f === 'All' ? projects.length : projects.filter((p) => p.status === f).length}</span>
             </button>
           ))}
         </div>
 
-        <div ref={grid} className="grid gap-6 md:grid-cols-2 xl:grid-cols-3" data-stagger="up" data-step="70">
+        <div ref={grid} className="grid gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3" data-stagger="up" data-step="70">
           {shown.map((p) => {
             const i = projects.indexOf(p);
             const st = statusStyle(p.status);
@@ -130,20 +130,20 @@ export default function Projects({ data }) {
                     WebkitBackdropFilter: 'blur(16px) saturate(180%)',
                   }}
                 >
-                  <div className="flex items-center justify-between border-b-[2.5px] border-line px-5 py-3 text-[#120d2b]" style={{ background: FACETS[i % FACETS.length] }}>
-                    <span className="display text-3xl">{String(i + 1).padStart(2, '0')}</span>
+                  <div className="flex items-center justify-between border-b-[2.5px] border-line px-4 py-2.5 text-[#120d2b] sm:px-5 sm:py-3" style={{ background: FACETS[i % FACETS.length] }}>
+                    <span className="display text-2xl sm:text-3xl">{String(i + 1).padStart(2, '0')}</span>
                     <span className="sticker !py-1 !shadow-none" style={{ background: st.background === 'var(--teal)' ? '#fff' : st.background }}><st.Icon size={13} /> {p.status}</span>
                   </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="text-2xl font-extrabold leading-tight tracking-tight">{p.name}</h3>
-                    <p className="mt-3 leading-relaxed text-ink-2">{p.description}</p>
-                    <div className="mt-5 flex flex-wrap gap-1.5">
+                  <div className="flex flex-1 flex-col p-4 sm:p-5">
+                    <h3 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">{p.name}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-ink-2 sm:mt-3 sm:text-base">{p.description}</p>
+                    <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5">
                       {p.technologies?.slice(0, 5).map((t) => (
                         <span key={t} className="rounded-md border-2 border-line bg-surface px-2 py-0.5 text-xs font-bold">{t}</span>
                       ))}
                       {p.technologies?.length > 5 && <span className="rounded-md bg-violet px-2 py-0.5 text-xs font-bold text-white">+{p.technologies.length - 5}</span>}
                     </div>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-6 font-bold text-accent-ink">
+                    <span className="mt-auto inline-flex items-center gap-2 pt-4 text-[15px] font-bold text-accent-ink sm:pt-6 sm:text-base">
                       Open project <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-2" />
                     </span>
                   </div>

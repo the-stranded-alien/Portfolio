@@ -29,7 +29,7 @@ function Semesters({ subjects }) {
       </div>
       <ul ref={list} className="mt-4 grid gap-2 sm:grid-cols-2">
         {subjects[tab].map((s) => (
-          <li key={s} className="rounded-xl border-2 border-line bg-surface px-3.5 py-2.5 text-[15px] font-semibold shadow-[2px_2px_0_var(--shadow-ink)]">{s}</li>
+          <li key={s} className="rounded-xl border-2 border-line bg-surface px-3 py-2 text-sm font-semibold shadow-[2px_2px_0_var(--shadow-ink)] sm:px-3.5 sm:py-2.5 sm:text-[15px]">{s}</li>
         ))}
       </ul>
     </div>
@@ -47,18 +47,18 @@ export default function Education({ data }) {
     <div ref={root} className="page">
       <PageHeader title="Education" lede="A computer science base, a cloud computing master's, and a postgraduate program in GenAI and Agentic AI." />
 
-      <section className="wrap space-y-12 pb-10" style={{ perspective: 1400 }}>
+      <section className="wrap space-y-8 pb-10 sm:space-y-12" style={{ perspective: 1400 }}>
         {items.map((edu, i) => {
           const color = FACETS[i % FACETS.length];
           const gpa = edu.gpa?.match(/[\d.]+/)?.[0];
           return (
             <article key={edu.id} className="card overflow-hidden !p-0" data-reveal="tilt">
-              <div className="flex flex-wrap items-center gap-5 border-b-[2.5px] border-line p-6 sm:p-8" style={{ background: `color-mix(in srgb, ${color} 85%, transparent)`, color: '#120d2b' }}>
-                {edu.logo && <img src={getAssetPath(edu.logo)} alt={`${edu.institution} logo`} loading="lazy" className="h-20 w-20 rounded-2xl border-[2.5px] border-[#120d2b] bg-white object-contain p-1.5" />}
+              <div className="flex flex-wrap items-center gap-3 border-b-[2.5px] border-line p-4 sm:gap-5 sm:p-8" style={{ background: `color-mix(in srgb, ${color} 85%, transparent)`, color: '#120d2b' }}>
+                {edu.logo && <img src={getAssetPath(edu.logo)} alt={`${edu.institution} logo`} loading="lazy" className="h-14 w-14 rounded-xl border-[2.5px] border-[#120d2b] bg-white object-contain p-1 sm:h-20 sm:w-20 sm:rounded-2xl sm:p-1.5" />}
                 <div className="min-w-0 flex-1">
-                  <div className="mono inline-flex items-center gap-1.5 text-sm font-bold"><Calendar size={15} /> {edu.startDate} — {edu.endDate}</div>
-                  <h2 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">{edu.degree}</h2>
-                  <p className="text-lg font-bold">{edu.field}</p>
+                  <div className="mono inline-flex items-center gap-1.5 text-xs font-bold sm:text-sm"><Calendar size={14} /> {edu.startDate} — {edu.endDate}</div>
+                  <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">{edu.degree}</h2>
+                  <p className="text-[15px] font-bold leading-snug sm:text-lg">{edu.field}</p>
                   {edu.website ? (
                     <a href={edu.website} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-1.5 font-semibold">{edu.institution} <LinkIcon size={14} /></a>
                   ) : (
@@ -66,16 +66,16 @@ export default function Education({ data }) {
                   )}
                 </div>
                 {gpa && (
-                  <div className="rounded-2xl border-[2.5px] border-[#120d2b] bg-white px-5 py-3 text-center shadow-[4px_4px_0_#120d2b]">
-                    <div className="display text-5xl" data-count={gpa}>{gpa}</div>
+                  <div className="flex items-baseline gap-2 rounded-2xl border-[2.5px] border-[#120d2b] bg-white px-3 py-1.5 text-center shadow-[3px_3px_0_#120d2b] sm:block sm:px-5 sm:py-3 sm:shadow-[4px_4px_0_#120d2b]">
+                    <div className="display text-3xl sm:text-5xl" data-count={gpa}>{gpa}</div>
                     <div className="mono text-xs font-bold">CGPA / 10</div>
                   </div>
                 )}
               </div>
 
-              <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
+              <div className="grid gap-6 p-4 sm:gap-8 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
                 <div>
-                  <p className="text-[17px] leading-relaxed text-ink-2">{edu.description}</p>
+                  <p className="text-[15px] leading-relaxed text-ink-2 sm:text-[17px]">{edu.description}</p>
                   <Semesters subjects={edu.subjects} />
                 </div>
                 <div>
@@ -84,7 +84,7 @@ export default function Education({ data }) {
                       <p className="eyebrow">Focus areas</p>
                       <ul className="mt-3 space-y-2" data-stagger="left" data-step="60">
                         {edu.highlights.map((h) => (
-                          <li key={h} className="flex gap-2.5 font-medium"><Check size={18} className="mt-0.5 shrink-0 text-teal-ink" />{h}</li>
+                          <li key={h} className="flex gap-2.5 text-[15px] font-medium sm:text-base"><Check size={18} className="mt-0.5 shrink-0 text-teal-ink" />{h}</li>
                         ))}
                       </ul>
                     </>
@@ -92,7 +92,7 @@ export default function Education({ data }) {
                   {edu.otherSkills?.length > 0 && (
                     <>
                       <p className="eyebrow mt-6">Picked up along the way</p>
-                      <div className="mt-3 flex flex-wrap gap-2" data-stagger="pop" data-step="35">
+                      <div className="mt-3 flex flex-wrap gap-1.5 sm:gap-2" data-stagger="pop" data-step="35">
                         {edu.otherSkills.map((s) => <span key={s} className="chip">{s}</span>)}
                       </div>
                     </>

@@ -23,7 +23,7 @@ const Curtain = forwardRef(function Curtain(_, ref) {
       });
       tl.add(bars, { translateY: ['100%', '0%'], duration: 520, delay: stagger(45) })
         .add(el.querySelector('[data-title]'), { opacity: [0, 1], scale: [0.85, 1], rotate: [-4, -2], duration: 380, ease: 'outBack(2)' }, '-=220')
-        .call(onCovered)
+        .call(() => onCovered(tl))
         .add(el.querySelector('[data-title]'), { opacity: 0, y: -30, duration: 260, ease: 'inQuad' }, '+=220')
         .add(bars, { translateY: ['0%', '-100%'], duration: 560, delay: stagger(45) }, '-=120');
       return tl;

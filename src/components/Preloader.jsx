@@ -10,6 +10,19 @@ export default function Preloader({ name = 'Sahil Gupta' }) {
   const [gone, setGone] = useState(introDone);
   const root = useRef(null);
 
+  // Hand-off from the static HTML splash in index.html
+  useEffect(() => {
+    const splash = document.getElementById('splash');
+    if (!splash) return;
+    if (gone) {
+      splash.style.opacity = '0';
+      setTimeout(() => splash.remove(), 400);
+    } else {
+      splash.remove();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (gone) return undefined;
     if (prefersReduced()) {
@@ -21,6 +34,8 @@ export default function Preloader({ name = 'Sahil Gupta' }) {
     const el = root.current;
     const counter = el.querySelector('[data-counter]');
     const n = { v: 0 };
+    const quick = window.matchMedia('(max-width: 640px)').matches;
+    const t = quick ? 0.7 : 1;
     const tl = createTimeline({
       defaults: { ease: 'outExpo' },
       onComplete: () => {
@@ -28,12 +43,12 @@ export default function Preloader({ name = 'Sahil Gupta' }) {
         setGone(true);
       },
     });
-    tl.add(el.querySelectorAll('[data-char]'), { y: ['120%', '0%'], rotate: [18, 0], duration: 900, delay: stagger(45) })
-      .add(n, { v: 100, duration: 1300, ease: 'inOutQuart', onUpdate: () => (counter.textContent = String(Math.round(n.v)).padStart(3, '0')) }, 0)
-      .add(el.querySelector('[data-bar]'), { scaleX: [0, 1], duration: 1300, ease: 'inOutQuart' }, 0)
-      .add(el.querySelector('[data-content]'), { opacity: 0, y: -40, duration: 450, ease: 'inQuad' }, '+=150')
+    tl.add(el.querySelectorAll('[data-char]'), { y: ['120%', '0%'], rotate: [18, 0], duration: 750 * t, delay: stagger(35 * t) })
+      .add(n, { v: 100, duration: 1000 * t, ease: 'inOutQuart', onUpdate: () => (counter.textContent = String(Math.round(n.v)).padStart(3, '0')) }, 0)
+      .add(el.querySelector('[data-bar]'), { scaleX: [0, 1], duration: 1000 * t, ease: 'inOutQuart' }, 0)
+      .add(el.querySelector('[data-content]'), { opacity: 0, y: -40, duration: 350 * t, ease: 'inQuad' }, '+=100')
       .call(finishIntro)
-      .add(el.querySelectorAll('[data-panel]'), { translateY: ['0%', '-100%'], duration: 900, delay: stagger(70), ease: 'inOutQuart' }, '-=200');
+      .add(el.querySelectorAll('[data-panel]'), { translateY: ['0%', '-100%'], duration: 750 * t, delay: stagger(60 * t), ease: 'inOutQuart' }, '-=200');
     return () => {
       tl.revert();
       document.documentElement.style.overflow = '';

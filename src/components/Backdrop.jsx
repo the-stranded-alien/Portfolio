@@ -18,19 +18,19 @@ const KINDS = ['ring', 'square', 'plus', 'star', 'zigzag', 'triangle', 'dot'];
 
 // Fixed layout so the scene looks composed rather than random
 const SHAPES = [
-  { k: 'ring', x: 6, y: 18, s: 70, d: 0.25 },
-  { k: 'square', x: 88, y: 12, s: 54, d: 0.5 },
+  { k: 'ring', x: 6, y: 18, s: 70, d: 0.25, m: 1 },
+  { k: 'square', x: 88, y: 12, s: 54, d: 0.5, m: 1 },
   { k: 'plus', x: 46, y: 8, s: 38, d: 0.8 },
-  { k: 'star', x: 18, y: 72, s: 58, d: 0.4 },
+  { k: 'star', x: 18, y: 72, s: 58, d: 0.4, m: 1 },
   { k: 'zigzag', x: 72, y: 80, s: 90, d: 0.3 },
-  { k: 'triangle', x: 92, y: 52, s: 56, d: 0.65 },
+  { k: 'triangle', x: 92, y: 52, s: 56, d: 0.65, m: 1 },
   { k: 'dot', x: 32, y: 40, s: 22, d: 0.9 },
   { k: 'ring', x: 62, y: 34, s: 34, d: 0.75 },
-  { k: 'plus', x: 8, y: 50, s: 30, d: 0.55 },
+  { k: 'plus', x: 8, y: 50, s: 30, d: 0.55, m: 1 },
   { k: 'square', x: 52, y: 64, s: 30, d: 0.85 },
   { k: 'star', x: 80, y: 30, s: 30, d: 0.95 },
   { k: 'dot', x: 74, y: 6, s: 16, d: 0.6 },
-  { k: 'triangle', x: 26, y: 90, s: 36, d: 0.7 },
+  { k: 'triangle', x: 26, y: 90, s: 36, d: 0.7, m: 1 },
   { k: 'zigzag', x: 4, y: 92, s: 60, d: 0.45 },
 ];
 
@@ -54,7 +54,11 @@ function Shape({ k, s, fill }) {
   }
 }
 
+// Phones / touch: fewer, smaller, cheaper layers
+const isLite = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+
 export default function Backdrop() {
+  const lite = useRef(isLite()).current;
   const field = useRef(null);
   const shapes = useRef(null);
   const beam = useRef(null);
@@ -103,6 +107,10 @@ export default function Backdrop() {
     sweep.add(beam.current, { x: ['-60vw', '160vw'], duration: 2600, ease: 'inOutQuad' });
     cleanups.push(sweep);
 
+    if (lite) {
+      return () => cleanups.forEach((c) => c.revert());
+    }
+
     // Pointer leans the whole scene; each shape gets its own depth
     const lean = createAnimatable(field.current, { x: 1600, y: 1600, ease: 'outQuint' });
     const depthers = Array.from(items).map((el) => ({ el, d: Number(el.dataset.depth), a: createAnimatable(el, { x: 900, y: 900, ease: 'outQuart' }) }));
@@ -140,12 +148,12 @@ export default function Backdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       <div ref={field} className="absolute -inset-[10%]">
-        {BLOBS.map((b, i) => (
+        {(lite ? BLOBS.slice(0, 3) : BLOBS).map((b, i) => (
           <div
             key={i}
             data-blob
-            className="absolute rounded-full opacity-60 blur-[80px] dark:opacity-45 dim:opacity-30"
-            style={{ background: b.color, width: `${b.size}vw`, height: `${b.size}vw`, left: `${b.x}%`, top: `${b.y}%` }}
+            className={`absolute rounded-full opacity-60 dark:opacity-45 dim:opacity-30 ${lite ? 'blur-[48px]' : 'blur-[80px]'}`}
+            style={{ background: b.color, width: `${lite ? b.size * 1.6 : b.size}vw`, height: `${lite ? b.size * 1.6 : b.size}vw`, left: `${b.x}%`, top: `${b.y}%` }}
           />
         ))}
       </div>
@@ -158,19 +166,19 @@ export default function Backdrop() {
         />
       </div>
       <div ref={shapes} className="absolute inset-0">
-        {SHAPES.map((sh, i) => (
+        {SHAPES.map((sh, i) => (lite && !sh.m ? null : (
           <div
             key={i}
             data-shape
             data-depth={sh.d}
-            className="absolute opacity-70 dark:opacity-55 dim:opacity-45"
-            style={{ left: `${sh.x}%`, top: `${sh.y}%`, width: sh.s, height: sh.s }}
+            className={`absolute ${lite ? 'opacity-40 dark:opacity-35' : 'opacity-70 dark:opacity-55'} dim:opacity-35`}
+            style={{ left: `${sh.x}%`, top: `${sh.y}%`, width: lite ? sh.s * 0.6 : sh.s, height: lite ? sh.s * 0.6 : sh.s }}
           >
             <div className="flex h-full w-full items-center justify-center">
-              <Shape k={sh.k} s={sh.s} fill={FILLS[(i + KINDS.indexOf(sh.k)) % FILLS.length]} />
+              <Shape k={sh.k} s={lite ? sh.s * 0.6 : sh.s} fill={FILLS[(i + KINDS.indexOf(sh.k)) % FILLS.length]} />
             </div>
           </div>
-        ))}
+        )))}
       </div>
       <div className="grain" />
 

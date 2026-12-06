@@ -77,8 +77,8 @@ export default function ExploreTracker() {
             ))}
           </span>
           <span className="mono whitespace-nowrap text-left text-[11px] font-bold leading-tight">
-            {done ? 'TOUR COMPLETE' : 'EXPLORED'}
-            <br />
+            <span className="hidden sm:inline">{done ? 'TOUR COMPLETE' : 'EXPLORED'}</span>
+            <br className="hidden sm:inline" />
             <span className="text-base text-accent-ink">{count}/{total}</span>
           </span>
         </button>

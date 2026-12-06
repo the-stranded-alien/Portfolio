@@ -39,21 +39,21 @@ export default function About({ data }) {
       <PageHeader title="About me" lede="Engineer by trade, forward-deployed by choice. I sit with customers, then ship the systems they need." />
 
       <section className="wrap py-10" aria-label="Story">
-        <p ref={statement} className="max-w-5xl text-2xl font-bold leading-[1.35] tracking-tight sm:text-4xl sm:leading-[1.25]">
+        <p ref={statement} className="max-w-5xl text-[21px] font-bold leading-[1.35] tracking-tight sm:text-4xl sm:leading-[1.25]">
           {about.description}
         </p>
       </section>
 
-      <section className="wrap grid gap-6 py-16 lg:grid-cols-[1fr_380px]">
+      <section className="wrap grid gap-6 py-12 sm:py-16 lg:grid-cols-[1fr_380px]">
         <div>
-          <h2 className="display mb-8 text-5xl uppercase sm:text-6xl" data-reveal="left">Highlights</h2>
-          <ol className="space-y-5">
+          <h2 className="display mb-6 text-4xl uppercase sm:mb-8 sm:text-6xl" data-reveal="left">Highlights</h2>
+          <ol className="space-y-4 sm:space-y-5">
             {about.highlights?.map((h, i) => (
-              <li key={i} data-hl data-reveal={i % 2 ? 'right' : 'left'} className="card flex gap-5 p-5 sm:p-6">
-                <span data-num className="display grid h-14 w-14 shrink-0 place-items-center rounded-xl border-[2.5px] border-line text-2xl text-[#120d2b] shadow-[3px_3px_0_var(--shadow-ink)]" style={{ background: FACETS[i % FACETS.length] }}>
+              <li key={i} data-hl data-reveal={i % 2 ? 'right' : 'left'} className="card flex gap-3.5 p-4 sm:gap-5 sm:p-6">
+                <span data-num className="display grid h-10 w-10 shrink-0 place-items-center rounded-lg border-[2.5px] border-line text-lg sm:h-14 sm:w-14 sm:rounded-xl sm:text-2xl text-[#120d2b] shadow-[3px_3px_0_var(--shadow-ink)]" style={{ background: FACETS[i % FACETS.length] }}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <p className="self-center text-[17px] font-medium leading-relaxed text-ink-1">{h}</p>
+                <p className="self-center text-[15px] font-medium leading-relaxed text-ink-1 sm:text-[17px]">{h}</p>
               </li>
             ))}
           </ol>
