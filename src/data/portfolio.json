@@ -79,8 +79,12 @@
       "logo": "/work/gehealth.jpeg",
       "website": "https://www.gehealthcare.com/",
       "description": "Senior Forward Deployed AI Engineer working at the intersection of AI and healthcare technology, collaborating directly with enterprise customers to drive adoption and deployment of cutting-edge AI-powered solutions in clinical and operational workflows.",
-      "achievements": [],
-      "technologies": ["AI/ML", "Agentic AI", "Forward Deployed Engineering", "Healthcare Technology", "Enterprise AI", "AWS"]
+      "achievements": [
+        "Building AI applications and reusable AI components for clinical and operational workflows, taking them from prototype to production alongside enterprise customers.",
+        "Driving observability and evaluation for AI systems, instrumenting LLM pipelines with tracing and metrics and building eval suites to measure quality, reliability and regressions before release.",
+        "Enabling local inference with small language models (SLMs) to keep sensitive healthcare data on-premises while meeting latency and cost requirements."
+      ],
+      "technologies": ["AI/ML", "Agentic AI", "Forward Deployed Engineering", "Healthcare Technology", "Enterprise AI", "AI Observability", "LLM Evals", "Small Language Models (SLMs)", "Local Inference", "AWS"]
     },
     {
       "id": 1,
@@ -644,39 +648,30 @@
   "plannedCertifications": [
     {
       "id": 1,
-      "title": "AWS Certified AI Practitioner",
+      "title": "AWS Certified Solutions Architect – Associate",
       "institute": "Amazon Web Services",
-      "expectedDate": "Q2 2026",
-      "logo": "/certifications/awsgen.png",
-      "skills": ["AWS", "Generative AI", "Machine Learning", "AI Services", "Foundation Models"],
-      "registrationLink": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html?refid=1baaf775-293c-48b5-9cd2-e494d641d6d1"
-    },
-    {
-      "id": 2,
-      "title": "AWS Certified Solutions Architect Associate",
-      "institute": "Amazon Web Services",
-      "expectedDate": "Q3 2026",
-      "logo": "/certifications/awsarch.png",
+      "expectedDate": "Q4 2026",
+      "logo": "/certifications/awssaa.png",
       "skills": ["AWS", "Cloud Architecture", "Solutions Design", "Infrastructure"],
       "registrationLink": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
     },
     {
-      "id": 3,
-      "title": "AWS Certified Developer Associate",
+      "id": 2,
+      "title": "AWS Certified Machine Learning Engineer – Associate",
       "institute": "Amazon Web Services",
-      "expectedDate": "Q4 2026",
-      "logo": "/certifications/awsdev.png",
-      "skills": ["AWS", "Cloud Architecture", "Solutions Design", "Infrastructure"],
-      "registrationLink": "https://aws.amazon.com/certification/certified-developer-associate/"
+      "expectedDate": "Q1 2027",
+      "logo": "/certifications/awsml.png",
+      "skills": ["AWS", "Machine Learning", "SageMaker", "MLOps"],
+      "registrationLink": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
     },
     {
-      "id": 4,
-      "title": "Certified Kubernetes Application Developer (CKAD)",
-      "institute": "The Linux Foundation",
-      "expectedDate": "Q1 2027",
-      "logo": "/certifications/ckad.png",
-      "skills": ["Kubernetes", "Container Orchestration", "DevOps", "Cloud Native"],
-      "registrationLink": "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/"
+      "id": 3,
+      "title": "AWS Certified Generative AI Developer - Professional",
+      "institute": "Amazon Web Services",
+      "expectedDate": "Q2 2027",
+      "logo": "/certifications/awsgenaipro.png",
+      "skills": ["AWS", "Generative AI", "Amazon Bedrock", "Foundation Models"],
+      "registrationLink": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/"
     }
   ],
   "books": [

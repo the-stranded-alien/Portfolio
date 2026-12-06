@@ -1,284 +1,186 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon, Sparkles, SunDim, Maximize2, Minimize2 } from 'lucide-react';
+import { animate, createTimeline, stagger, utils } from 'animejs';
 import { useTheme } from '../contexts/ThemeContext';
+import { useTour } from '../contexts/TourContext';
+import { SECTIONS } from '../lib/sections';
+import { prefersReduced } from '../lib/motion';
+import { Close, ExitFullScreen, FullScreen, Menu, Moon, Sun, SunDim } from './icons';
 
-const Navbar = ({ personalData }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const location = useLocation();
+const THEME_BTNS = [
+  { id: 'light', label: 'Light theme', Icon: Sun },
+  { id: 'dim', label: 'Paper theme', Icon: SunDim },
+  { id: 'dark', label: 'Dark theme', Icon: Moon },
+];
+
+function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
+  const knob = useRef(null);
+  const idx = THEME_BTNS.findIndex((t) => t.id === theme);
+  useLayoutEffect(() => {
+    animate(knob.current, { x: idx * 34, duration: prefersReduced() ? 0 : 520, ease: 'outElastic(1, .7)' });
+  }, [idx]);
+  return (
+    <div className="glass relative flex rounded-xl border-[2.5px] border-line p-[3px] shadow-[3px_3px_0_var(--shadow-ink)]" role="radiogroup" aria-label="Colour theme">
+      <div ref={knob} className="absolute left-[3px] top-[3px] h-[34px] w-[34px] rounded-lg border-2 border-line bg-amber" aria-hidden="true" />
+      {THEME_BTNS.map(({ id, label, Icon }) => (
+        <button
+          key={id}
+          role="radio"
+          aria-checked={theme === id}
+          aria-label={label}
+          title={label}
+          onClick={() => setTheme(id)}
+          className={`relative z-10 grid h-[34px] w-[34px] place-items-center rounded-lg ${theme === id ? 'text-[#120d2b]' : 'text-ink-2'}`}
+        >
+          <Icon size={17} />
+        </button>
+      ))}
+    </div>
+  );
+}
 
-  const navItems = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Work', path: '/work' },
-    { name: 'Education', path: '/education' },
-    { name: 'Skills', path: '/skills' },
-    { name: 'Projects', path: '/projects' },
-    { name: 'Certifications', path: '/certifications' },
-    { name: 'Reading', path: '/reading' },
-    { name: 'Resume', path: '/resume' },
-  ];
+export default function Navbar({ personalData }) {
+  const location = useLocation();
+  const { visited } = useTour();
+  const [open, setOpen] = useState(false);
+  const [full, setFull] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const bar = useRef(null);
+  const links = useRef(null);
+  const pill = useRef(null);
+  const sheet = useRef(null);
 
+  // Entrance
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location]);
-
-  useEffect(() => {
-    const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
-    };
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
-  }, []);
-
-  const toggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen();
-    } else {
-      document.exitFullscreen();
+    if (prefersReduced()) return;
+    animate(bar.current, { y: [-120, 0], opacity: [0, 1], duration: 1100, delay: 200, ease: 'outExpo' });
+    if (links.current) {
+      animate(links.current.querySelectorAll('a'), { y: [-24, 0], opacity: [0, 1], duration: 800, delay: stagger(40, { start: 450 }), ease: 'outExpo' });
     }
-  };
+  }, []);
+
+  // Active pill slides (and squashes) to the current link
+  useLayoutEffect(() => {
+    if (!links.current || !pill.current) return;
+    const active = links.current.querySelector(`[data-path="${location.pathname}"]`);
+    if (!active) {
+      utils.set(pill.current, { opacity: 0 });
+      return;
+    }
+    const color = SECTIONS.find((s) => s.path === location.pathname)?.color;
+    animate(pill.current, {
+      x: active.offsetLeft,
+      width: active.offsetWidth,
+      opacity: 1,
+      backgroundColor: color,
+      scaleY: [0.6, 1],
+      duration: prefersReduced() ? 0 : 650,
+      ease: 'outElastic(1, .75)',
+    });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const onFs = () => setFull(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', onFs);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('fullscreenchange', onFs);
+    };
+  }, []);
+
+  useEffect(() => setOpen(false), [location.pathname]);
+
+  // Mobile sheet
+  useEffect(() => {
+    if (!open || !sheet.current) return undefined;
+    document.documentElement.style.overflow = 'hidden';
+    const reduce = prefersReduced();
+    const tl = createTimeline({ defaults: { ease: 'outExpo', duration: reduce ? 0 : 700 } });
+    tl.add(sheet.current, { clipPath: ['circle(0% at 100% 0%)', 'circle(150% at 100% 0%)'], duration: reduce ? 0 : 800, ease: 'inOutQuart' })
+      .add(sheet.current.querySelectorAll('[data-item]'), { x: [-80, 0], opacity: [0, 1], delay: stagger(45) }, '-=350');
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      tl.revert();
+    };
+  }, [open]);
+
+  const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
+  const initials = (personalData?.name || 'S G').split(' ').map((p) => p[0]).join('');
 
   return (
-    <motion.nav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled || isMobileMenuOpen
-          ? 'bg-white/80 dark:bg-void-950/90 backdrop-blur-xl border-b border-void-200 dark:border-starlight-800/30 shadow-xl dark:shadow-glow' 
-          : 'bg-white/80 dark:bg-void-950/90 backdrop-blur-xl lg:bg-transparent lg:backdrop-blur-none border-b border-void-200 dark:border-starlight-800/30 lg:border-b-0'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between gap-4">
-          {/* Logo */}
-          <Link to="/" className="group flex-shrink-0">
-            <motion.div 
-              className="flex items-center space-x-3"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <div className="relative">
-                <div className="w-12 h-12 bg-gradient-to-br from-cosmos-500 to-nebula-600 rounded-xl flex items-center justify-center font-display font-bold text-xl text-white shadow-lg group-hover:shadow-glow-lg transition-all duration-300 border border-cosmos-400/30">
-                  {'SG'}
-                </div>
-                <motion.div
-                  className="absolute -top-1 -right-1"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                >
-                  <Sparkles className="w-4 h-4 text-nebula-400" />
-                </motion.div>
-              </div>
-              <span className="text-xl font-display font-bold text-gradient hidden md:block">
-                {personalData?.name || 'Portfolio'}
-              </span>
-            </motion.div>
+    <>
+      <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
+        <nav
+          ref={bar}
+          aria-label="Main"
+          className={`glass glass-liquid mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl border-[2.5px] border-line px-3 py-2.5 transition-shadow duration-300 ${
+            scrolled ? 'shadow-[6px_6px_0_var(--shadow-ink)]' : 'shadow-[3px_3px_0_var(--shadow-ink)]'
+          }`}
+        >
+          <Link to="/" className="group flex items-center gap-3" aria-label="Home">
+            <span className="display grid h-11 w-11 place-items-center rounded-xl border-[2.5px] border-line bg-violet text-lg text-white shadow-[3px_3px_0_var(--shadow-ink)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+              {initials}
+            </span>
+            <span className="hidden text-[17px] font-extrabold tracking-tight sm:block">{personalData?.name}</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1 flex-shrink-0">
-            {navItems.map((item, index) => (
-              <motion.div
-                key={item.path}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="flex-shrink-0"
-              >
+          <div ref={links} className="relative hidden items-center xl:flex">
+            <div ref={pill} aria-hidden="true" className="absolute left-0 top-0 h-full rounded-lg border-2 border-line opacity-0" style={{ width: 0 }} />
+            {SECTIONS.map((s) => {
+              const active = location.pathname === s.path;
+              return (
                 <Link
-                  to={item.path}
-                  className={`nav-link px-3 py-2 rounded-lg text-sm whitespace-nowrap ${
-                    location.pathname === item.path ? 'active' : ''
-                  }`}
+                  key={s.path}
+                  to={s.path}
+                  data-path={s.path}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative z-10 rounded-lg px-3 py-2 text-[13.5px] font-bold transition-colors ${active ? 'text-[#120d2b]' : 'text-ink-2 hover:text-ink-1'}`}
                 >
-                  {item.name}
+                  {s.name}
+                  {visited.has(s.path) && !active && (
+                    <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-teal" aria-label="(visited)" />
+                  )}
                 </Link>
-              </motion.div>
-            ))}
+              );
+            })}
           </div>
 
-          {/* Theme Toggle & Mobile Menu */}
-          <div className="flex items-center space-x-3">
-            {/* Theme Toggle: Cool sliding toggle */}
-            <div className="relative flex items-center bg-void-100/80 dark:bg-void-800/80 backdrop-blur-sm rounded-xl p-1 border border-void-300/50 dark:border-starlight-700/50 shadow-lg dark:shadow-glow">
-              {/* Sliding indicator */}
-              <motion.div
-                className="absolute h-8 rounded-lg bg-gradient-to-r from-cosmos-500 to-nebula-500 shadow-glow z-0"
-                initial={false}
-                animate={{
-                  x: theme === 'light' ? 0 : theme === 'dim' ? 32 : 64,
-                  width: 32,
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 500,
-                  damping: 30,
-                }}
-              />
-              
-              {/* Theme buttons */}
-              <div className="relative z-10 flex items-center">
-                <motion.button
-                  onClick={() => setTheme('light')}
-                  className="relative flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-200"
-                  aria-label="Light theme"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <Sun className={`w-4 h-4 transition-colors duration-200 ${
-                    theme === 'light'
-                      ? 'text-white drop-shadow-lg'
-                      : 'text-void-500 dark:text-starlight-500 hover:text-cosmos-600 dark:hover:text-cosmos-400'
-                  }`} />
-                </motion.button>
-                
-                <motion.button
-                  onClick={() => setTheme('dim')}
-                  className="relative flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-200"
-                  aria-label="Dim theme"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <SunDim className={`w-4 h-4 transition-colors duration-200 ${
-                    theme === 'dim' 
-                      ? 'text-white drop-shadow-lg' 
-                      : 'text-void-500 dark:text-starlight-500 hover:text-cosmos-600 dark:hover:text-cosmos-400'
-                  }`} />
-                </motion.button>
-                
-                <motion.button
-                  onClick={() => setTheme('dark')}
-                  className="relative flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-200"
-                  aria-label="Dark theme"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <Moon className={`w-4 h-4 transition-colors duration-200 ${
-                    theme === 'dark'
-                      ? 'text-white drop-shadow-lg'
-                      : 'text-void-500 dark:text-starlight-500 hover:text-cosmos-600 dark:hover:text-cosmos-400'
-                  }`} />
-                </motion.button>
-              </div>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden theme-toggle"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {isMobileMenuOpen ? (
-                  <motion.div
-                    key="close"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <X className="w-6 h-6" />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="menu"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Menu className="w-6 h-6" />
-                  </motion.div>
-                )}
-              </AnimatePresence>
+          <div className="flex items-center gap-2">
+            <ThemeSwitch />
+            <button onClick={toggleFull} className="icon-btn hidden sm:inline-grid" aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen' : 'Full screen'}>
+              {full ? <ExitFullScreen size={17} /> : <FullScreen size={17} />}
             </button>
-
-            {/* Fullscreen Toggle */}
-            <motion.button
-              onClick={toggleFullscreen}
-              className="theme-toggle"
-              aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {isFullscreen ? (
-                  <motion.div
-                    key="minimize"
-                    initial={{ scale: 0.5, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.5, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Minimize2 className="w-3.5 h-3.5" />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="maximize"
-                    initial={{ scale: 0.5, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.5, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Maximize2 className="w-3.5 h-3.5" />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.button>
+            <button onClick={() => setOpen((o) => !o)} className="icon-btn xl:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+              {open ? <Close size={18} /> : <Menu size={18} />}
+            </button>
           </div>
+        </nav>
+      </header>
+
+      {open && (
+        <div ref={sheet} className="fixed inset-0 z-40 overflow-y-auto bg-violet pt-24 text-white" style={{ clipPath: 'circle(0% at 100% 0%)' }}>
+          <ul className="mx-auto flex max-w-xl flex-col gap-1 px-6 pb-10">
+            {SECTIONS.map((s) => (
+              <li key={s.path} data-item>
+                <Link to={s.path} className="group flex items-baseline gap-4 border-b-[3px] border-white/25 py-2.5">
+                  <span className="mono text-sm font-bold opacity-70">{s.num}</span>
+                  <span className={`display text-[11vw] uppercase leading-none transition-transform duration-300 group-hover:translate-x-3 sm:text-6xl ${location.pathname === s.path ? 'text-amber' : ''}`}>
+                    {s.name}
+                  </span>
+                  {visited.has(s.path) && <span className="ml-auto text-sm font-bold text-amber">✓</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="lg:hidden overflow-hidden w-full"
-            >
-              <div className="py-4 space-y-2 border-t border-void-200 dark:border-starlight-800/30 mt-4">
-                {navItems.map((item, index) => (
-                  <motion.div
-                    key={item.path}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                  >
-                    <Link
-                      to={item.path}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={`block px-4 py-3 rounded-xl transition-all duration-300 ${
-                        location.pathname === item.path
-                          ? 'bg-cosmos-500/10 dark:bg-cosmos-500/20 text-cosmos-600 dark:text-cosmos-400 border-l-4 border-cosmos-500 font-semibold'
-                          : 'text-void-600 dark:text-starlight-300 hover:bg-void-100 dark:hover:bg-void-800 hover:text-cosmos-600 dark:hover:text-cosmos-400'
-                      }`}
-                    >
-                      {item.name}
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.nav>
+      )}
+    </>
   );
-};
-
-export default Navbar;
+}

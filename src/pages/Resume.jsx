@@ -1,231 +1,120 @@
-import { motion } from 'framer-motion';
-import { useState } from 'react';
-import { Download, Eye, List } from 'lucide-react';
-import AnimatedBackground from '../components/AnimatedBackground';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { animate, stagger } from 'animejs';
+import PageHeader from '../components/PageHeader';
+import Magnet from '../components/vendor/reactbits/Magnet';
+import { useAnime, revealAll, prefersReduced } from '../lib/motion';
 import { getAssetPath } from '../utils/paths';
+import { Check, Download, Eye, List } from '../components/icons';
 
-const Resume = ({ data }) => {
+const VIEWS = [
+  { id: 'document', label: 'PDF view', Icon: Eye },
+  { id: 'details', label: 'Details', Icon: List },
+];
+
+export default function Resume({ data }) {
   const { personal, resume } = data;
-  const [viewMode, setViewMode] = useState('document'); // 'document' or 'details'
+  const [view, setView] = useState('document');
+  const tabs = useRef(null);
+  const knob = useRef(null);
+  const body = useRef(null);
+  const first = useRef(true);
+  // Served from /public; the file name is case-sensitive on GitHub Pages.
+  const pdf = getAssetPath(resume?.pdfUrl || '/Resume.pdf');
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-  };
+  const root = useAnime(({ root, reduce }) => revealAll(root, reduce));
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
+  useLayoutEffect(() => {
+    const btn = tabs.current?.querySelector(`[data-v="${view}"]`);
+    if (btn) animate(knob.current, { x: btn.offsetLeft, width: btn.offsetWidth, duration: prefersReduced() ? 0 : 600, ease: 'outElastic(1, .7)' });
+  }, [view]);
 
-  // Get the PDF path - use direct path since we're at root domain
-  // The PDF is in public folder, which Vite copies to dist root
-  // IMPORTANT: File is Resume.pdf (capital R) - case sensitive on GitHub Pages
-  const pdfPath = resume?.pdfUrl || '/Resume.pdf';
-  // For root deployment (base: '/'), the path should be exactly as specified
-  const resumeUrl = pdfPath.startsWith('/') ? pdfPath : `/${pdfPath}`;
-  
-  // Debug: log the actual URL being used
-  console.log('Resume PDF URL:', resumeUrl);
-  
-  const handleDownload = () => {
-    const link = document.createElement('a');
-    link.href = resumeUrl;
-    // Extract filename from URL or use default
-    const urlParts = resumeUrl.split('/');
-    const fileName = urlParts[urlParts.length - 1] || 
-      (personal?.name ? `${personal.name.replace(/\s+/g, '_')}_Resume.pdf` : 'Resume.pdf');
-    link.download = fileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (prefersReduced() || !body.current) return;
+    animate(body.current, { rotateX: [-25, 0], y: [60, 0], opacity: [0, 1], duration: 800, ease: 'outExpo' });
+    animate(body.current.querySelectorAll('[data-row]'), { x: [-30, 0], opacity: [0, 1], duration: 700, delay: stagger(50, { start: 150 }), ease: 'outExpo' });
+  }, [view]);
 
   return (
-    <div className="page-container nebula-bg cosmic-grid">
-      <div className="aurora"></div>
-      <AnimatedBackground />
-      <div className="content-wrapper pt-32">
-        <motion.div variants={containerVariants} initial="hidden" animate="visible">
-          <motion.h1 variants={itemVariants} className="section-title">
-            Resume
-          </motion.h1>
+    <div ref={root} className="page">
+      <PageHeader title="Resume" lede="Everything above, on one page. Read it here or take a copy.">
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div ref={tabs} className="glass relative inline-flex rounded-2xl border-[2.5px] border-line p-1.5 shadow-[4px_4px_0_var(--shadow-ink)]" role="tablist" aria-label="Resume view">
+            <span ref={knob} className="absolute bottom-1.5 left-0 top-1.5 rounded-xl border-2 border-line bg-amber" aria-hidden="true" />
+            {VIEWS.map(({ id, label, Icon }) => (
+              <button key={id} data-v={id} role="tab" aria-selected={view === id} onClick={() => setView(id)} className={`relative z-10 inline-flex items-center gap-2 rounded-xl px-4 py-2 font-bold transition-colors ${view === id ? 'text-[#120d2b]' : ''}`}>
+                <Icon size={17} /> {label}
+              </button>
+            ))}
+          </div>
+          <Magnet padding={40} magnetStrength={4}>
+            <a href={pdf} download className="btn btn-hot"><Download size={20} /> Download PDF</a>
+          </Magnet>
+        </div>
+      </PageHeader>
 
-          {/* View Toggle & Download */}
-          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-12">
-            <div className="inline-flex bg-void-100 dark:bg-void-800 rounded-xl p-1 border border-void-300 dark:border-starlight-700">
-              <button
-                onClick={() => setViewMode('document')}
-                className={`px-6 py-2.5 rounded-lg font-semibold transition-all duration-300 flex items-center space-x-2 ${
-                  viewMode === 'document'
-                    ? 'bg-gradient-to-r from-cosmos-600 to-nebula-600 text-white shadow-lg'
-                    : 'text-void-600 dark:text-starlight-400 hover:text-cosmos-600 dark:hover:text-cosmos-400'
-                }`}
-              >
-                <Eye className="w-4 h-4" />
-                <span>PDF View</span>
-              </button>
-              <button
-                onClick={() => setViewMode('details')}
-                className={`px-6 py-2.5 rounded-lg font-semibold transition-all duration-300 flex items-center space-x-2 ${
-                  viewMode === 'details'
-                    ? 'bg-gradient-to-r from-cosmos-600 to-nebula-600 text-white shadow-lg'
-                    : 'text-void-600 dark:text-starlight-400 hover:text-cosmos-600 dark:hover:text-cosmos-400'
-                }`}
-              >
-                <List className="w-4 h-4" />
-                <span>Details</span>
-              </button>
+      <section className="wrap pb-10" style={{ perspective: 1400 }}>
+        <div ref={body} key={view}>
+          {view === 'document' ? (
+            <div className="card overflow-hidden !p-2 sm:!p-3">
+              <iframe src={`${pdf}#toolbar=0&navpanes=0&zoom=page-width`} title={`${personal?.name} resume (PDF)`} className="block h-[120vh] min-h-[900px] w-full rounded-xl border-[2.5px] border-line bg-white" />
             </div>
-
-            <motion.button
-              onClick={handleDownload}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="btn-primary flex items-center space-x-2 shadow-glow-lg"
-            >
-              <Download className="w-5 h-5" />
-              <span>Download Resume (PDF)</span>
-            </motion.button>
-          </motion.div>
-
-          {/* PDF Viewer - Simple Display */}
-          {viewMode === 'document' && (
-            <motion.div
-              variants={itemVariants}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="flex justify-center p-6"
-            >
-              <div className="bg-white dark:bg-void-900 rounded-xl shadow-xl p-6 border-0 w-full max-w-7xl overflow-hidden">
-                <iframe
-                  src={`${resumeUrl}#toolbar=0&navpanes=0&scrollbar=0&zoom=page-width`}
-                  className="w-full border-0"
-                  style={{ 
-                    minHeight: '1000px',
-                    height: '120vh',
-                    display: 'block',
-                    width: '100%'
-                  }}
-                  title="Resume PDF"
-                />
-              </div>
-            </motion.div>
-          )}
-
-          {/* Details View */}
-          {viewMode === 'details' && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="max-w-4xl mx-auto space-y-6"
-            >
-              <div className="card">
-                <div className="text-center mb-6 pb-6 border-b border-void-200 dark:border-starlight-800/30">
-                  <h2 className="text-4xl font-display font-bold text-void-900 dark:text-starlight-50 mb-2">
-                    {personal?.name}
-                  </h2>
-                  <p className="text-xl text-gradient font-semibold mb-4">
-                    {personal?.title}
-                  </p>
-                  <div className="flex flex-wrap justify-center gap-4 text-void-600 dark:text-starlight-400 text-sm">
-                    {personal?.email && <span>{personal.email}</span>}
-                    {personal?.phone && <span>•</span>}
-                    {personal?.phone && <span>{personal.phone}</span>}
-                    {personal?.location && <span>•</span>}
-                    {personal?.location && <span>{personal.location}</span>}
-                  </div>
-                </div>
-
+          ) : (
+            <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+              <div className="card-solid p-6 sm:p-8">
+                <h2 className="display text-4xl sm:text-5xl">{personal?.name}</h2>
+                <p className="mt-2 text-lg font-bold text-accent-ink">{personal?.title}</p>
+                <p className="mono mt-2 text-sm text-ink-3">{[personal?.email, personal?.phone, personal?.location].filter(Boolean).join('  ·  ')}</p>
                 {resume?.sections?.summary && (
-                  <div className="mb-6">
-                    <h3 className="text-2xl font-display font-bold text-void-900 dark:text-starlight-50 mb-3">
-                      Professional Summary
-                    </h3>
-                    <p className="text-void-700 dark:text-starlight-300 leading-relaxed">
-                      {resume.sections.summary}
-                    </p>
-                  </div>
+                  <>
+                    <h3 className="eyebrow mt-8">Summary</h3>
+                    <p className="mt-2 leading-relaxed text-ink-2">{resume.sections.summary}</p>
+                  </>
                 )}
-
-                {resume?.sections?.highlights && (
-                  <div>
-                    <h3 className="text-2xl font-display font-bold text-void-900 dark:text-starlight-50 mb-3">
-                      Key Highlights
-                    </h3>
-                    <ul className="space-y-2">
-                      {resume.sections.highlights.map((highlight, idx) => (
-                        <li key={idx} className="flex items-start space-x-3">
-                          <div className="w-2 h-2 bg-gradient-to-r from-cosmos-500 to-nebula-500 rounded-full mt-2 flex-shrink-0 shadow-glow" />
-                          <span className="text-void-700 dark:text-starlight-300 leading-relaxed">{highlight}</span>
-                        </li>
+                {resume?.sections?.highlights?.length > 0 && (
+                  <>
+                    <h3 className="eyebrow mt-8">Highlights</h3>
+                    <ul className="mt-3 space-y-2.5">
+                      {resume.sections.highlights.map((h) => (
+                        <li key={h} data-row className="flex gap-2.5"><Check size={18} className="mt-0.5 shrink-0 text-teal-ink" /><span className="leading-relaxed">{h}</span></li>
                       ))}
                     </ul>
-                  </div>
+                  </>
                 )}
               </div>
-
-              <div className="card">
-                <h3 className="text-2xl font-display font-bold text-void-900 dark:text-starlight-50 mb-6">
-                  Work Experience
-                </h3>
-                <div className="space-y-6">
-                  {data.work?.map((job, idx) => (
-                    <div key={job.id} className={idx !== 0 ? 'pt-6 border-t border-void-200 dark:border-starlight-800/30' : ''}>
-                      <div className="flex justify-between items-start mb-2">
-                        <div className="flex items-start space-x-3">
-                          {job.logo && (
-                            <img 
-                              src={getAssetPath(job.logo)} 
-                              alt={`${job.company} logo`}
-                              className="w-12 h-12 object-contain flex-shrink-0 mt-1 bg-white dark:bg-white rounded-lg p-1"
-                            />
-                          )}
-                          <div>
-                            <h4 className="text-xl font-semibold text-void-900 dark:text-starlight-50">{job.position}</h4>
-                            <p className="text-gradient font-medium">{job.company}</p>
-                          </div>
-                        </div>
-                        <span className="text-sm text-void-600 dark:text-starlight-400 bg-cosmos-50 dark:bg-cosmos-950/30 px-3 py-1 rounded-full">
-                          {job.startDate} - {job.endDate}
-                        </span>
-                      </div>
-                      <p className="text-void-700 dark:text-starlight-300 mb-3">{job.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="card">
-                <h3 className="text-2xl font-display font-bold text-void-900 dark:text-starlight-50 mb-6">
-                  Education
-                </h3>
-                <div className="space-y-4">
-                  {data.education?.map((edu, idx) => (
-                    <div key={edu.id} className={idx !== 0 ? 'pt-4 border-t border-void-200 dark:border-starlight-800/30' : ''}>
-                      <div className="flex justify-between items-start mb-2">
+              <div className="space-y-6">
+                <div className="card p-6">
+                  <h3 className="eyebrow">Experience</h3>
+                  <ul className="mt-4 space-y-4">
+                    {data.work?.map((j) => (
+                      <li key={j.id} data-row className="flex items-start gap-3">
+                        {j.logo && <img src={getAssetPath(j.logo)} alt="" className="h-10 w-10 rounded-lg border-2 border-line bg-white object-contain p-0.5" />}
                         <div>
-                          <h4 className="text-xl font-semibold text-void-900 dark:text-starlight-50">
-                            {edu.degree} in {edu.field}
-                          </h4>
-                          <p className="text-gradient font-medium">{edu.institution}</p>
+                          <div className="font-extrabold leading-tight">{j.position}</div>
+                          <div className="text-sm font-semibold text-accent-ink">{j.company}</div>
+                          <div className="mono text-xs text-ink-3">{j.startDate} — {j.endDate}</div>
                         </div>
-                        <span className="text-sm text-void-600 dark:text-starlight-400 bg-cosmos-50 dark:bg-cosmos-950/30 px-3 py-1 rounded-full">
-                          {edu.startDate} - {edu.endDate}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="card p-6">
+                  <h3 className="eyebrow">Education</h3>
+                  <ul className="mt-4 space-y-4">
+                    {data.education?.map((e) => (
+                      <li key={e.id} data-row>
+                        <div className="font-extrabold leading-tight">{e.degree} · {e.field}</div>
+                        <div className="text-sm font-semibold text-accent-ink">{e.institution}</div>
+                        <div className="mono text-xs text-ink-3">{e.startDate} — {e.endDate}{e.gpa ? ` · ${e.gpa}` : ''}</div>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            </motion.div>
+            </div>
           )}
-        </motion.div>
-      </div>
+        </div>
+      </section>
     </div>
   );
-};
-
-export default Resume;
+}

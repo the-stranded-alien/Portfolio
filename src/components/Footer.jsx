@@ -1,111 +1,86 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Github, Linkedin, Twitter, Mail, Globe, Rocket } from 'lucide-react';
+import { SECTIONS } from '../lib/sections';
+import { useAnime, revealAll } from '../lib/motion';
+import { animate, onScroll, stagger } from 'animejs';
+import { Github, Globe, LinkedIn, Mail, ArrowUp } from './icons';
 
-const Footer = ({ personalData }) => {
+export default function Footer({ personalData }) {
+  const socials = [
+    { Icon: Github, url: personalData?.social?.github, label: 'GitHub' },
+    { Icon: LinkedIn, url: personalData?.social?.linkedin, label: 'LinkedIn' },
+    { Icon: Globe, url: personalData?.social?.website, label: 'Website' },
+  ].filter((s) => s.url);
 
-  const socialLinks = [
-    { icon: Github, url: personalData?.social?.github, label: 'GitHub', color: 'hover:text-white hover:bg-[#333]' },
-    { icon: Linkedin, url: personalData?.social?.linkedin, label: 'LinkedIn', color: 'hover:text-white hover:bg-[#0077b5]' },
-    { icon: Twitter, url: personalData?.social?.twitter, label: 'Twitter', color: 'hover:text-white hover:bg-[#1da1f2]' },
-    { icon: Globe, url: personalData?.social?.website, label: 'Website', color: 'hover:text-cosmos-600 dark:hover:text-cosmos-400' },
-  ];
+  const root = useAnime(({ root, reduce }) => {
+    revealAll(root, reduce);
+    if (reduce) return;
+    // Giant name rises letter by letter as the footer scrolls in (never clipped sideways)
+    animate(root.querySelectorAll('[data-bigname] > span'), {
+      y: ['70%', '0%'],
+      delay: stagger(40),
+      ease: 'linear',
+      autoplay: onScroll({ target: root, enter: 'bottom top', leave: 'bottom bottom', sync: 0.4 }),
+    });
+  });
 
   return (
-    <footer className="relative bg-void-50 dark:bg-void-900 border-t border-void-200 dark:border-starlight-800/30 overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute inset-0 opacity-10 dark:opacity-5">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-cosmos-500 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-nebula-500 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 pt-8 pb-2 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-          {/* About */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
-            <div className="flex items-center space-x-2 mb-3">
-              <div className="w-9 h-9 bg-gradient-to-br from-cosmos-500 to-nebula-600 rounded-lg flex items-center justify-center">
-                <Rocket className="w-4 h-4 text-white" />
-              </div>
-              <h3 className="text-lg font-display font-bold text-gradient">
-                {personalData?.name}
-              </h3>
-            </div>
-            <p className="text-void-600 dark:text-starlight-400 text-sm leading-relaxed">
-              {personalData?.tagline}
-            </p>
-          </motion.div>
-
-          {/* Quick Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-base font-display font-semibold mb-3 text-void-900 dark:text-starlight-100">
-              Quick Links
-            </h3>
-            <div className="grid grid-cols-2 gap-2">
-              {['Home', 'About', 'Work', 'Projects', 'Resume'].map((link) => (
-                <Link
-                  key={link}
-                  to={`/${link.toLowerCase() === 'home' ? '' : link.toLowerCase()}`}
-                  className="text-void-600 dark:text-starlight-400 hover:text-cosmos-600 dark:hover:text-cosmos-400 text-sm transition-colors duration-200"
-                >
-                  {link}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Connect */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-base font-display font-semibold mb-3 text-void-900 dark:text-starlight-100">
-              Connect
-            </h3>
-            <div className="flex flex-wrap gap-3 mb-3">
-              {socialLinks.map((social, index) => 
-                social.url && (
-                  <motion.a
-                    key={index}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className={`w-11 h-11 bg-void-100 dark:bg-void-800 rounded-xl flex items-center justify-center transition-all duration-300 border border-void-300 dark:border-starlight-700 ${social.color} group`}
-                    aria-label={social.label}
-                  >
-                    <social.icon className="w-5 h-5 text-void-600 dark:text-starlight-400 group-hover:text-current transition-colors" />
-                  </motion.a>
-                )
-              )}
-            </div>
+    <footer ref={root} className="relative z-10 overflow-hidden border-t-[3px] border-line bg-[#120d2b] text-[#f5f2ff]">
+      <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div data-reveal="up">
+          <p className="eyebrow !text-[#cfc6ff]">Let's build something</p>
+          <a href={`mailto:${personalData?.email}`} className="link-u mt-3 inline-block text-2xl font-extrabold tracking-tight sm:text-3xl">
+            {personalData?.email}
+          </a>
+          <p className="mt-4 max-w-sm text-[#cfc6ff]">{personalData?.tagline}</p>
+        </div>
+        <nav aria-label="Footer" data-reveal="up" data-delay="100">
+          <p className="eyebrow !text-[#cfc6ff]">Sections</p>
+          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5">
+            {SECTIONS.map((s) => (
+              <li key={s.path}>
+                <Link to={s.path} className="link-u font-semibold">{s.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div data-reveal="up" data-delay="200">
+          <p className="eyebrow !text-[#cfc6ff]">Elsewhere</p>
+          <div className="mt-3 flex gap-3">
+            {socials.map(({ Icon, url, label }) => (
+              <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
+                className="grid h-12 w-12 place-items-center rounded-xl border-[2.5px] border-[#f5f2ff] shadow-[4px_4px_0_var(--magenta)] transition-transform hover:-translate-y-1 hover:bg-[#f5f2ff] hover:text-[#120d2b]">
+                <Icon size={20} />
+              </a>
+            ))}
             {personalData?.email && (
-              <a 
-                href={`mailto:${personalData.email}`}
-                className="flex items-center space-x-2 text-void-600 dark:text-starlight-400 hover:text-cosmos-600 dark:hover:text-cosmos-400 transition-colors text-sm group"
-              >
-                <Mail className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                <span>{personalData.email}</span>
+              <a href={`mailto:${personalData.email}`} aria-label="Email" title="Email"
+                className="grid h-12 w-12 place-items-center rounded-xl border-[2.5px] border-[#f5f2ff] shadow-[4px_4px_0_var(--amber)] transition-transform hover:-translate-y-1 hover:bg-[#f5f2ff] hover:text-[#120d2b]">
+                <Mail size={20} />
               </a>
             )}
-          </motion.div>
+          </div>
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="mt-6 inline-flex items-center gap-2 font-semibold text-[#cfc6ff] hover:text-white">
+            <ArrowUp size={16} /> Back to top
+          </button>
         </div>
+      </div>
+      <div aria-hidden="true" className="select-none overflow-hidden px-[2vw] pb-4">
+        <div data-bigname className="display flex justify-center whitespace-nowrap text-[14.5vw] uppercase leading-[0.9]">
+          {(personalData?.name || '').split('').map((ch, i, arr) => (
+            <span
+              key={i}
+              className="prism-text inline-block"
+              style={{ whiteSpace: 'pre', backgroundSize: `${arr.length * 100}% 100%`, backgroundPosition: `${(i / Math.max(1, arr.length - 1)) * 100}% 0` }}
+            >
+              {ch}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="wrap mono flex flex-wrap justify-between gap-2 border-t-2 border-white/15 py-4 pb-24 text-xs text-[#cfc6ff] sm:pb-4">
+        <span>© {new Date().getFullYear()} {personalData?.name}</span>
+        <span>Built with React · anime.js · IconPark · React Bits · Kokonut UI</span>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

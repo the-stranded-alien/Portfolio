@@ -1,270 +1,259 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, Sparkles, Rocket, Zap, Code, Target } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import AnimatedBackground from '../components/AnimatedBackground';
+import { animate, createTimeline, stagger, utils } from 'animejs';
+import { useAnime, revealAll, countUp, scrambleTo, splitIn, prefersReduced } from '../lib/motion';
+import { useTour } from '../contexts/TourContext';
+import { SECTIONS } from '../lib/sections';
+import Magnet from '../components/vendor/reactbits/Magnet';
+import SpotlightCard from '../components/vendor/reactbits/SpotlightCard';
+import Marquee from '../components/Marquee';
+import { getAssetPath } from '../utils/paths';
+import {
+  ArrowRight, Book, Briefcase, Certificate, Code, Degree, Download, Pdf, Pin, Rocket, Sparkles, Terminal, User, Check,
+} from '../components/icons';
 
-const Home = ({ data }) => {
-  const { personal } = data;
-  const [currentWordIndex, setCurrentWordIndex] = useState(0);
-  
-  const buzzWords = personal?.buzzWords || [];
-  
+function RotatingWord({ words }) {
+  const el = useRef(null);
   useEffect(() => {
-    if (buzzWords.length > 0) {
-      const interval = setInterval(() => {
-        setCurrentWordIndex((prev) => (prev + 1) % buzzWords.length);
-      }, 2000);
-      return () => clearInterval(interval);
+    if (!words.length) return undefined;
+    let i = 0;
+    let stop = () => {};
+    const reduce = prefersReduced();
+    const id = setInterval(() => {
+      i = (i + 1) % words.length;
+      stop();
+      stop = scrambleTo(el.current, words[i], { duration: 650, reduce });
+    }, 2400);
+    return () => { clearInterval(id); stop(); };
+  }, [words]);
+  return (
+    <span className="relative inline-block rounded-lg border-[2.5px] border-line bg-amber px-3 py-1 text-[#120d2b] shadow-[4px_4px_0_var(--shadow-ink)]">
+      <span ref={el} className="mono font-bold" aria-live="polite">{words[0]}</span>
+    </span>
+  );
+}
+
+function AgentTerminal({ personal, work }) {
+  const lines = [
+    ['whoami', personal.name],
+    ['role', `${work?.[0]?.position} @ ${work?.[0]?.company}`],
+    ['focus --top 3', 'Agentic AI · Distributed Systems · Cloud'],
+    ['based', personal.location?.split(',')[0]],
+    ['status', 'shipping production AI'],
+  ];
+  const { introDone } = useTour();
+  const root = useAnime(({ root, reduce }) => {
+    const outs = root.querySelectorAll('[data-out]');
+    const cmds = root.querySelectorAll('[data-cmd]');
+    if (reduce || !introDone) {
+      cmds.forEach((c) => (c.textContent = c.dataset.text));
+      outs.forEach((o) => (o.textContent = o.dataset.text));
+      return;
     }
-  }, [buzzWords.length]);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { 
-        duration: 0.6,
-        ease: [0.16, 1, 0.3, 1]
-      }
-    },
-  };
-
-  const floatingVariants = {
-    animate: {
-      y: [0, -20, 0],
-      transition: {
-        duration: 3,
-        repeat: Infinity,
-        ease: "easeInOut"
-      }
-    }
-  };
+    cmds.forEach((c) => (c.textContent = ''));
+    outs.forEach((o) => (o.textContent = ''));
+    const tl = createTimeline({ delay: 1100 });
+    cmds.forEach((c, i) => {
+      const t = { n: 0 };
+      tl.add(t, { n: c.dataset.text.length, duration: c.dataset.text.length * 45, ease: 'linear', onUpdate: () => (c.textContent = c.dataset.text.slice(0, Math.round(t.n))) })
+        .call(() => (outs[i].textContent = outs[i].dataset.text))
+        .add(outs[i], { opacity: [0, 1], x: [-8, 0], duration: 300, ease: 'outQuad' })
+        .add({}, { duration: 140 });
+    });
+  }, [introDone]);
 
   return (
-    <div className="page-container nebula-bg cosmic-grid relative">
-      <div className="aurora"></div>
-      <AnimatedBackground />
-      
-      <div className="content-wrapper pt-32 pb-20">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="max-w-6xl mx-auto"
-        >
-          {/* Badge - only when explicitly shown */}
-          {personal?.showAvailableForOpportunities !== false && (
-            <motion.div variants={itemVariants} className="flex justify-center mb-8">
-              <motion.div 
-                className="inline-flex items-center space-x-2 px-5 py-2.5 bg-cosmos-500/10 dark:bg-cosmos-500/20 border border-cosmos-500/30 dark:border-cosmos-500/40 rounded-full backdrop-blur-sm"
-                whileHover={{ scale: 1.05 }}
-              >
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                >
-                  <Sparkles className="w-5 h-5 text-cosmos-500 dark:text-cosmos-400" />
-                </motion.div>
-                <span className="text-sm font-semibold text-cosmos-700 dark:text-cosmos-300 tracking-wide">
-                  Available for exciting opportunities
-                </span>
-              </motion.div>
-            </motion.div>
-          )}
-
-          {/* Main Heading with Cosmic Effect */}
-          <motion.div variants={itemVariants} className="text-center mb-6">
-            <motion.h1 
-              className="text-5xl md:text-7xl lg:text-8xl font-display font-bold mb-4"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <span className="block text-void-900 dark:text-starlight-50 mb-3">
-                Hi, I'm
-              </span>
-              <span className="block text-gradient glow-text relative">
-                {personal?.name || 'Your Name'}
-                <motion.div
-                  className="absolute -right-8 -top-8 hidden lg:block"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                >
-                  <Rocket className="w-16 h-16 text-nebula-400 opacity-50" />
-                </motion.div>
-              </span>
-            </motion.h1>
-          </motion.div>
-
-          {/* Subtitle with Animated Buzz Words */}
-          <motion.div 
-            variants={itemVariants}
-            className="text-center mb-8 max-w-4xl mx-auto"
-          >
-            {personal?.titleLines ? (
-              <div className="flex flex-col items-center gap-1 mb-4">
-                {personal.titleLines.map((line, i) => (
-                  <p key={i} className="text-xl md:text-2xl lg:text-3xl text-void-700 dark:text-starlight-300 font-display leading-relaxed">
-                    {line}
-                  </p>
-                ))}
-              </div>
-            ) : (
-              <p className="text-xl md:text-2xl lg:text-3xl text-void-700 dark:text-starlight-300 font-display mb-4 leading-relaxed">
-                {personal?.title || 'Your Professional Title'}
-              </p>
-            )}
-            
-            {buzzWords.length > 0 && (
-              <div className="flex items-center justify-center gap-3 flex-wrap mt-6">
-                <div className="h-8 md:h-10 flex items-center">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={currentWordIndex}
-                      initial={{ opacity: 0, y: 20, scale: 0.8 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -20, scale: 0.8 }}
-                      transition={{ duration: 0.5 }}
-                      className="text-xl md:text-2xl lg:text-3xl font-display font-bold text-gradient inline-block"
-                    >
-                      {buzzWords[currentWordIndex]}
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
-              </div>
-            )}
-          </motion.div>
-
-          {/* Bio */}
-          <motion.p 
-            variants={itemVariants}
-            className="text-lg text-void-600 dark:text-starlight-400 text-center max-w-3xl mx-auto mb-12 leading-relaxed"
-          >
-            {personal?.bio || 'Your professional bio goes here'}
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div 
-            variants={itemVariants}
-            className="flex flex-wrap justify-center gap-4 mb-20"
-          >
-            <Link to="/work">
-              <motion.button
-                whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(139, 92, 246, 0.4)" }}
-                whileTap={{ scale: 0.95 }}
-                className="btn-primary flex items-center space-x-2 group"
-              >
-                <span>View My Work</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </motion.button>
-            </Link>
-            
-            <Link to="/resume">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="btn-secondary flex items-center space-x-2"
-              >
-                <Download className="w-5 h-5" />
-                <span>Download Resume</span>
-              </motion.button>
-            </Link>
-          </motion.div>
-
-          {/* Floating Stat Cards */}
-          <motion.div 
-            variants={itemVariants}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-20"
-          >
-            <motion.div
-              variants={floatingVariants}
-              animate="animate"
-              whileHover={{ scale: 1.05, y: -10 }}
-              className="card-glow text-center group cursor-pointer"
-            >
-              <div className="flex justify-center mb-4">
-                <div className="w-[57.6px] h-[57.6px] bg-gradient-to-br from-cosmos-500 to-nebula-600 rounded-2xl flex items-center justify-center shadow-glow-lg group-hover:shadow-glow">
-                  <Zap className="w-[28.8px] h-[28.8px] text-white" />
-                </div>
-              </div>
-              <div className="text-[43.2px] font-display font-bold text-gradient mb-2">
-                5+
-              </div>
-              <div className="text-void-600 dark:text-starlight-400 font-medium">Years Experience</div>
-            </motion.div>
-
-            <motion.div
-              variants={floatingVariants}
-              animate="animate"
-              transition={{ delay: 0.2 }}
-              whileHover={{ scale: 1.05, y: -10 }}
-              className="card-glow text-center group cursor-pointer"
-            >
-              <div className="flex justify-center mb-4">
-                <div className="w-[57.6px] h-[57.6px] bg-gradient-to-br from-nebula-500 to-cosmos-600 rounded-2xl flex items-center justify-center shadow-glow-lg group-hover:shadow-glow">
-                  <Code className="w-[28.8px] h-[28.8px] text-white" />
-                </div>
-              </div>
-              <div className="text-[43.2px] font-display font-bold text-gradient mb-2">
-                10+
-              </div>
-              <div className="text-void-600 dark:text-starlight-400 font-medium">Projects & Certifications</div>
-            </motion.div>
-
-            <motion.div
-              variants={floatingVariants}
-              animate="animate"
-              transition={{ delay: 0.4 }}
-              whileHover={{ scale: 1.05, y: -10 }}
-              className="card-glow text-center group cursor-pointer"
-            >
-              <div className="flex justify-center mb-4">
-                <div className="w-[57.6px] h-[57.6px] bg-gradient-to-br from-cosmos-600 to-nebula-500 rounded-2xl flex items-center justify-center shadow-glow-lg group-hover:shadow-glow">
-                  <Sparkles className="w-[28.8px] h-[28.8px] text-white" />
-                </div>
-              </div>
-              <div className="text-[43.2px] font-display font-bold text-gradient mb-2">
-                50+
-              </div>
-              <div className="text-void-600 dark:text-starlight-400 font-medium">Skills Mastered</div>
-            </motion.div>
-
-            <motion.div
-              variants={floatingVariants}
-              animate="animate"
-              transition={{ delay: 0.6 }}
-              whileHover={{ scale: 1.05, y: -10 }}
-              className="card-glow text-center group cursor-pointer"
-            >
-              <div className="flex justify-center mb-4">
-                <div className="w-[57.6px] h-[57.6px] bg-gradient-to-br from-nebula-600 to-cosmos-500 rounded-2xl flex items-center justify-center shadow-glow-lg group-hover:shadow-glow">
-                  <Target className="w-[28.8px] h-[28.8px] text-white" />
-                </div>
-              </div>
-              <div className="text-[43.2px] font-display font-bold text-gradient mb-2">
-                500+
-              </div>
-              <div className="text-void-600 dark:text-starlight-400 font-medium">DSA Problems Solved</div>
-            </motion.div>
-          </motion.div>
-
-        </motion.div>
+    <div ref={root} className="card overflow-hidden !p-0" data-reveal="pop" data-delay="600">
+      <div className="flex items-center gap-2 border-b-[2.5px] border-line bg-[color-mix(in_srgb,var(--surface)_70%,transparent)] px-4 py-2.5">
+        <span className="h-3.5 w-3.5 rounded-full border-2 border-line bg-coral" />
+        <span className="h-3.5 w-3.5 rounded-full border-2 border-line bg-amber" />
+        <span className="h-3.5 w-3.5 rounded-full border-2 border-line bg-teal" />
+        <span className="mono ml-2 flex items-center gap-1.5 text-xs font-bold text-ink-2"><Terminal size={14} /> sahil@agent ~ zsh</span>
+      </div>
+      <div className="mono space-y-2.5 p-5 text-[13.5px] leading-relaxed sm:text-sm">
+        {lines.map(([cmd, out]) => (
+          <div key={cmd}>
+            <div><span className="font-bold text-magenta-ink">❯</span> <span data-cmd data-text={cmd} className="font-bold" /></div>
+            <div data-out data-text={`→ ${out}`} className="pl-4 text-ink-2" />
+          </div>
+        ))}
+        <div><span className="font-bold text-magenta-ink">❯</span> <span className="inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-[var(--text-1)]" /></div>
       </div>
     </div>
   );
-};
+}
 
-export default Home;
+const TOUR_ICONS = { '/about': User, '/work': Briefcase, '/education': Degree, '/skills': Sparkles, '/projects': Code, '/certifications': Certificate, '/reading': Book, '/resume': Pdf };
+
+export default function Home({ data }) {
+  const { personal, work = [] } = data;
+  const { introDone, visited } = useTour();
+  const first = useRef(null);
+  const last = useRef(null);
+  const [lineA, lineB] = personal.name.toUpperCase().split(' ');
+
+  const root = useAnime(({ root, reduce }) => {
+    revealAll(root, reduce);
+    root.querySelectorAll('[data-count]').forEach((el) => countUp(el, reduce));
+    if (!introDone) return;
+    splitIn(first.current, { delay: 100, step: 55, reduce });
+    splitIn(last.current, { delay: 350, step: 55, reduce });
+    if (reduce) return;
+    animate(root.querySelectorAll('[data-hero]'), { y: [40, 0], opacity: [0, 1], duration: 1000, delay: stagger(110, { start: 650 }), ease: 'outExpo' });
+    animate(root.querySelectorAll('[data-float]'), {
+      y: () => utils.random(-26, -12),
+      rotate: () => utils.random(-6, 6),
+      duration: () => utils.random(2600, 3600),
+      loop: true,
+      alternate: true,
+      ease: 'inOutSine',
+    });
+    animate(root.querySelectorAll('[data-sticker-in]'), { scale: [0, 1], rotate: [-40, 0], duration: 1100, delay: stagger(120, { start: 1200 }), ease: 'outElastic(1, .55)' });
+  }, [introDone]);
+
+  const stats = [
+    { n: '5', suffix: '+', label: 'Years shipping production software', bg: 'var(--violet)', fg: '#fff' },
+    { n: '25', suffix: '+', label: 'Enterprise SaaS integrations', bg: 'var(--amber)', fg: '#120d2b' },
+    { n: '40', suffix: '%', label: 'Infra cost saved on Kubernetes', bg: 'var(--teal)', fg: '#120d2b' },
+    { n: '10', suffix: '+', label: 'Engineers led & mentored', bg: 'var(--magenta)', fg: '#fff' },
+  ];
+
+  return (
+    <div ref={root} className="page">
+      {/* ── Hero ── */}
+      <section className="wrap grid min-h-[100svh] items-center gap-12 pb-16 pt-32 lg:grid-cols-[1.25fr_1fr] lg:pt-28">
+        <div className="relative">
+          <div data-hero className="mb-6 flex flex-wrap items-center gap-3">
+            <span className="sticker bg-teal"><Pin size={14} /> {personal.location?.split(',')[0]}</span>
+            {personal.showAvailableForOpportunities !== false && <span className="sticker bg-amber">Open to opportunities</span>}
+            <span className="eyebrow">Portfolio · {new Date().getFullYear()}</span>
+          </div>
+          <h1 className="display text-[22vw] uppercase leading-[0.82] sm:text-[9rem] lg:text-[9.5rem] xl:text-[11rem]">
+            <span ref={first} className="block" style={{ opacity: introDone ? undefined : 0 }}>{lineA}</span>
+            <span ref={last} className="block text-magenta" style={{ opacity: introDone ? undefined : 0 }}>{lineB}</span>
+          </h1>
+          <div data-hero className="mt-6 space-y-1 text-xl font-bold tracking-tight sm:text-2xl">
+            {(personal.titleLines || [personal.title]).map((t, i) => (
+              <div key={t} className={i === 0 ? 'text-ink-1' : 'text-ink-3'}>{t}</div>
+            ))}
+          </div>
+          <div data-hero className="mt-5 flex flex-wrap items-center gap-3 text-lg">
+            <span className="text-ink-2">Building with</span>
+            <RotatingWord words={personal.buzzWords || []} />
+          </div>
+          <p data-hero className="mt-6 max-w-xl text-lg leading-relaxed text-ink-2">{personal.tagline}.</p>
+          <div data-hero className="mt-8 flex flex-wrap gap-4">
+            <Magnet padding={50} magnetStrength={4}>
+              <Link to="/about" className="btn btn-primary">
+                <Rocket size={20} /> Take the tour <ArrowRight size={18} />
+              </Link>
+            </Magnet>
+            <Magnet padding={50} magnetStrength={4}>
+              <a href={getAssetPath(data.resume?.pdfUrl || '/Resume.pdf')} download className="btn btn-glass">
+                <Download size={20} /> Résumé
+              </a>
+            </Magnet>
+          </div>
+        </div>
+
+        <div className="relative">
+          <div data-float className="absolute -left-4 -top-10 z-20 hidden -rotate-6 sm:block">
+            <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-magenta !text-white">Agentic AI</span>
+          </div>
+          <div data-float className="absolute -right-3 top-1/2 z-20 hidden rotate-6 sm:block">
+            <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-amber">MCP · A2A</span>
+          </div>
+          <div data-float className="absolute -bottom-8 left-10 z-20 hidden -rotate-3 sm:block">
+            <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-cyan">K8s at scale</span>
+          </div>
+          <AgentTerminal personal={personal} work={work} />
+        </div>
+      </section>
+
+      {/* ── Ticker ── */}
+      <div className="relative -mx-4 py-6">
+        <Marquee items={personal.buzzWords || []} rotate={-2} bg="var(--violet)" color="#fff" />
+        <Marquee items={['Forward deployed', 'Multi-agent systems', 'SSO · OAuth · SAML', 'Data pipelines', 'Kubernetes', 'MCP servers']} reverse rotate={1.5} className="-mt-3" />
+      </div>
+
+      {/* ── Numbers ── */}
+      <section className="wrap py-16" aria-label="By the numbers">
+        <p className="eyebrow mb-6" data-reveal="up">By the numbers</p>
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" data-stagger="pop" data-step="90">
+          {stats.map((s) => (
+            <div key={s.label} className="brutal brutal-hover rounded-[22px] p-5 sm:p-7" style={{ background: s.bg, color: s.fg }}>
+              <div className="display text-6xl sm:text-7xl" data-count={s.n} data-suffix={s.suffix}>{s.n}{s.suffix}</div>
+              <div className="mt-3 text-sm font-bold leading-snug sm:text-base">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── The tour (bento) ── */}
+      <section className="wrap py-16" aria-labelledby="tour-h">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow" data-reveal="up">Eight rooms, one story</p>
+            <h2 id="tour-h" className="display mt-2 text-5xl uppercase sm:text-7xl" data-reveal="up" data-delay="80">Pick a door</h2>
+          </div>
+          <p className="max-w-sm text-ink-2" data-reveal="up" data-delay="160">Every section has its own scene. Visited ones get a tick, and the meter in the corner keeps score.</p>
+        </div>
+        <div className="grid grid-flow-row-dense auto-rows-[190px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger="tilt" data-step="80" style={{ perspective: 1200 }}>
+          {SECTIONS.slice(1).map((s, i) => {
+            const Icon = TOUR_ICONS[s.path];
+            const big = i === 0;
+            const wide = i === 4;
+            return (
+              <Link key={s.path} to={s.path} className={`group block ${big ? 'sm:col-span-2 lg:row-span-2' : ''} ${wide ? 'sm:col-span-2' : ''}`}>
+                <SpotlightCard
+                  theme="light"
+                  spotlightColor={s.hex}
+                  className="!h-full !rounded-[22px] !p-6 border-[2.5px] border-line transition-transform duration-200 group-hover:-translate-x-1 group-hover:-translate-y-1"
+                  style={{
+                    '--spotlight-card-surface': 'var(--glass-fill)',
+                    '--spotlight-card-shadow': '6px 6px 0 var(--shadow-ink)',
+                    '--spotlight-card-border': 'transparent',
+                    backdropFilter: 'blur(16px) saturate(180%)',
+                    WebkitBackdropFilter: 'blur(16px) saturate(180%)',
+                  }}
+                >
+                  <div className="flex h-full flex-col">
+                    <div className="flex items-start justify-between">
+                      <span className="grid h-14 w-14 place-items-center rounded-2xl border-[2.5px] border-line text-[#120d2b] shadow-[3px_3px_0_var(--shadow-ink)] transition-transform duration-500 group-hover:rotate-[-12deg] group-hover:scale-110" style={{ background: s.color }}>
+                        <Icon size={26} />
+                      </span>
+                      {visited.has(s.path) ? (
+                        <span className="sticker bg-teal !py-1"><Check size={14} /> seen</span>
+                      ) : (
+                        <span className="mono text-sm font-bold text-ink-3">{s.num}</span>
+                      )}
+                    </div>
+                    <div className="mt-auto">
+                      <div className={`display uppercase ${big ? 'text-5xl sm:text-6xl' : wide ? 'text-4xl' : 'text-3xl'}`}>{s.name}</div>
+                      <div className="mt-1 flex items-center gap-2 font-semibold text-ink-2">
+                        {s.blurb} <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-2" />
+                      </div>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ── Bio ── */}
+      <section className="wrap py-16">
+        <div className="card grid gap-8 p-7 sm:p-10 lg:grid-cols-[auto_1fr] lg:items-center" data-reveal="up">
+          {work[0]?.logo && (
+            <img src={getAssetPath(work[0].logo)} alt={`${work[0].company} logo`} className="h-24 w-24 rounded-2xl border-[2.5px] border-line bg-white object-contain p-2 shadow-[4px_4px_0_var(--shadow-ink)]" />
+          )}
+          <div>
+            <p className="eyebrow">Right now</p>
+            <p className="mt-2 text-xl font-semibold leading-relaxed sm:text-2xl">{personal.bio}</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

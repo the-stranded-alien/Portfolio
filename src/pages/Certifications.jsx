@@ -1,282 +1,165 @@
-import { motion } from 'framer-motion';
-import { Award, Calendar, User, Building2, ExternalLink, Github, Clock, Code, Target } from 'lucide-react';
-import AnimatedBackground from '../components/AnimatedBackground';
+import { useState } from 'react';
+import PageHeader from '../components/PageHeader';
+import CardFlip from '../components/vendor/kokonut/card-flip';
+import TiltedCard from '../components/vendor/reactbits/TiltedCard';
+import { useAnime, revealAll } from '../lib/motion';
 import { getAssetPath } from '../utils/paths';
+import { Calendar, Certificate, Github, Hourglass, Link as LinkIcon, Time } from '../components/icons';
 
-const Certifications = ({ data }) => {
-  const { certifications, plannedCertifications } = data;
+const FACETS = ['var(--violet)', 'var(--magenta)', 'var(--amber)', 'var(--teal)', 'var(--cyan)', 'var(--coral)'];
+const onDark = (c) => c === 'var(--violet)' || c === 'var(--magenta)';
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-  };
+const prettyDate = (d) => {
+  if (/^\d{4}-\d{2}$/.test(d || '')) {
+    const [y, m] = d.split('-');
+    return new Date(Number(y), Number(m) - 1).toLocaleString('en', { month: 'long', year: 'numeric' });
+  }
+  return d;
+};
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
-
+function Front({ cert, color }) {
   return (
-    <div className="page-container nebula-bg cosmic-grid">
-      <div className="aurora"></div>
-      <AnimatedBackground />
-      <div className="content-wrapper pt-32">
-        <motion.div variants={containerVariants} initial="hidden" animate="visible">
-          <motion.h1 variants={itemVariants} className="section-title">
-            Certifications & Courses
-          </motion.h1>
-
-          <motion.p variants={itemVariants} className="text-lg text-void-600 dark:text-starlight-400 text-center max-w-3xl mx-auto mb-12">
-            Featured certifications out of 20+ completed courses and certifications
-          </motion.p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {certifications?.map((cert, index) => (
-              <motion.div
-                key={cert.id}
-                variants={itemVariants}
-                whileHover={{ scale: 1.02, y: -5 }}
-                className="card group relative overflow-hidden flex flex-col"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-cosmos-500/5 to-nebula-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                <div className="relative flex flex-col flex-1">
-                  {/* Logo */}
-                  {cert.logo && (
-                    <div className="mb-4 w-full h-[40%] flex justify-center items-center">
-                      <div className="w-full h-full bg-white dark:bg-white rounded-xl flex items-center justify-center shadow-lg border border-void-200 dark:border-void-300 p-3">
-                        <img 
-                          src={getAssetPath(cert.logo)} 
-                          alt={`${cert.institute || cert.title} logo`}
-                          className="w-full h-full object-contain"
-                        />
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Title */}
-                  <h3 className="text-xl font-display font-bold text-void-900 dark:text-starlight-50 mb-2">
-                    {cert.title}
-                  </h3>
-
-                  {/* Subtitle */}
-                  {cert.subtitle && (
-                    <p className="text-sm text-gradient font-semibold mb-4">
-                      {cert.subtitle}
-                    </p>
-                  )}
-
-                  {/* Details */}
-                  <div className="space-y-2 mb-4">
-                    {cert.instructor && (
-                      <div className="flex items-center space-x-2 text-void-600 dark:text-starlight-400">
-                        <User className="w-4 h-4 text-cosmos-500 flex-shrink-0" />
-                        <span className="text-sm">{cert.instructor}</span>
-                      </div>
-                    )}
-
-                    {cert.institute && (
-                      <div className="flex items-center space-x-2 text-void-600 dark:text-starlight-400">
-                        <Building2 className="w-4 h-4 text-cosmos-500 flex-shrink-0" />
-                        <span className="text-sm">{cert.institute}</span>
-                      </div>
-                    )}
-
-                    <div className="flex items-center space-x-2 text-void-600 dark:text-starlight-400">
-                      <Calendar className="w-4 h-4 text-cosmos-500 flex-shrink-0" />
-                      <span className="text-sm">{cert.date}</span>
-                      {cert.duration && (
-                        <>
-                          <span className="text-void-400 dark:text-starlight-600">•</span>
-                          <div className="flex items-center space-x-1">
-                            <Clock className="w-3 h-3" />
-                            <span className="text-sm">{cert.duration}</span>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Skills */}
-                  {cert.skills && cert.skills.length > 0 && (
-                    <div className="mb-4">
-                      <div className="flex items-center space-x-2 mb-2">
-                        <Code className="w-4 h-4 text-cosmos-500 flex-shrink-0" />
-                        <span className="text-xs font-semibold text-void-700 dark:text-starlight-300">Skills</span>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {cert.skills.map((skill, idx) => (
-                          <span key={idx} className="text-xs px-2 py-1 bg-cosmos-50 dark:bg-cosmos-950/30 text-cosmos-700 dark:text-cosmos-300 rounded-md border border-cosmos-200 dark:border-cosmos-800/30">
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Links - Always at bottom */}
-                  <div className="flex flex-wrap gap-2 pt-4 border-t border-void-200 dark:border-starlight-800/30 mt-auto">
-                    {cert.certificateLink && (
-                      <a
-                        href={cert.certificateLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center space-x-1.5 px-3 py-1.5 bg-cosmos-50 dark:bg-cosmos-950/30 text-cosmos-700 dark:text-cosmos-300 rounded-lg border border-cosmos-200 dark:border-cosmos-800/30 hover:bg-cosmos-100 dark:hover:bg-cosmos-900/50 hover:border-cosmos-500/50 transition-all text-sm font-medium"
-                      >
-                        <Award className="w-4 h-4" />
-                        <span>Certificate</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-
-                    {cert.githubLink && (
-                      <a
-                        href={cert.githubLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center space-x-1.5 px-3 py-1.5 bg-void-100 dark:bg-void-800 text-void-700 dark:text-starlight-300 rounded-lg border border-void-200 dark:border-starlight-800/30 hover:bg-void-200 dark:hover:bg-void-700 transition-all text-sm font-medium"
-                      >
-                        <Github className="w-4 h-4" />
-                        <span>GitHub</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Planned Certifications Section */}
-          {plannedCertifications && plannedCertifications.length > 0 && (
-            <>
-              <motion.div variants={itemVariants} className="mt-16 mb-8">
-                <div className="flex items-center space-x-3 mb-4">
-                  <Target className="w-6 h-6 text-nebula-500" />
-                  <h2 className="text-3xl font-display font-bold text-void-900 dark:text-starlight-50">
-                    Planned Certifications
-                  </h2>
-                </div>
-                <p className="text-void-600 dark:text-starlight-400 text-sm">
-                  Upcoming certifications and courses I'm planning to complete
-                </p>
-              </motion.div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {plannedCertifications.map((cert, index) => (
-                  <motion.div
-                    key={cert.id || index}
-                    variants={itemVariants}
-                    whileHover={{ scale: 1.02, y: -5 }}
-                    className="card group relative overflow-hidden flex flex-col opacity-75"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-nebula-500/5 to-cosmos-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                    <div className="relative flex flex-col flex-1">
-                      {/* Logo */}
-                      {cert.logo && (
-                        <div className="mb-4 w-full h-[40%] flex justify-center items-center">
-                          <div className="w-full h-full bg-white dark:bg-white rounded-xl flex items-center justify-center shadow-lg border border-void-200 dark:border-void-300 p-3">
-                            <img 
-                              src={getAssetPath(cert.logo)} 
-                              alt={`${cert.institute || cert.title} logo`}
-                              className="w-full h-full object-contain"
-                            />
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Title */}
-                      <h3 className="text-xl font-display font-bold text-void-900 dark:text-starlight-50 mb-2">
-                        {cert.title}
-                      </h3>
-
-                      {/* Subtitle */}
-                      {cert.subtitle && (
-                        <p className="text-sm text-gradient font-semibold mb-4">
-                          {cert.subtitle}
-                        </p>
-                      )}
-
-                      {/* Details */}
-                      <div className="space-y-2 mb-4">
-                        {cert.instructor && (
-                          <div className="flex items-center space-x-2 text-void-600 dark:text-starlight-400">
-                            <User className="w-4 h-4 text-nebula-500 flex-shrink-0" />
-                            <span className="text-sm">{cert.instructor}</span>
-                          </div>
-                        )}
-
-                        {cert.institute && (
-                          <div className="flex items-center space-x-2 text-void-600 dark:text-starlight-400">
-                            <Building2 className="w-4 h-4 text-nebula-500 flex-shrink-0" />
-                            <span className="text-sm">{cert.institute}</span>
-                          </div>
-                        )}
-
-                        {cert.expectedDate && (
-                          <div className="flex items-center space-x-2 text-void-600 dark:text-starlight-400">
-                            <Calendar className="w-4 h-4 text-nebula-500 flex-shrink-0" />
-                            <span className="text-sm">Expected: {cert.expectedDate}</span>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Skills */}
-                      {cert.skills && cert.skills.length > 0 && (
-                        <div className="mb-4">
-                          <div className="flex items-center space-x-2 mb-2">
-                            <Code className="w-4 h-4 text-nebula-500 flex-shrink-0" />
-                            <span className="text-xs font-semibold text-void-700 dark:text-starlight-300">Skills</span>
-                          </div>
-                          <div className="flex flex-wrap gap-1.5">
-                            {cert.skills.map((skill, idx) => (
-                              <span key={idx} className="text-xs px-2 py-1 bg-nebula-50 dark:bg-nebula-950/30 text-nebula-700 dark:text-nebula-300 rounded-md border border-nebula-200 dark:border-nebula-800/30">
-                                {skill}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Links - Always at bottom */}
-                      <div className="flex flex-wrap gap-2 pt-4 border-t border-void-200 dark:border-starlight-800/30 mt-auto">
-                        {cert.courseLink && (
-                          <a
-                            href={cert.courseLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center space-x-1.5 px-3 py-1.5 bg-nebula-50 dark:bg-nebula-950/30 text-nebula-700 dark:text-nebula-300 rounded-lg border border-nebula-200 dark:border-nebula-800/30 hover:bg-nebula-100 dark:hover:bg-nebula-900/50 hover:border-nebula-500/50 transition-all text-sm font-medium"
-                          >
-                            <Target className="w-4 h-4" />
-                            <span>Course Link</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
-                        )}
-
-                        {cert.registrationLink && (
-                          <a
-                            href={cert.registrationLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center space-x-1.5 px-3 py-1.5 bg-void-100 dark:bg-void-800 text-void-700 dark:text-starlight-300 rounded-lg border border-void-200 dark:border-starlight-800/30 hover:bg-void-200 dark:hover:bg-void-700 transition-all text-sm font-medium"
-                          >
-                            <Award className="w-4 h-4" />
-                            <span>Register</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </>
-          )}
-        </motion.div>
+    <div className="flex h-full flex-col">
+      <div className="flex items-center justify-between border-b-[2.5px] border-line px-4 py-3" style={{ background: color, color: onDark(color) ? '#fff' : '#120d2b' }}>
+        <span className="mono text-xs font-bold tracking-[0.12em]">CERTIFIED</span>
+        <Certificate size={18} />
+      </div>
+      <div className="relative flex-1">
+        {cert.logo && <img src={getAssetPath(cert.logo)} alt="" loading="lazy" draggable={false} className="absolute inset-0 h-full w-full object-contain p-2" />}
+      </div>
+      <div className="border-t-[2.5px] border-dashed border-line p-4">
+        <h3 className="text-lg font-extrabold leading-tight tracking-tight">{cert.title}</h3>
+        <p className="mt-1 text-sm font-semibold text-ink-2">{[cert.instructor, cert.institute].filter(Boolean).join(' · ')}</p>
+        <div className="mono mt-3 flex items-center justify-between text-xs font-bold text-ink-3">
+          <span className="inline-flex items-center gap-1"><Calendar size={13} /> {prettyDate(cert.date)}</span>
+          <span className="inline-flex items-center gap-1"><Time size={13} /> {cert.duration}</span>
+        </div>
       </div>
     </div>
   );
-};
+}
 
-export default Certifications;
+// Planned exams: badge art; if the file isn't there yet, a typographic badge stands in.
+function Badge({ cert }) {
+  const [broken, setBroken] = useState(!cert.logo);
+  if (broken) {
+    const level = /professional/i.test(cert.title) ? 'Professional' : /associate/i.test(cert.title) ? 'Associate' : 'Certified';
+    const name = cert.title.replace(/^AWS Certified\s*/i, '').replace(/\s*[–-]?\s*(Associate|Professional)\s*$/i, '');
+    return (
+      <div className="absolute inset-0 grid place-items-center p-1">
+        <div className="grid aspect-square h-full max-w-full place-items-center rounded-[22px] border-[3px] border-line bg-[#232f3e] p-3 text-center text-white">
+          <div>
+            <div className="mono text-xs font-bold tracking-[0.2em] text-[#ff9900]">AWS CERTIFIED</div>
+            <div className="mt-1.5 text-base font-extrabold leading-tight">{name}</div>
+            <div className="mono mt-2 inline-block rounded-md bg-[#ff9900] px-2 py-0.5 text-xs font-bold text-[#232f3e]">{level.toUpperCase()}</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="absolute inset-0 overflow-hidden rounded-xl border-2 border-line bg-white">
+      <img src={getAssetPath(cert.logo)} alt={`${cert.title} badge`} onError={() => setBroken(true)} className="h-full w-full scale-[1.45] object-contain" draggable={false} />
+    </div>
+  );
+}
+
+function Back({ cert, color }) {
+  return (
+    <div className="flex h-full flex-col p-5" style={{ background: `color-mix(in srgb, ${color} 18%, var(--surface))` }}>
+      <p className="eyebrow">Skills covered</p>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {cert.skills?.map((s) => (
+          <span key={s} className="rounded-md border-2 border-line bg-surface px-2 py-0.5 text-xs font-bold">{s}</span>
+        ))}
+      </div>
+      <div className="mt-auto flex flex-col gap-2">
+        {cert.certificateLink && (
+          <a href={cert.certificateLink} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-primary w-full"><LinkIcon size={16} /> Certificate</a>
+        )}
+        {cert.githubLink && (
+          <a href={cert.githubLink} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-glass w-full"><Github size={16} /> Course code</a>
+        )}
+        {!cert.certificateLink && !cert.githubLink && <p className="text-sm text-ink-3">Completed {prettyDate(cert.date)}</p>}
+      </div>
+    </div>
+  );
+}
+
+export default function Certifications({ data }) {
+  const { certifications = [], plannedCertifications = [] } = data;
+  const root = useAnime(({ root, reduce }) => revealAll(root, reduce));
+
+  return (
+    <div ref={root} className="page">
+      <PageHeader title="Certifications" lede="Flick a card (drag, click, or press Enter) to see what it covered and where to verify it." />
+
+      <section className="wrap pb-16">
+        <div className="grid justify-items-center gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-stagger="tilt" data-step="80" style={{ perspective: 1200 }}>
+          {certifications.map((c, i) => {
+            const color = FACETS[i % FACETS.length];
+            return (
+              <div key={`${c.title}-${i}`} className="rounded-2xl shadow-[7px_7px_0_var(--shadow-ink)]">
+                <CardFlip
+                  label={c.title}
+                  className="!w-[264px] focus-visible:!ring-[var(--accent-ink)]"
+                  faceClassName="flick-face !rounded-2xl"
+                  front={<Front cert={c} color={color} />}
+                  back={<Back cert={c} color={color} />}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {plannedCertifications.length > 0 && (
+        <section className="wrap pb-10" aria-labelledby="next-h">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 id="next-h" className="display text-5xl uppercase sm:text-6xl" data-reveal="left">On deck</h2>
+            <span className="sticker bg-amber" data-reveal="pop"><Hourglass size={14} /> {plannedCertifications.length} in preparation</span>
+          </div>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-stagger="up" data-step="90">
+            {plannedCertifications.map((c, i) => (
+              <div key={c.id} className="flex flex-col items-center">
+                <TiltedCard
+                  containerHeight="290px"
+                  imageHeight="290px"
+                  imageWidth="100%"
+                  rotateAmplitude={14}
+                  scaleOnHover={1.06}
+                  radius={20}
+                  showTooltip={false}
+                  glare={0.6}
+                  shadow={0.4}
+                  intro={false}
+                  flipOnClick={false}
+                  className="w-full"
+                >
+                  <div className="glass absolute inset-0 flex flex-col rounded-[20px] border-[2.5px] border-line">
+                    <div className="mono flex items-center justify-between px-4 pt-4 text-xs font-bold text-ink-2">
+                      <span>NEXT · {String(i + 1).padStart(2, '0')}</span>
+                      <span className="rounded-md border-2 border-line bg-amber px-1.5 text-[#120d2b]">{c.expectedDate}</span>
+                    </div>
+                    <div className="relative mx-3 my-2 min-h-0 flex-1 overflow-hidden">
+                      <Badge cert={c} />
+                    </div>
+                    <div className="px-4 pb-4">
+                      <h3 className="font-extrabold leading-tight">{c.title}</h3>
+                      <p className="text-sm font-semibold text-ink-3">{c.institute}</p>
+                    </div>
+                  </div>
+                </TiltedCard>
+                {c.registrationLink && (
+                  <a href={c.registrationLink} target="_blank" rel="noopener noreferrer" className="link-u mt-4 inline-flex items-center gap-1.5 text-sm font-bold">
+                    About this exam <LinkIcon size={14} />
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

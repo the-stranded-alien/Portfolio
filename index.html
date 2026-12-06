@@ -17,6 +17,17 @@
     />
 
     <meta name="author" content="Sahil Gupta" />
+    <meta name="theme-color" content="#6a1bff" />
+    <script>
+      // Apply the saved theme before first paint (no flash)
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          if (t === 'dark' || t === 'dim') document.documentElement.classList.add(t);
+        } catch (e) {}
+      })();
+    </script>
 
     <title>
       Sahil Gupta | Senior Forward Deployed AI Engineer

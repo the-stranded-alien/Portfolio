@@ -1,151 +1,167 @@
-import { motion } from 'framer-motion';
-import { Code2, Database, Cloud, Cpu, Wrench, Sparkles, Zap, Brain, Languages, BarChart3, Star } from 'lucide-react';
-import AnimatedBackground from '../components/AnimatedBackground';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { animate, onScroll, stagger } from 'animejs';
+import PageHeader from '../components/PageHeader';
+import { useAnime, revealAll, prefersReduced } from '../lib/motion';
+import { useTheme } from '../contexts/ThemeContext';
+import { Brain, Chart, Cloud, Code, Cpu, Database, Server, Settings, Star } from '../components/icons';
 
-const Skills = ({ data }) => {
-  const { skills } = data;
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
-
-  const categoryIcons = {
-    'Generative AI & Agentic AI': Brain,
-    'Frontend Development': Code2,
-    'Backend Development': Cpu,
-    'Databases': Database,
-    'Cloud & DevOps': Cloud,
-    'Programming Languages': Languages,
-    'Tools & Other': Wrench,
-    'Data Science': BarChart3,
-  };
-
-  const getCategoryIcon = (category) => categoryIcons[category] || Code2;
-  const getCategoryColor = (index) => {
-    const colors = ['from-cosmos-500 to-nebula-600', 'from-nebula-500 to-cosmos-600', 'from-cosmos-600 to-nebula-500'];
-    return colors[index % colors.length];
-  };
-
-  return (
-    <div className="page-container nebula-bg cosmic-grid">
-      <div className="aurora"></div>
-      <AnimatedBackground />
-      <div className="content-wrapper pt-32">
-        <motion.div variants={containerVariants} initial="hidden" animate="visible">
-          <motion.h1 variants={itemVariants} className="section-title">
-            Skills & Technologies
-          </motion.h1>
-
-          <motion.p variants={itemVariants} className="text-lg text-void-600 dark:text-starlight-400 text-center max-w-3xl mx-auto mb-12">
-            A comprehensive skill-set built over years of hands-on experience with modern technologies, frameworks, and development practices.
-          </motion.p>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {skills && Object.entries(skills).map(([category, categoryData], index) => {
-              const Icon = getCategoryIcon(category);
-              // Handle both old format (array) and new format (object with rating and items)
-              const skillList = Array.isArray(categoryData) ? categoryData : (categoryData?.items || []);
-              const rating = Array.isArray(categoryData) ? 5 : (categoryData?.rating || 5);
-              
-              // Calculate stars to display
-              const fullStars = Math.floor(rating);
-              const hasHalfStar = rating % 1 !== 0;
-              const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
-              
-              return (
-                <motion.div
-                  key={category}
-                  variants={itemVariants}
-                  whileHover={{ y: -5 }}
-                  className="card group"
-                >
-                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-void-200 dark:border-starlight-800/30">
-                    <div className="flex items-center space-x-3">
-                      <div className={`w-14 h-14 bg-gradient-to-br ${getCategoryColor(index)} rounded-2xl flex items-center justify-center shadow-glow-lg group-hover:shadow-glow transition-all`}>
-                        <Icon className="w-7 h-7 text-white" />
-                      </div>
-                      <h2 className="text-2xl font-display font-bold text-void-900 dark:text-starlight-50">
-                        {category}
-                      </h2>
-                    </div>
-                    <div className="flex items-center space-x-1">
-                      {/* Full stars */}
-                      {[...Array(fullStars)].map((_, i) => (
-                        <Star
-                          key={`full-${i}`}
-                          className="w-4 h-4 text-cosmos-500 dark:text-cosmos-400 fill-cosmos-500 dark:fill-cosmos-400"
-                        />
-                      ))}
-                      {/* Half star */}
-                      {hasHalfStar && (
-                        <div className="relative w-4 h-4 inline-block">
-                          <Star className="w-4 h-4 text-cosmos-500 dark:text-cosmos-400 absolute top-0 left-0" />
-                          <div className="absolute top-0 left-0 overflow-hidden" style={{ width: '50%' }}>
-                            <Star className="w-4 h-4 text-cosmos-500 dark:text-cosmos-400 fill-cosmos-500 dark:fill-cosmos-400" />
-                          </div>
-                        </div>
-                      )}
-                      {/* Empty stars */}
-                      {[...Array(emptyStars)].map((_, i) => (
-                        <Star
-                          key={`empty-${i}`}
-                          className="w-4 h-4 text-cosmos-500 dark:text-cosmos-400"
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    {skillList?.map((skill, idx) => (
-                      <motion.div
-                        key={idx}
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.1 + idx * 0.03 }}
-                        whileHover={{ scale: 1.05, y: -2 }}
-                        className="px-4 py-3 bg-cosmos-50/50 dark:bg-cosmos-950/20 rounded-xl border border-cosmos-200 dark:border-cosmos-800/30 hover:border-cosmos-500/50 dark:hover:border-cosmos-500/50 transition-all cursor-pointer group/item relative overflow-hidden"
-                      >
-                        <div className="absolute inset-0 bg-gradient-to-r from-cosmos-500/0 via-cosmos-500/5 to-cosmos-500/0 opacity-0 group-hover/item:opacity-100 transition-opacity" />
-                        <div className="flex items-center justify-between relative z-10">
-                          <span className="text-void-700 dark:text-starlight-300 font-medium group-hover/item:text-cosmos-600 dark:group-hover/item:text-cosmos-400 transition-colors">
-                            {skill}
-                          </span>
-                          <Zap className="w-3 h-3 text-cosmos-500 dark:text-cosmos-400 opacity-0 group-hover/item:opacity-100 transition-opacity" />
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          <motion.div variants={itemVariants} className="mt-12 text-center">
-            <div className="inline-flex items-center space-x-4 px-8 py-5 bg-gradient-to-r from-cosmos-500/10 via-nebula-500/10 to-cosmos-500/10 rounded-2xl border border-cosmos-500/30 backdrop-blur-sm">
-              <Sparkles className="w-7 h-7 text-cosmos-500 dark:text-cosmos-400 animate-pulse" />
-              <div>
-                <div className="text-4xl font-display font-bold text-gradient">
-                  {Object.values(skills || {}).reduce((acc, categoryData) => {
-                    const skillList = Array.isArray(categoryData) ? categoryData : (categoryData?.items || []);
-                    return acc + (skillList?.length || 0);
-                  }, 0)}+
-                </div>
-                <div className="text-sm text-void-600 dark:text-starlight-400 font-medium">
-                  Technologies Mastered
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      </div>
-    </div>
-  );
+const META = {
+  'Generative AI & Agentic AI': { Icon: Brain, color: 'var(--violet)', fg: '#fff' },
+  'Backend Development': { Icon: Server, color: 'var(--magenta)', fg: '#fff' },
+  Databases: { Icon: Database, color: 'var(--amber)', fg: '#120d2b' },
+  'Cloud & DevOps': { Icon: Cloud, color: 'var(--teal)', fg: '#120d2b' },
+  'Programming Languages': { Icon: Code, color: 'var(--cyan)', fg: '#120d2b' },
+  'Tools & Other': { Icon: Settings, color: 'var(--coral)', fg: '#120d2b' },
+  'Frontend Development': { Icon: Cpu, color: 'var(--violet)', fg: '#fff' },
+  'Data Science': { Icon: Chart, color: 'var(--magenta)', fg: '#fff' },
 };
 
-export default Skills;
+const label = (name) => name.replace(' & ', ' &\n').replace(' Development', '\nDev');
+
+function SkillRadar({ cats, active }) {
+  const box = useRef(null);
+  const chart = useRef(null);
+  const lib = useRef(null);
+  const { theme } = useTheme();
+
+  useEffect(() => {
+    let alive = true;
+    let ro;
+    import('../lib/echarts').then((mod) => {
+      if (!alive || !box.current) return;
+      lib.current = mod;
+      const echarts = mod.default;
+      const t = mod.tokens();
+      chart.current?.dispose();
+      const c = echarts.init(box.current, null, { renderer: 'svg' });
+      chart.current = c;
+      c.setOption({
+        aria: { enabled: true, decal: { show: false } },
+        animationDuration: prefersReduced() ? 0 : 1600,
+        animationEasing: 'elasticOut',
+        tooltip: { trigger: 'item', backgroundColor: t.surface, borderColor: t.line, borderWidth: 2, textStyle: { color: t.text1, fontFamily: t.font } },
+        radar: {
+          indicator: cats.map(([name]) => ({ name: label(name), max: 5 })),
+          radius: '64%',
+          splitNumber: 5,
+          axisName: { color: t.text1, fontFamily: t.font, fontWeight: 700, fontSize: 12, lineHeight: 15 },
+          splitLine: { lineStyle: { color: t.text3, opacity: 0.35, width: 1.5 } },
+          splitArea: { show: false },
+          axisLine: { lineStyle: { color: t.text3, opacity: 0.35 } },
+        },
+        series: [{
+          type: 'radar',
+          name: 'Self-rated depth (out of 5)',
+          symbol: 'rect',
+          symbolSize: 10,
+          lineStyle: { width: 3.5, color: t.line },
+          itemStyle: { color: t.amber, borderColor: t.line, borderWidth: 2.5 },
+          areaStyle: { color: t.violet, opacity: 0.55 },
+          data: [{ value: cats.map(([, c]) => c.rating ?? 5), name: 'Depth' }],
+        }],
+      });
+      ro = new ResizeObserver(() => c.resize());
+      ro.observe(box.current);
+    });
+    return () => {
+      alive = false;
+      ro?.disconnect();
+      chart.current?.dispose();
+      chart.current = null;
+    };
+  }, [cats, theme]);
+
+  useEffect(() => {
+    const c = chart.current;
+    if (!c) return;
+    const t = lib.current.tokens();
+    const hot = active == null ? null : label(cats[active][0]);
+    c.setOption({
+      radar: {
+        axisName: {
+          formatter: (n) => (n === hot ? `{hl|${n}}` : n),
+          rich: { hl: { backgroundColor: t.amber, color: '#120d2b', borderColor: t.line, borderWidth: 2, borderRadius: 5, padding: [4, 6], fontWeight: 800, fontSize: 12, lineHeight: 15 } },
+        },
+      },
+    });
+  }, [active, cats]);
+
+  return <div ref={box} className="h-[380px] w-full sm:h-[460px]" role="img" aria-label={`Skill depth by area: ${cats.map(([n, c]) => `${n} ${c.rating ?? 5} of 5`).join(', ')}`} />;
+}
+
+export default function Skills({ data }) {
+  const cats = useMemo(
+    () => Object.entries(data.skills || {}).map(([k, v]) => [k, Array.isArray(v) ? { rating: 5, items: v } : v]),
+    [data.skills]
+  );
+  const [active, setActive] = useState(null);
+  const total = cats.reduce((n, [, c]) => n + c.items.length, 0);
+
+  const root = useAnime(({ root, reduce }) => {
+    revealAll(root, reduce);
+    if (reduce) return;
+    root.querySelectorAll('[data-meter]').forEach((m) => {
+      animate(m.children, {
+        scaleY: [0, 1],
+        delay: stagger(70),
+        duration: 700,
+        ease: 'outElastic(1, .6)',
+        autoplay: onScroll({ target: m, enter: 'bottom-=40 top', repeat: false }),
+      });
+    });
+  });
+
+  return (
+    <div ref={root} className="page">
+      <PageHeader title="Skills" lede={`${total} tools and techniques across ${cats.length} areas, rated honestly from 1 to 5.`} />
+
+      <section className="wrap grid gap-8 pb-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+        <div className="card p-4 sm:p-6" data-reveal="pop">
+          <p className="eyebrow px-2 pt-1">Depth map</p>
+          <SkillRadar cats={cats} active={active} />
+        </div>
+        <div data-reveal="right">
+          <h2 className="display text-5xl uppercase sm:text-6xl">Backend at heart, <span className="prism-text">AI</span> in the loop.</h2>
+          <p className="mt-5 text-lg leading-relaxed text-ink-2">
+            Five years of distributed systems and APIs underneath; agents, MCP and RAG on top. Hover a card below to see where it sits on the map.
+          </p>
+        </div>
+      </section>
+
+      <section className="wrap pb-10">
+        <div className="grid gap-6 md:grid-cols-2" data-stagger="up" data-step="80">
+          {cats.map(([name, c], i) => {
+            const m = META[name] || { Icon: Star, color: 'var(--amber)', fg: '#120d2b' };
+            const r = c.rating ?? 5;
+            return (
+              <article key={name} className="card brutal-hover p-6" onPointerEnter={() => setActive(i)} onPointerLeave={() => setActive(null)}>
+                <div className="flex items-center gap-4">
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-[2.5px] border-line shadow-[3px_3px_0_var(--shadow-ink)]" style={{ background: m.color, color: m.fg }}>
+                    <m.Icon size={26} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-xl font-extrabold tracking-tight">{name}</h3>
+                    <div className="mono text-xs font-bold text-ink-3">{c.items.length} skills</div>
+                  </div>
+                  <div className="flex items-end gap-1" data-meter aria-label={`Rated ${r} out of 5`} role="img">
+                    {[1, 2, 3, 4, 5].map((k) => {
+                      const fill = Math.max(0, Math.min(1, r - (k - 1)));
+                      return (
+                        <span key={k} className="relative block w-3 origin-bottom overflow-hidden rounded-[3px] border-2 border-line bg-surface" style={{ height: 10 + k * 5 }}>
+                          <span className="absolute inset-x-0 bottom-0" style={{ height: `${fill * 100}%`, background: m.color }} />
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {c.items.map((s) => <span key={s} className="chip">{s}</span>)}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,283 +1,124 @@
-import { motion } from 'framer-motion';
-import { BookOpen, FileText, Calendar, User, ExternalLink, Tag, PenTool } from 'lucide-react';
-import AnimatedBackground from '../components/AnimatedBackground';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { animate, stagger } from 'animejs';
+import PageHeader from '../components/PageHeader';
+import { useAnime, revealAll, prefersReduced } from '../lib/motion';
+import { ArrowRight, Book, Pen, Link as LinkIcon } from '../components/icons';
 
-const Reading = ({ data }) => {
-  const books = data?.books || [];
-  const papers = data?.papers || [];
-  const blogs = data?.blogs || [];
+const COVERS = [
+  ['var(--violet)', '#fff'], ['var(--amber)', '#120d2b'], ['var(--magenta)', '#fff'], ['var(--teal)', '#120d2b'],
+  ['var(--cyan)', '#120d2b'], ['var(--coral)', '#120d2b'], ['#120d2b', '#ffb000'],
+];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
-
+function BookCover({ book, i }) {
+  const [bg, fg] = COVERS[i % COVERS.length];
   return (
-    <div className="page-container nebula-bg cosmic-grid">
-      <div className="aurora"></div>
-      <AnimatedBackground />
-      <div className="content-wrapper pt-32">
-        <motion.div variants={containerVariants} initial="hidden" animate="visible">
-          <motion.h1 variants={itemVariants} className="section-title">
-            Reading & Resources
-          </motion.h1>
+    <a href={book.link} target="_blank" rel="noopener noreferrer" className="group block" aria-label={`${book.title} by ${book.author} (opens in a new tab)`}>
+      <div className="relative aspect-[3/4] w-full [perspective:1400px]">
+        {/* the page behind the cover */}
+        <div className="absolute inset-0 flex flex-col rounded-r-xl rounded-l-sm border-[2.5px] border-line bg-surface p-5 shadow-[7px_7px_0_var(--shadow-ink)]">
+          <p className="eyebrow">{book.category}</p>
+          <p className="mt-3 text-[15px] font-medium leading-relaxed text-ink-2">{book.description}</p>
+          <span className="mt-auto inline-flex items-center gap-1.5 self-end font-bold text-accent-ink">Read more <ArrowRight size={16} /></span>
+        </div>
+        {/* the cover swings open */}
+        <div
+          className="absolute inset-0 flex origin-left flex-col rounded-r-xl rounded-l-sm border-[2.5px] border-line p-5 transition-transform duration-700 [transform-style:preserve-3d] [transition-timing-function:cubic-bezier(.22,1,.36,1)] group-hover:[transform:rotateY(-62deg)] group-focus-visible:[transform:rotateY(-62deg)] motion-reduce:transition-none"
+          style={{ background: bg, color: fg }}
+        >
+          <span className="absolute inset-y-0 left-3 w-[3px] bg-current opacity-25" aria-hidden="true" />
+          <div className="mono flex justify-between pl-4 text-xs font-bold opacity-80">
+            <span>{book.year}</span>
+            <span>№{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <h3 className="display mt-6 pl-4 text-[26px] leading-[1] sm:text-[28px]">{book.title}</h3>
+          <p className="mt-auto pl-4 text-sm font-bold opacity-90">{book.author}</p>
+        </div>
+      </div>
+    </a>
+  );
+}
 
-          {/* Blogs Section */}
-          <motion.div variants={itemVariants} className="mb-16">
-            <div className="flex items-center space-x-3 mb-8">
-              <PenTool className="w-8 h-8 text-nebula-500" />
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-void-900 dark:text-starlight-50">
-                Blogs
-              </h2>
-            </div>
-
-            <div className="card max-w-4xl mx-auto">
-              {blogs.length > 0 ? (
-                <div className="space-y-6">
-                  {blogs.map((blog, index) => (
-                    <motion.div
-                      key={blog.id}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      className={`flex flex-col md:flex-row md:items-start gap-4 pb-6 ${
-                        index !== blogs.length - 1 ? 'border-b border-void-200 dark:border-starlight-800/30' : ''
-                      }`}
-                    >
-                      <div className="flex-shrink-0">
-                        <div className="w-12 h-12 bg-gradient-to-br from-cosmos-600 to-nebula-500 rounded-lg flex items-center justify-center shadow-glow">
-                          <PenTool className="w-6 h-6 text-white" />
-                        </div>
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-2">
-                          <div className="flex-1">
-                            <h3 className="text-xl font-display font-bold text-void-900 dark:text-starlight-50 mb-1">
-                              {blog.title}
-                            </h3>
-                            <div className="flex items-center space-x-4 text-void-500 dark:text-starlight-500 text-sm mb-2">
-                              {blog.author && (
-                                <div className="flex items-center space-x-1">
-                                  <User className="w-4 h-4" />
-                                  <span>{blog.author}</span>
-                                </div>
-                              )}
-                              {blog.date && (
-                                <div className="flex items-center space-x-1">
-                                  <Calendar className="w-4 h-4" />
-                                  <span>{blog.date}</span>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                          {blog.category && (
-                            <span className="px-2 py-1 bg-cosmos-50 dark:bg-cosmos-950/30 text-cosmos-700 dark:text-cosmos-300 rounded-md border border-cosmos-200 dark:border-cosmos-800/30 text-xs font-medium flex-shrink-0">
-                              {blog.category}
-                            </span>
-                          )}
-                        </div>
-                        {blog.description && (
-                          <p className="text-sm text-void-600 dark:text-starlight-400 leading-relaxed mb-3">
-                            {blog.description}
-                          </p>
-                        )}
-                        {blog.link && (
-                          <a
-                            href={blog.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center space-x-1.5 text-sm text-cosmos-600 dark:text-cosmos-400 hover:text-cosmos-700 dark:hover:text-cosmos-300 font-medium transition-colors"
-                          >
-                            <span>Read Blog</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        )}
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-12">
-                  <div className="flex justify-center mb-4">
-                    <div className="w-16 h-16 bg-gradient-to-br from-cosmos-600 to-nebula-500 rounded-lg flex items-center justify-center shadow-glow">
-                      <PenTool className="w-8 h-8 text-white" />
-                    </div>
-                  </div>
-                  <p className="text-xl text-void-600 dark:text-starlight-400 font-medium">
-                    Coming Soon...
-                  </p>
-                </div>
-              )}
-            </div>
-          </motion.div>
-
-          {/* Books Section */}
-          {books.length > 0 && (
-            <motion.div variants={itemVariants} className="mb-16">
-              <div className="flex items-center space-x-3 mb-8">
-                <BookOpen className="w-8 h-8 text-nebula-500" />
-                <h2 className="text-3xl md:text-4xl font-display font-bold text-void-900 dark:text-starlight-50">
-                  Books I have read
-                </h2>
-              </div>
-
-              <div className="card max-w-4xl mx-auto">
-                <div className="space-y-6">
-                  {books.map((book, index) => (
-                    <motion.div
-                      key={book.id}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      className={`flex flex-col md:flex-row md:items-start gap-4 pb-6 ${
-                        index !== books.length - 1 ? 'border-b border-void-200 dark:border-starlight-800/30' : ''
-                      }`}
-                    >
-                      <div className="flex-shrink-0">
-                        <div className="w-12 h-12 bg-gradient-to-br from-cosmos-500 to-nebula-600 rounded-lg flex items-center justify-center shadow-glow">
-                          <BookOpen className="w-6 h-6 text-white" />
-                        </div>
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-2">
-                          <div className="flex-1">
-                            <h3 className="text-xl font-display font-bold text-void-900 dark:text-starlight-50 mb-1">
-                              {book.title}
-                            </h3>
-                            {book.author && (
-                              <div className="flex items-center space-x-2 text-void-600 dark:text-starlight-400 mb-2">
-                                <User className="w-4 h-4 text-cosmos-500 flex-shrink-0" />
-                                <span className="text-sm font-medium">{book.author}</span>
-                              </div>
-                            )}
-                          </div>
-                          <div className="flex items-center space-x-3 flex-shrink-0">
-                            {book.year && (
-                              <div className="flex items-center space-x-1 text-void-500 dark:text-starlight-500">
-                                <Calendar className="w-4 h-4" />
-                                <span className="text-sm">{book.year}</span>
-                              </div>
-                            )}
-                            {book.category && (
-                              <span className="px-2 py-1 bg-cosmos-50 dark:bg-cosmos-950/30 text-cosmos-700 dark:text-cosmos-300 rounded-md border border-cosmos-200 dark:border-cosmos-800/30 text-xs font-medium">
-                                {book.category}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                        {book.description && (
-                          <p className="text-sm text-void-600 dark:text-starlight-400 leading-relaxed mb-3">
-                            {book.description}
-                          </p>
-                        )}
-                        {book.link && (
-                          <a
-                            href={book.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center space-x-1.5 text-sm text-cosmos-600 dark:text-cosmos-400 hover:text-cosmos-700 dark:hover:text-cosmos-300 font-medium transition-colors"
-                          >
-                            <span>Read Book</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        )}
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {/* Papers Section */}
-          {papers.length > 0 && (
-            <motion.div variants={itemVariants} className="mb-16">
-              <div className="flex items-center space-x-3 mb-8">
-                <FileText className="w-8 h-8 text-nebula-500" />
-                <h2 className="text-3xl md:text-4xl font-display font-bold text-void-900 dark:text-starlight-50">
-                  Papers I have read
-                </h2>
-              </div>
-
-              <div className="card max-w-4xl mx-auto">
-                <div className="space-y-6">
-                  {papers.map((paper, index) => (
-                    <motion.div
-                      key={paper.id}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      className={`flex flex-col md:flex-row md:items-start gap-4 pb-6 ${
-                        index !== papers.length - 1 ? 'border-b border-void-200 dark:border-starlight-800/30' : ''
-                      }`}
-                    >
-                      <div className="flex-shrink-0">
-                        <div className="w-12 h-12 bg-gradient-to-br from-nebula-500 to-cosmos-600 rounded-lg flex items-center justify-center shadow-glow">
-                          <FileText className="w-6 h-6 text-white" />
-                        </div>
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-2">
-                          <div className="flex-1">
-                            <h3 className="text-xl font-display font-bold text-void-900 dark:text-starlight-50 mb-1">
-                              {paper.title}
-                            </h3>
-                            {paper.authors && (
-                              <div className="flex items-start space-x-2 text-void-600 dark:text-starlight-400 mb-2">
-                                <User className="w-4 h-4 text-cosmos-500 flex-shrink-0 mt-0.5" />
-                                <span className="text-sm font-medium">{paper.authors}</span>
-                              </div>
-                            )}
-                            <div className="flex items-center space-x-4 text-void-500 dark:text-starlight-500 text-sm mb-2">
-                              {paper.venue && <span>{paper.venue}</span>}
-                              {paper.venue && paper.year && <span>•</span>}
-                              {paper.year && (
-                                <div className="flex items-center space-x-1">
-                                  <Calendar className="w-4 h-4" />
-                                  <span>{paper.year}</span>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                          {paper.category && (
-                            <span className="px-2 py-1 bg-nebula-50 dark:bg-nebula-950/30 text-nebula-700 dark:text-nebula-300 rounded-md border border-nebula-200 dark:border-nebula-800/30 text-xs font-medium flex-shrink-0">
-                              {paper.category}
-                            </span>
-                          )}
-                        </div>
-                        {paper.description && (
-                          <p className="text-sm text-void-600 dark:text-starlight-400 leading-relaxed mb-3">
-                            {paper.description}
-                          </p>
-                        )}
-                        {paper.link && (
-                          <a
-                            href={paper.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center space-x-1.5 text-sm text-nebula-600 dark:text-nebula-400 hover:text-nebula-700 dark:hover:text-nebula-300 font-medium transition-colors"
-                          >
-                            <span>Read Paper</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        )}
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-        </motion.div>
+function ComingSoon({ title, Icon }) {
+  return (
+    <div className="card flex flex-col items-center justify-center gap-4 p-10 text-center" data-reveal="pop">
+      <span data-wiggle className="grid h-16 w-16 place-items-center rounded-2xl border-[2.5px] border-line bg-amber text-[#120d2b] shadow-[4px_4px_0_var(--shadow-ink)]">
+        <Icon size={30} />
+      </span>
+      <div>
+        <h3 className="text-2xl font-extrabold">{title}</h3>
+        <p className="mt-1 text-ink-2">Being written. Check back soon.</p>
       </div>
     </div>
   );
-};
+}
 
-export default Reading;
+export default function Reading({ data }) {
+  const books = data.books || [];
+  const blogs = data.blogs || [];
+  const papers = data.papers || [];
+  const cats = useMemo(() => ['All', ...new Set(books.map((b) => b.category))], [books]);
+  const [cat, setCat] = useState('All');
+  const shelf = useRef(null);
+  const first = useRef(true);
+  const shown = books.filter((b) => cat === 'All' || b.category === cat);
+
+  const root = useAnime(({ root, reduce }) => {
+    revealAll(root, reduce);
+    if (reduce) return;
+    animate(root.querySelectorAll('[data-wiggle]'), { rotate: [-8, 8], duration: 900, loop: true, alternate: true, ease: 'inOutSine' });
+  });
+
+  useLayoutEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (prefersReduced() || !shelf.current) return;
+    animate(shelf.current.children, { y: [-60, 0], rotate: [-6, 0], opacity: [0, 1], duration: 800, delay: stagger(60), ease: 'outBounce' });
+  }, [cat]);
+
+  return (
+    <div ref={root} className="page">
+      <PageHeader title="Reading" lede="The books on my desk. Hover a cover to open it." />
+
+      <section className="wrap pb-16" aria-labelledby="books-h">
+        <div className="mb-8 flex flex-wrap items-center gap-3">
+          <h2 id="books-h" className="mr-3 inline-flex items-center gap-2 text-2xl font-extrabold"><Book size={24} /> Books</h2>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
+            {cats.map((c) => (
+              <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c} className={`chip ${cat === c ? '!bg-violet !text-white' : ''}`}>{c}</button>
+            ))}
+          </div>
+        </div>
+        <div ref={shelf} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4" data-stagger="up" data-step="70">
+          {shown.map((b) => <BookCover key={b.id} book={b} i={books.indexOf(b)} />)}
+        </div>
+        <div className="mt-6 h-4 rounded-md border-[2.5px] border-line bg-[#8a5300] shadow-[5px_5px_0_var(--shadow-ink)]" aria-hidden="true" />
+      </section>
+
+      <section className="wrap grid gap-6 pb-10 md:grid-cols-2">
+        {blogs.length ? (
+          <div className="card p-6" data-reveal="up">
+            <h2 className="text-2xl font-extrabold">Blogs</h2>
+            <ul className="mt-4 space-y-3">
+              {blogs.map((b) => (
+                <li key={b.id}><a href={b.link} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-2 font-bold">{b.title} <LinkIcon size={14} /></a></li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <ComingSoon title="Blogs" Icon={Pen} />
+        )}
+        {papers.length ? (
+          <div className="card p-6" data-reveal="up">
+            <h2 className="text-2xl font-extrabold">Papers</h2>
+            <ul className="mt-4 space-y-3">
+              {papers.map((p) => (
+                <li key={p.id}><a href={p.link} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-2 font-bold">{p.title} <LinkIcon size={14} /></a></li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <ComingSoon title="Papers" Icon={Book} />
+        )}
+      </section>
+    </div>
+  );
+}

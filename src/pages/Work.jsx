@@ -1,170 +1,118 @@
-import { motion } from 'framer-motion';
-import { Briefcase, Calendar, MapPin, Award, TrendingUp, Badge } from 'lucide-react';
-import AnimatedBackground from '../components/AnimatedBackground';
+import { useRef } from 'react';
+import { animate, onScroll } from 'animejs';
+import PageHeader from '../components/PageHeader';
+import Expand from '../components/Expand';
+import { useAnime, revealAll } from '../lib/motion';
 import { getAssetPath } from '../utils/paths';
+import { ArrowRight, Calendar, Check, Link as LinkIcon, Pin } from '../components/icons';
 
-const Work = ({ data }) => {
-  const { work } = data;
+const FACETS = ['var(--violet)', 'var(--magenta)', 'var(--coral)', 'var(--amber)', 'var(--teal)', 'var(--cyan)'];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-  };
+export default function Work({ data }) {
+  const jobs = data.work || [];
+  const rail = useRef(null);
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
+  const root = useAnime(({ root, reduce }) => {
+    revealAll(root, reduce);
+    if (reduce) return;
+    // The rail draws itself as you scroll down the timeline
+    animate(rail.current, {
+      scaleY: [0, 1],
+      ease: 'linear',
+      autoplay: onScroll({ target: rail.current.parentElement, enter: 'center top', leave: 'bottom-=20% bottom', sync: 0.3 }),
+    });
+    root.querySelectorAll('[data-node]').forEach((n) => {
+      animate(n, {
+        scale: [0, 1],
+        rotate: [-90, 45],
+        duration: 900,
+        ease: 'outElastic(1, .55)',
+        autoplay: onScroll({ target: n, enter: 'center-=5% top', repeat: false }),
+      });
+    });
+  });
 
   return (
-    <div className="page-container nebula-bg cosmic-grid">
-      <div className="aurora"></div>
-      <AnimatedBackground />
-      <div className="content-wrapper pt-32">
-        <motion.div variants={containerVariants} initial="hidden" animate="visible">
-          <motion.h1 variants={itemVariants} className="section-title">
-            Work Experience
-          </motion.h1>
-          
-          {data.workExperience?.subtitle && (
-            <motion.p 
-              variants={itemVariants} 
-              className="text-lg md:text-xl text-void-600 dark:text-starlight-400 text-center max-w-4xl mx-auto mb-12 leading-relaxed"
-            >
-              {data.workExperience.subtitle}
-            </motion.p>
-          )}
+    <div ref={root} className="page">
+      <PageHeader title="Work" lede={data.workExperience?.subtitle} />
 
-          <div className="relative">
-            <div className="hidden md:block absolute left-8 top-0 bottom-0 w-1 bg-gradient-to-b from-cosmos-500 via-nebula-500 to-cosmos-500 rounded-full shadow-glow" />
+      <section className="wrap relative pb-10" aria-label="Experience timeline">
+        <div className="absolute bottom-0 left-[34px] top-0 w-[5px] rounded-full bg-[color-mix(in_srgb,var(--text-1)_12%,transparent)] sm:left-[42px]" aria-hidden="true">
+          <div ref={rail} className="h-full w-full origin-top rounded-full" style={{ background: 'linear-gradient(var(--violet), var(--magenta), var(--amber), var(--teal))' }} />
+        </div>
 
-            <div className="space-y-8">
-              {work?.map((job, index) => (
-                <motion.div
-                  key={job.id}
-                  variants={itemVariants}
-                  whileHover={{ scale: 1.02, y: -5 }}
-                  className="card md:ml-20 relative group"
-                >
-                  <div className="mb-6">
-                    <div className="flex flex-wrap items-start justify-between gap-4 mb-2">
-                      <div className="flex items-start space-x-4 flex-1">
-                        {job.logo && (
-                          job.website ? (
-                            <a 
-                              href={job.website} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="flex-shrink-0 w-16 h-16 bg-white dark:bg-white rounded-xl items-center justify-center shadow-lg border border-void-200 dark:border-void-300 p-2 flex hover:shadow-xl hover:scale-105 transition-all cursor-pointer relative z-10"
-                              title={`Visit ${job.company} website`}
-                            >
-                              <img 
-                                src={getAssetPath(job.logo)} 
-                                alt={`${job.company} logo`}
-                                className="w-full h-full object-contain pointer-events-none"
-                              />
-                            </a>
-                          ) : (
-                            <div className="flex-shrink-0 w-16 h-16 bg-white dark:bg-white rounded-xl items-center justify-center shadow-lg border border-void-200 dark:border-void-300 p-2 flex">
-                              <img 
-                                src={getAssetPath(job.logo)} 
-                                alt={`${job.company} logo`}
-                                className="w-full h-full object-contain"
-                              />
-                            </div>
-                          )
+        <ol className="space-y-14">
+          {jobs.map((job, i) => {
+            const color = FACETS[i % FACETS.length];
+            const steps = job.positions?.length ? [...job.positions] : null;
+            return (
+              <li key={job.id} className="relative pl-16 sm:pl-24">
+                <span data-node className="absolute left-[22px] top-8 h-7 w-7 rotate-45 rounded-md border-[3px] border-line sm:left-[30px]" style={{ background: color }} aria-hidden="true" />
+                <article className="card p-6 sm:p-8" data-reveal="right">
+                  <div className="flex flex-wrap items-start gap-5">
+                    {job.logo && (
+                      <img src={getAssetPath(job.logo)} alt={`${job.company} logo`} loading="lazy" className="h-16 w-16 rounded-2xl border-[2.5px] border-line bg-white object-contain p-1.5 shadow-[3px_3px_0_var(--shadow-ink)] sm:h-20 sm:w-20" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="sticker !py-1" style={{ background: color, color: color === 'var(--violet)' || color === 'var(--magenta)' ? '#fff' : '#120d2b' }}>
+                          {job.endDate === 'Present' ? 'Now' : `#${String(jobs.length - i).padStart(2, '0')}`}
+                        </span>
+                        <span className="mono inline-flex items-center gap-1.5 text-sm font-semibold text-ink-2"><Calendar size={15} /> {job.startDate} — {job.endDate}</span>
+                      </div>
+                      <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{job.position}</h2>
+                      <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-lg">
+                        {job.website ? (
+                          <a href={job.website} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-1.5 font-bold text-accent-ink">
+                            {job.company} <LinkIcon size={15} />
+                          </a>
+                        ) : (
+                          <span className="font-bold text-accent-ink">{job.company}</span>
                         )}
-                        <div>
-                          <div className="flex items-center flex-wrap gap-2 mb-1">
-                            <h2 className="text-2xl font-display font-bold text-void-900 dark:text-starlight-50">
-                              {job.position}
-                            </h2>
-                            {job.level && (
-                              <span className="inline-flex items-center bg-cosmos-50 dark:bg-cosmos-950/50 px-1.5 py-0.5 rounded-full border border-cosmos-200 dark:border-cosmos-800/40 -mt-2">
-                                <span className="w-5 h-5 rounded-full bg-gradient-to-r from-cosmos-500 to-nebula-500 text-white text-[9px] font-bold flex items-center justify-center leading-none">
-                                  {job.level}
-                                </span>
-                              </span>
-                            )}
-                          </div>
-                          {job.positions && job.positions.length > 0 && (() => {
-                            const isCurrentJob = String(job.endDate || '').toLowerCase() === 'present';
-                            return (
-                              <div className="flex flex-col gap-1 mt-1.5 mb-1">
-                                {[...job.positions].reverse().map((p, i) => (
-                                  <div
-                                    key={i}
-                                    className={`flex items-center gap-2 text-sm ${i === 0 ? 'text-void-700 dark:text-starlight-200 font-medium' : 'text-void-500 dark:text-starlight-500'}`}
-                                  >
-                                    {i === 0 && isCurrentJob && (
-                                      <span className="inline-flex items-center rounded-md bg-cosmos-500/15 dark:bg-cosmos-500/25 px-1.5 py-0.5 text-xs font-semibold text-cosmos-700 dark:text-cosmos-300 border border-cosmos-500/30">
-                                        Current
-                                      </span>
-                                    )}
-                                    <span className={i === 0 ? 'font-semibold' : ''}>{p.title}</span>
-                                    <span className="text-void-400 dark:text-starlight-600">·</span>
-                                    <span>{p.startDate} – {p.endDate}</span>
-                                  </div>
-                                ))}
-                              </div>
-                            );
-                          })()}
-                          <h3 className="text-xl text-gradient font-semibold">
-                            {job.company}
-                          </h3>
-                        </div>
+                        <span className="inline-flex items-center gap-1.5 text-sm text-ink-3"><Pin size={15} /> {job.location}</span>
                       </div>
-                      <div className="flex items-center space-x-2 text-void-600 dark:text-starlight-400 bg-cosmos-50 dark:bg-cosmos-950/30 px-4 py-2 rounded-full border border-cosmos-200 dark:border-cosmos-800/30">
-                        <Calendar className="w-4 h-4" />
-                        <span className="text-sm font-medium">{job.startDate} - {job.endDate}</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-2 text-void-600 dark:text-starlight-400">
-                      <MapPin className="w-4 h-4" />
-                      <span className="text-sm">{job.location}</span>
                     </div>
                   </div>
 
-                  <p className="text-void-700 dark:text-starlight-300 leading-relaxed mb-6">
-                    {job.description}
-                  </p>
+                  {steps && steps.length > 1 && (
+                    <div className="mt-6 flex flex-wrap items-center gap-2" aria-label="Promotions">
+                      {steps.map((p, k) => (
+                        <span key={p.title} className="contents">
+                          <span className={`chip ${k === steps.length - 1 ? '!bg-amber !text-[#120d2b]' : ''}`}>
+                            {p.title} <span className="mono text-xs font-medium opacity-70">{p.startDate.split(' ')[1]}</span>
+                          </span>
+                          {k < steps.length - 1 && <ArrowRight size={18} className="text-ink-3" />}
+                        </span>
+                      ))}
+                    </div>
+                  )}
 
-                  {job.achievements && job.achievements.length > 0 && (
-                    <div className="mb-6">
-                      <div className="flex items-center space-x-2 mb-4">
-                        <Award className="w-5 h-5 text-nebula-500" />
-                        <h4 className="text-lg font-semibold text-void-900 dark:text-starlight-100">Key Achievements</h4>
-                      </div>
-                      <ul className="space-y-3">
-                        {job.achievements.map((achievement, idx) => (
-                          <li key={idx} className="flex items-start space-x-3">
-                            <TrendingUp className="w-4 h-4 text-cosmos-500 mt-1 flex-shrink-0" />
-                            <span className="text-void-600 dark:text-starlight-400 leading-relaxed text-justify flex-1">{achievement}</span>
+                  <p className="mt-6 text-[17px] leading-relaxed text-ink-2">{job.description}</p>
+
+                  {job.achievements?.length > 0 && (
+                    <Expand label="What I delivered" count={job.achievements.length}>
+                      <ul className="mt-5 space-y-3">
+                        {job.achievements.map((a, k) => (
+                          <li key={k} data-item className="flex gap-3 rounded-xl border-2 border-[color-mix(in_srgb,var(--text-1)_15%,transparent)] bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] p-3.5">
+                            <Check size={18} className="mt-0.5 shrink-0 text-teal-ink" />
+                            <span className="leading-relaxed">{a}</span>
                           </li>
                         ))}
                       </ul>
-                    </div>
+                    </Expand>
                   )}
 
-                  {job.technologies && job.technologies.length > 0 && (
-                    <div>
-                      <h4 className="text-sm font-semibold text-void-700 dark:text-starlight-300 mb-3">Skills & Tech-Stack</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {job.technologies.map((tech, idx) => (
-                          <span key={idx} className="tag">{tech}</span>
-                        ))}
-                      </div>
+                  {job.technologies?.length > 0 && (
+                    <div className="mt-6 flex flex-wrap gap-2" data-stagger="pop" data-step="30">
+                      {job.technologies.map((t) => <span key={t} className="chip">{t}</span>)}
                     </div>
                   )}
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      </div>
+                </article>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
     </div>
   );
-};
-
-export default Work;
+}

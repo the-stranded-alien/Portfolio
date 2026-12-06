@@ -4,44 +4,30 @@ const ThemeContext = createContext();
 
 export const useTheme = () => {
   const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
+  if (!context) throw new Error('useTheme must be used within a ThemeProvider');
   return context;
 };
 
+export const THEMES = ['light', 'dim', 'dark'];
+
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    // Check localStorage first
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      return savedTheme;
-    }
-    // Then check system preference
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'light';
+    const saved = localStorage.getItem('theme');
+    if (THEMES.includes(saved)) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
 
   useEffect(() => {
-    const root = window.document.documentElement;
+    const root = document.documentElement;
     root.classList.remove('dark', 'dim');
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else if (theme === 'dim') {
-      root.classList.add('dim'); // light-mode base styles flow through; CSS adds warm parchment tones
-    }
+    if (theme !== 'light') root.classList.add(theme);
+    root.dataset.theme = theme;
     localStorage.setItem('theme', theme);
   }, [theme]);
 
-  const cycleTheme = () => {
-    setTheme(prev => (prev === 'light' ? 'dim' : prev === 'dim' ? 'dark' : 'light'));
-  };
+  const cycleTheme = () => setTheme((t) => THEMES[(THEMES.indexOf(t) + 1) % THEMES.length]);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme: cycleTheme, setTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={{ theme, toggleTheme: cycleTheme, setTheme }}>{children}</ThemeContext.Provider>
   );
 };
