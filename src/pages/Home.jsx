@@ -381,7 +381,7 @@ export default function Home({ data }) {
             <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-amber">MCP · A2A</span>
           </div>
           <div data-float className="absolute -bottom-8 left-10 z-20 hidden -rotate-3 sm:block">
-            <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-cyan">K8s at scale</span>
+            <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-cyan">Cloud · Distributed systems</span>
           </div>
           <AgentTerminal personal={personal} work={work} />
         </div>

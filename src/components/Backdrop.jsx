@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { animate, createAnimatable, createTimeline, stagger, utils } from 'animejs';
 import { prefersReduced } from '../lib/motion';
+import Ripples from './Ripples';
 
 // Aurora / mesh backdrop (Promptuary marketing style) that gives the liquid
 // glass something vivid to refract, plus a layer of drifting brutal shapes
@@ -157,7 +158,8 @@ export default function Backdrop() {
           />
         ))}
       </div>
-      <div className="grid-lines absolute inset-0" />
+      {/* Dot grid that ripples like water */}
+      <Ripples />
       <div className="absolute inset-0 rotate-[18deg] scale-150">
         <div
           ref={beam}

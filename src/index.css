@@ -325,14 +325,6 @@ html.motion-ok [data-reveal] { opacity: 0; }
 }
 .dark .grain { opacity: 0.09; }
 
-.grid-lines {
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--text-1) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--text-1) 7%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
-}
-
 /* Cursor */
 .cursor-dot, .cursor-ring {
   position: fixed;
