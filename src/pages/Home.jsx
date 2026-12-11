@@ -85,6 +85,45 @@ function AgentTerminal({ personal, work }) {
 
 const CARD_ICONS = { Mail, Calendar, Sparkles };
 
+// "Email me": copy the address, or open Gmail or the visitor's mail app
+function EmailChooser({ email, subject, label, className }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const box = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = (e) => { if (!box.current?.contains(e.target)) setOpen(false); };
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(email); } catch { /* clipboard blocked: the address is shown to select by hand */ }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+  const su = encodeURIComponent(subject);
+  const opt = 'mono inline-flex items-center justify-center whitespace-nowrap rounded-lg border-2 border-line bg-surface px-2.5 py-1.5 text-[11px] font-bold text-ink-1 transition-transform hover:-translate-y-0.5';
+  return (
+    <span ref={box} className="relative inline-flex" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+      <button type="button" className={className} aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen((o) => !o)}>
+        {label} <ArrowRight size={16} className={`transition-transform duration-300 ${open ? '-rotate-90' : ''}`} />
+      </button>
+      {open && (
+        <span role="dialog" aria-label="Email options" className="absolute bottom-[calc(100%+10px)] left-0 z-30 w-[290px] max-w-[calc(100vw-4rem)] rounded-2xl border-[2.5px] border-line bg-surface p-3 text-ink-1 shadow-[5px_5px_0_var(--shadow-ink)]">
+          <span className="block select-all break-all text-sm font-extrabold">{email}</span>
+          <span className="mt-2.5 grid grid-cols-3 gap-1.5">
+            <button type="button" onClick={copy} className={opt}>{copied ? 'Copied' : 'Copy'}</button>
+            <a className={opt} href={`https://mail.google.com/mail/?view=cm&to=${email}&su=${su}`} target="_blank" rel="noopener noreferrer">Gmail</a>
+            <a className={opt} href={`mailto:${email}?subject=${su}`}>Mail app</a>
+          </span>
+        </span>
+      )}
+    </span>
+  );
+}
+
 // Teaching, Topmate sessions and Promptuary, in one row under the hero buttons.
 // They flip up after the intro, their icons idle-bob, and each card tilts toward the pointer with a shine sweep.
 function HomeCards({ cards, email, introDone }) {
@@ -160,13 +199,12 @@ function HomeCards({ cards, email, introDone }) {
         const ink = dark ? '#fff' : '#120d2b';
         const isFlipped = !!flipped[c.id];
         const face = 'relative flex flex-col overflow-hidden rounded-3xl border-[3px] border-line p-5 shadow-[7px_7px_0_var(--shadow-ink)] transition-shadow duration-300 [backface-visibility:hidden] [grid-area:1/1] group-hover:shadow-[11px_11px_0_var(--shadow-ink)] sm:p-6';
-        const cta = (
-          <a
-            href={href}
-            {...(mail ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-            onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-2 rounded-xl border-[2.5px] border-line bg-[#120d2b] px-4 py-2.5 text-sm font-extrabold text-white shadow-[3px_3px_0_var(--shadow-ink)] transition-transform duration-300 hover:-translate-y-0.5"
-          >
+        const btnCls = 'inline-flex items-center gap-2 rounded-xl border-[2.5px] border-line bg-[#120d2b] px-4 py-2.5 text-sm font-extrabold text-white shadow-[3px_3px_0_var(--shadow-ink)] transition-transform duration-300 hover:-translate-y-0.5';
+        // mailto: does nothing for visitors without a mail app, so email opens a small chooser instead
+        const cta = mail ? (
+          <EmailChooser email={email} subject={c.title} label={c.cta} className={btnCls} />
+        ) : (
+          <a href={href} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className={btnCls}>
             {c.cta} <ArrowRight size={16} />
           </a>
         );
@@ -200,7 +238,7 @@ function HomeCards({ cards, email, introDone }) {
                 aria-expanded={isFlipped}
                 aria-label={`${c.title}. Show why I do this`}
                 inert={isFlipped ? '' : undefined}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(c.id); } }}
+                onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(c.id); } }}
               >
                 <span data-hc-shine aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[120%] -skew-x-12 bg-gradient-to-r from-transparent via-white/60 to-transparent" />
                 <Icon size={150} className="pointer-events-none absolute -bottom-8 -right-6 opacity-[0.12] transition-transform duration-700 group-hover:-rotate-12 group-hover:scale-110" aria-hidden="true" />
