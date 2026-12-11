@@ -16,12 +16,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  # Build and upload the site; deploying runs as its own job once the upload is finalised
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -41,7 +38,7 @@ jobs:
       - name: Ensure .nojekyll exists
         run: |
           touch dist/.nojekyll
-          echo "Verifying files in dist:" 
+          echo "Verifying files in dist:"
           ls -la dist/ | grep -E "\.nojekyll|resume\.pdf"
           echo ".nojekyll file created/verified"
 
@@ -54,6 +51,13 @@ jobs:
           path: './dist'
           include-hidden-files: true
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
