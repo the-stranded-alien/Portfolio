@@ -24,15 +24,28 @@ function Front({ cert, color }) {
         <span className="mono text-xs font-bold tracking-[0.12em]">CERTIFIED</span>
         <Certificate size={18} />
       </div>
-      <div className="relative flex-1">
-        {cert.logo && <img src={getAssetPath(cert.logo)} alt="" loading="lazy" draggable={false} className="absolute inset-0 h-full w-full object-contain p-2" />}
+      <div className="relative min-h-0 flex-1">
+        {cert.logo ? (
+          <div className="absolute inset-0 m-3 overflow-hidden rounded-xl border-[2.5px] border-line bg-white">
+            <img src={getAssetPath(cert.logo)} alt="" loading="lazy" draggable={false} className="h-full w-full object-contain p-1" />
+          </div>
+        ) : (
+          // No certificate image: a typographic issuer tile in the same space
+          <div className="absolute inset-0 m-3 grid place-items-center rounded-xl border-[2.5px] border-line text-center" style={{ background: `color-mix(in srgb, ${color} 16%, var(--surface))` }}>
+            <div className="px-3">
+              <div className="mono text-[11px] font-bold tracking-[0.2em] text-ink-3">ISSUED BY</div>
+              <div className="display mt-1 text-[26px] uppercase leading-none">{cert.institute}</div>
+              <div className="mono mt-2 inline-flex items-center gap-1 rounded-md border-2 border-line bg-surface px-2 py-0.5 text-[11px] font-bold"><Certificate size={12} /> VERIFIED</div>
+            </div>
+          </div>
+        )}
       </div>
-      <div className="border-t-[2.5px] border-dashed border-line p-4">
-        <h3 className="text-lg font-extrabold leading-tight tracking-tight">{cert.title}</h3>
-        <p className="mt-1 text-sm font-semibold text-ink-2">{[cert.instructor, cert.institute].filter(Boolean).join(' · ')}</p>
-        <div className="mono mt-3 flex items-center justify-between text-xs font-bold text-ink-3">
+      <div className="flex-none border-t-[2.5px] border-dashed border-line p-4">
+        <h3 className="line-clamp-2 h-[2.5em] text-lg font-extrabold leading-[1.25] tracking-tight" title={cert.title}>{cert.title}</h3>
+        <p className="mt-1 truncate text-sm font-semibold text-ink-2">{[cert.instructor, cert.institute].filter(Boolean).join(' · ')}</p>
+        <div className="mono mt-3 flex h-4 items-center justify-between text-xs font-bold text-ink-3">
           <span className="inline-flex items-center gap-1"><Calendar size={13} /> {prettyDate(cert.date)}</span>
-          <span className="inline-flex items-center gap-1"><Time size={13} /> {cert.duration}</span>
+          {cert.duration && <span className="inline-flex items-center gap-1"><Time size={13} /> {cert.duration}</span>}
         </div>
       </div>
     </div>

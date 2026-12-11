@@ -46,6 +46,7 @@ export default function Education({ data }) {
         {items.map((edu, i) => {
           const color = FACETS[i % FACETS.length];
           const gpa = edu.gpa?.match(/[\d.]+/)?.[0];
+          const pct = /%/.test(edu.gpa || '');
           return (
             <article key={edu.id} className="card overflow-hidden !p-0" data-reveal="tilt">
               <div className="flex flex-wrap items-center gap-4 border-b-[2.5px] border-line p-4 sm:gap-6 sm:p-8" style={{ background: `color-mix(in srgb, ${color} 85%, transparent)`, color: '#120d2b' }}>
@@ -62,8 +63,8 @@ export default function Education({ data }) {
                 </div>
                 {gpa && (
                   <div className="flex items-baseline gap-2 rounded-2xl border-[2.5px] border-[#120d2b] bg-white px-3 py-1.5 text-center shadow-[3px_3px_0_#120d2b] sm:block sm:px-5 sm:py-3 sm:shadow-[4px_4px_0_#120d2b]">
-                    <div className="display text-3xl sm:text-5xl" data-count={gpa}>{gpa}</div>
-                    <div className="mono text-xs font-bold">CGPA / 10</div>
+                    <div className="display text-3xl sm:text-5xl" data-count={gpa} data-suffix={pct ? '%' : undefined}>{gpa}{pct ? '%' : ''}</div>
+                    <div className="mono text-xs font-bold">{pct ? 'PERCENTAGE' : 'CGPA / 10'}</div>
                   </div>
                 )}
               </div>

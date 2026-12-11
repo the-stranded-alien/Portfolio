@@ -4,7 +4,24 @@ import PageHeader from '../components/PageHeader';
 import Expand from '../components/Expand';
 import { useAnime, revealAll } from '../lib/motion';
 import { getAssetPath } from '../utils/paths';
-import { ArrowRight, Calendar, Check, Link as LinkIcon, Pin } from '../components/icons';
+import { ArrowRight, Calendar, Check, Link as LinkIcon, Pin, Time } from '../components/icons';
+
+// "January 2025" + "July 2026" -> "1 Year 7 Months" (months counted inclusively, as LinkedIn does)
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const toIndex = (d) => {
+  if (!d || /present/i.test(d)) { const n = new Date(); return n.getFullYear() * 12 + n.getMonth(); }
+  const [m, y] = d.trim().split(/\s+/);
+  const mi = MONTHS.findIndex((x) => x.startsWith(m.toLowerCase().slice(0, 3)));
+  return Number(y) * 12 + Math.max(mi, 0);
+};
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function duration(start, end) {
+  const total = toIndex(end) - toIndex(start) + 1;
+  if (!Number.isFinite(total) || total <= 0) return '';
+  const y = Math.floor(total / 12);
+  const m = total % 12;
+  return [y && plural(y, 'Year'), m && plural(m, 'Month')].filter(Boolean).join(' ');
+}
 
 const FACETS = ['var(--violet)', 'var(--magenta)', 'var(--coral)', 'var(--amber)', 'var(--teal)', 'var(--cyan)'];
 
@@ -59,6 +76,9 @@ export default function Work({ data }) {
                           {job.endDate === 'Present' ? 'Now' : `#${String(jobs.length - i).padStart(2, '0')}`}
                         </span>
                         <span className="mono inline-flex items-center gap-1.5 text-xs font-semibold text-ink-2 sm:text-sm"><Calendar size={14} /> {job.startDate} — {job.endDate}</span>
+                        {duration(job.startDate, job.endDate) && (
+                          <span className="mono inline-flex items-center gap-1 rounded-md border-2 border-line bg-surface px-2 py-0.5 text-xs font-bold shadow-[2px_2px_0_var(--shadow-ink)]"><Time size={13} /> {duration(job.startDate, job.endDate)}</span>
+                        )}
                       </div>
                       <h2 className="mt-3 basis-full text-[22px] font-extrabold leading-tight tracking-tight sm:basis-auto sm:text-4xl">{job.position}</h2>
                       <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-base sm:text-lg">
@@ -79,7 +99,7 @@ export default function Work({ data }) {
                       {steps.map((p, k) => (
                         <span key={p.title} className="contents">
                           <span className={`chip ${k === steps.length - 1 ? '!bg-amber !text-[#120d2b]' : ''}`}>
-                            {p.title} <span className="mono text-xs font-medium opacity-70">{p.startDate.split(' ')[1]}</span>
+                            {p.title} <span className="mono text-xs font-medium opacity-70">{p.startDate.replace(/^(\w{3})\w*/, '$1')}</span>
                           </span>
                           {k < steps.length - 1 && <ArrowRight size={18} className="text-ink-3" />}
                         </span>

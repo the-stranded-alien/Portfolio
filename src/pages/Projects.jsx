@@ -4,7 +4,7 @@ import { animate, createTimeline, stagger } from 'animejs';
 import PageHeader from '../components/PageHeader';
 import SpotlightCard from '../components/vendor/reactbits/SpotlightCard';
 import { useAnime, revealAll, prefersReduced } from '../lib/motion';
-import { ArrowRight, Check, Close, Github, Hourglass, Link as LinkIcon } from '../components/icons';
+import { ArrowRight, Check, Close, Cube, Github, Hourglass, Link as LinkIcon } from '../components/icons';
 
 const HEX = ['#6a1bff', '#ff2d95', '#ffb000', '#00c49a', '#1ec8ff', '#ff4d4f'];
 const FACETS = ['var(--violet)', 'var(--magenta)', 'var(--amber)', 'var(--teal)', 'var(--cyan)', 'var(--coral)'];
@@ -37,14 +37,14 @@ function ProjectModal({ project, index, onClose }) {
   return createPortal(
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="pm-title">
       <div ref={back} className="absolute inset-0 bg-[rgba(10,6,25,0.55)] backdrop-blur-sm" onClick={onClose} />
-      <div ref={panel} className="glass relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-[26px] border-[3px] border-line shadow-[10px_10px_0_var(--shadow-ink)]" style={{ background: 'var(--surface)' }}>
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b-[3px] border-line px-6 py-4 text-[#120d2b]" style={{ background: FACETS[index % FACETS.length] }}>
+      <div ref={panel} className="glass relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-[26px] border-[3px] border-line shadow-[10px_10px_0_var(--shadow-ink)]" style={{ background: 'var(--surface)' }}>
+        <div className="z-10 flex flex-none items-center justify-between gap-3 border-b-[3px] border-line px-6 py-4 text-[#120d2b]" style={{ background: FACETS[index % FACETS.length] }}>
           <span className="mono text-sm font-bold">PROJECT {String(index + 1).padStart(2, '0')}</span>
           <button ref={closeBtn} onClick={onClose} className="grid h-10 w-10 place-items-center rounded-xl border-[2.5px] border-[#120d2b] bg-white" aria-label="Close project details">
             <Close size={18} />
           </button>
         </div>
-        <div className="p-5 sm:p-8">
+        <div className="scroll-slim min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8">
           <span data-in className="sticker" style={{ background: st.background }}><st.Icon size={14} /> {project.status}</span>
           <h2 id="pm-title" data-in className="display mt-4 text-3xl sm:text-5xl">{project.name}</h2>
           <p data-in className="mt-4 text-[15px] leading-relaxed text-ink-2 sm:mt-5 sm:text-[17px]">{project.longDescription || project.description}</p>
@@ -65,7 +65,10 @@ function ProjectModal({ project, index, onClose }) {
               <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><Github size={20} /> View code</a>
             )}
             {project.demo && (
-              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-amber"><LinkIcon size={20} /> Live demo</a>
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-amber"><LinkIcon size={20} /> {project.status === 'Live' ? 'Open app' : 'Live demo'}</a>
+            )}
+            {project.reference && (
+              <a href={project.reference.url} target="_blank" rel="noopener noreferrer" className="btn btn-glass"><Cube size={20} /> Part of {project.reference.name}</a>
             )}
           </div>
         </div>
@@ -135,6 +138,9 @@ export default function Projects({ data }) {
                     <span className="sticker !py-1 !shadow-none" style={{ background: st.background === 'var(--teal)' ? '#fff' : st.background }}><st.Icon size={13} /> {p.status}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
+                    {p.reference && (
+                      <span className="mono mb-2 inline-flex items-center gap-1.5 self-start rounded-md border-2 border-line bg-surface px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em]"><Cube size={12} /> {p.reference.name}</span>
+                    )}
                     <h3 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">{p.name}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-ink-2 sm:mt-3 sm:text-base">{p.description}</p>
                     <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5">

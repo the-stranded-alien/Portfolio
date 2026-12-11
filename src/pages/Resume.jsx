@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader';
 import Magnet from '../components/vendor/reactbits/Magnet';
 import { useAnime, revealAll, prefersReduced } from '../lib/motion';
 import { getAssetPath } from '../utils/paths';
-import { Check, Download, Eye, List } from '../components/icons';
+import { Check, Download, Eye, FullScreen, List } from '../components/icons';
 
 const VIEWS = [
   { id: 'document', label: 'PDF view', Icon: Eye },
@@ -16,6 +16,8 @@ export default function Resume({ data }) {
   // Phone browsers can't render a PDF inside an iframe: open on Details there
   const isPhone = typeof window !== 'undefined' && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
   const [view, setView] = useState(isPhone ? 'details' : 'document');
+  // PDF zoom: fill the frame's width, or show a whole page at a time
+  const [fit, setFit] = useState('width');
   const tabs = useRef(null);
   const knob = useRef(null);
   const body = useRef(null);
@@ -65,7 +67,24 @@ export default function Resume({ data }) {
               </div>
             ) : (
             <div className="card overflow-hidden !p-2 sm:!p-3">
-              <iframe src={`${pdf}#toolbar=0&navpanes=0&zoom=page-width`} title={`${personal?.name} resume (PDF)`} className="block h-[120vh] min-h-[900px] w-full rounded-xl border-[2.5px] border-line bg-white" />
+              <div className="mb-2 flex items-center justify-end sm:mb-3">
+                <button
+                  role="switch"
+                  aria-checked={fit === 'width'}
+                  onClick={() => setFit((f) => (f === 'width' ? 'page' : 'width'))}
+                  className="inline-flex items-center gap-2.5 rounded-xl border-2 border-line bg-surface py-1.5 pl-3 pr-1.5 text-sm font-bold shadow-[2px_2px_0_var(--shadow-ink)]"
+                >
+                  <FullScreen size={16} /> Fit to width
+                  <span className={`relative h-6 w-11 rounded-full border-2 border-line transition-colors ${fit === 'width' ? 'bg-amber' : 'bg-surface-2'}`} aria-hidden="true">
+                    <span className={`absolute top-0.5 h-4 w-4 rounded-full border-2 border-line bg-white transition-[left] duration-300 ${fit === 'width' ? 'left-[22px]' : 'left-0.5'}`} />
+                  </span>
+                </button>
+              </div>
+              {/* keyed so the viewer reloads with the new zoom */}
+              {/* The viewer's own scrollbar can't be styled: widen the frame a little and clip it out of view */}
+              <div className="overflow-hidden rounded-xl border-[2.5px] border-line bg-[#525659]">
+                <iframe key={fit} src={`${pdf}#toolbar=0&navpanes=0&scrollbar=0&view=${fit === 'width' ? 'FitH' : 'Fit'}`} title={`${personal?.name} resume (PDF)`} className="block h-[120vh] min-h-[900px] w-[calc(100%+18px)] max-w-none border-0 bg-white" />
+              </div>
             </div>
             )
           ) : (

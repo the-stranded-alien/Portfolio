@@ -360,6 +360,12 @@ html.motion-ok [data-reveal] { opacity: 0; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--violet); border: 3px solid var(--bg); border-radius: 999px; }
 
+/* Slim, inset scrollbar for scrolling panels (project popup) */
+.scroll-slim { scrollbar-width: thin; scrollbar-color: var(--violet) transparent; }
+.scroll-slim::-webkit-scrollbar { width: 10px; }
+.scroll-slim::-webkit-scrollbar-track { background: transparent; margin: 10px 0; }
+.scroll-slim::-webkit-scrollbar-thumb { background: var(--violet); border: 3px solid transparent; background-clip: padding-box; border-radius: 999px; }
+
 /* Kokonut Flick Card: let our faces own the look */
 .flick-face { border: var(--bw) solid var(--line) !important; background: var(--surface) !important; color: var(--text-1) !important; }
 

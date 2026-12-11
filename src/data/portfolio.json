@@ -53,6 +53,11 @@
     ],
     "profiles": [
       {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/sahilgupta1611",
+        "icon": "linkedin"
+      },
+      {
         "name": "GitHub",
         "url": "https://github.com/the-stranded-alien",
         "icon": "github"
@@ -190,7 +195,7 @@
       "degree": "Post Graduation Program",
       "field": "GenAI, Agentic AI and ML Applications for Engineers",
       "startDate": "May 2025",
-      "endDate": "March 2026",
+      "endDate": "April 2026",
       "logo": "/education/iitr.jpeg",
       "website": "https://www.iitr.ac.in/",
       "subjects": [
@@ -279,9 +284,9 @@
     {
       "id": 3,
       "institution": "Jaypee Institute of Information Technology, Noida",
-      "degree": "B.Tech",
+      "degree": "B.Tech (Hons.)",
       "field": "Computer Science & Engineering",
-      "startDate": "June 2017",
+      "startDate": "July 2017",
       "endDate": "July 2021",
       "logo": "/education/jiit.jpeg",
       "website": "https://www.jiit.ac.in/",
@@ -320,115 +325,2314 @@
         "Big Data Analytics"
       ],
       "otherSkills": []
+    },
+    {
+      "id": 4,
+      "institution": "Bal Bharti School, Prayagraj",
+      "degree": "Class XII (CBSE)",
+      "field": "Science: Physics, Chemistry & Mathematics (PCM)",
+      "startDate": "2015",
+      "endDate": "2016",
+      "logo": "/education/balbharti.png",
+      "website": "https://balbhartischool.edu.in/",
+      "gpa": "81.6%",
+      "subjects": [],
+      "description": "Senior secondary education under the Central Board of Secondary Education (CBSE) with Physics, Chemistry and Mathematics.",
+      "highlights": [
+        "Physics",
+        "Chemistry",
+        "Mathematics"
+      ],
+      "otherSkills": []
+    },
+    {
+      "id": 5,
+      "institution": "Bal Bharti School, Prayagraj",
+      "degree": "Class X (CBSE)",
+      "field": "Secondary Education",
+      "startDate": "2013",
+      "endDate": "2014",
+      "logo": "/education/balbharti.png",
+      "website": "https://balbhartischool.edu.in/",
+      "gpa": "10 / 10 CGPA",
+      "subjects": [],
+      "description": "Secondary education under the Central Board of Secondary Education (CBSE), graduating with a perfect 10 CGPA.",
+      "highlights": [
+        "Perfect 10 CGPA"
+      ],
+      "otherSkills": []
     }
   ],
   "skills": {
     "Generative AI & Agentic AI": {
       "rating": 4.0,
       "items": [
-        "Agentic AI",
-        "Multi-Agent Systems",
-        "LangGraph",
-        "LangChain",
-        "Temporal",
-        "RAG Architectures",
-        "Vector Databases",
-        "Model Context Protocol",
-        "Agent to Agent Protocol",
-        "OpenAI, Anthropic, Gemini",
-        "Prompt Engineering",
-        "Context Engineering"
+        {
+          "name": "AI & Agentic System Design",
+          "tier": "daily",
+          "icon": "ip:TreeDiagram",
+          "group": "Agents & orchestration"
+        },
+        {
+          "name": "Agentic AI",
+          "tier": "daily",
+          "group": "Agents & orchestration",
+          "icon": "ip:Robot"
+        },
+        {
+          "name": "Multi-Agent Systems",
+          "tier": "daily",
+          "group": "Agents & orchestration",
+          "icon": "ip:Peoples"
+        },
+        {
+          "name": "Model Context Protocol",
+          "tier": "daily",
+          "group": "Agents & orchestration",
+          "icon": "ip:Connection"
+        },
+        {
+          "name": "Agent to Agent Protocol",
+          "tier": "production",
+          "group": "Agents & orchestration",
+          "icon": "ip:Exchange"
+        },
+        {
+          "name": "LangGraph",
+          "tier": "production",
+          "icon": "langgraph",
+          "group": "Agents & orchestration"
+        },
+        {
+          "name": "LangChain",
+          "tier": "production",
+          "icon": "langchain",
+          "group": "Agents & orchestration"
+        },
+        {
+          "name": "Temporal",
+          "tier": "production",
+          "icon": "temporal",
+          "group": "Agents & orchestration"
+        },
+        {
+          "name": "Claude Agent Skills",
+          "tier": "production",
+          "icon": "claude",
+          "group": "Agents & orchestration"
+        },
+        {
+          "name": "CrewAI",
+          "tier": "familiar",
+          "icon": "crewai",
+          "group": "Agents & orchestration"
+        },
+        {
+          "name": "LlamaIndex",
+          "tier": "production",
+          "icon": "llamaindex",
+          "group": "Agents & orchestration"
+        },
+        {
+          "name": "Pydantic AI",
+          "tier": "production",
+          "icon": "pydantic",
+          "group": "Agents & orchestration"
+        },
+        {
+          "name": "Vercel AI SDK",
+          "tier": "familiar",
+          "icon": "vercel",
+          "group": "Agents & orchestration"
+        },
+        {
+          "name": "n8n",
+          "tier": "production",
+          "icon": "n8n",
+          "group": "Automation platforms"
+        },
+        {
+          "name": "Zapier",
+          "tier": "production",
+          "icon": "zapier",
+          "group": "Automation platforms"
+        },
+        {
+          "name": "Make",
+          "tier": "production",
+          "icon": "make",
+          "group": "Automation platforms"
+        },
+        {
+          "name": "RAG Architectures",
+          "tier": "production",
+          "group": "Retrieval & memory",
+          "icon": "ip:FileSearch"
+        },
+        {
+          "name": "Vector Databases",
+          "tier": "production",
+          "group": "Retrieval & memory",
+          "icon": "ip:DatabaseSearch"
+        },
+        {
+          "name": "Agent Memory",
+          "tier": "production",
+          "group": "Retrieval & memory",
+          "icon": "ip:Brain"
+        },
+        {
+          "name": "GraphRAG",
+          "tier": "familiar",
+          "group": "Retrieval & memory",
+          "icon": "ip:NetworkTree"
+        },
+        {
+          "name": "OpenAI, Anthropic, Gemini",
+          "tier": "daily",
+          "icon": "anthropic",
+          "group": "Models & inference"
+        },
+        {
+          "name": "Small Language Models",
+          "tier": "production",
+          "group": "Models & inference",
+          "icon": "ip:Chip"
+        },
+        {
+          "name": "Inference Engineering",
+          "tier": "production",
+          "group": "Models & inference",
+          "icon": "ip:Lightning"
+        },
+        {
+          "name": "Amazon Bedrock",
+          "tier": "production",
+          "icon": "bedrock",
+          "group": "Models & inference"
+        },
+        {
+          "name": "Hugging Face",
+          "tier": "production",
+          "icon": "huggingface",
+          "group": "Models & inference"
+        },
+        {
+          "name": "NLP",
+          "tier": "production",
+          "icon": "ip:BookOpen",
+          "group": "Models & inference"
+        },
+        {
+          "name": "On-device AI & WebGPU",
+          "tier": "production",
+          "icon": "webgpu",
+          "group": "Models & inference"
+        },
+        {
+          "name": "Prompt Caching & Token Cost Optimisation",
+          "tier": "daily",
+          "icon": "ip:Wallet",
+          "group": "Models & inference"
+        },
+        {
+          "name": "LLM Evals",
+          "tier": "daily",
+          "group": "Evals, observability & safety",
+          "icon": "ip:ChartHistogram"
+        },
+        {
+          "name": "AI Observability",
+          "tier": "daily",
+          "group": "Evals, observability & safety",
+          "icon": "ip:Monitor"
+        },
+        {
+          "name": "Guardrails & AI Safety",
+          "tier": "production",
+          "group": "Evals, observability & safety",
+          "icon": "ip:Protect"
+        },
+        {
+          "name": "LangFuse",
+          "tier": "daily",
+          "icon": "langfuse",
+          "group": "Evals, observability & safety"
+        },
+        {
+          "name": "LangSmith",
+          "tier": "production",
+          "icon": "langchain",
+          "group": "Evals, observability & safety"
+        },
+        {
+          "name": "Prompt Engineering",
+          "tier": "daily",
+          "group": "Practices",
+          "icon": "ip:Write"
+        },
+        {
+          "name": "Context Engineering",
+          "tier": "daily",
+          "group": "Practices",
+          "icon": "ip:Layers"
+        },
+        {
+          "name": "Loop Engineering",
+          "tier": "familiar",
+          "group": "Practices",
+          "icon": "ip:CycleArrow"
+        },
+        {
+          "name": "Harness Engineering",
+          "tier": "familiar",
+          "group": "Practices",
+          "icon": "ip:Tool"
+        },
+        {
+          "name": "Spec-Driven Development",
+          "tier": "familiar",
+          "group": "Practices",
+          "icon": "ip:ListCheckbox"
+        },
+        {
+          "name": "LiveKit Agents",
+          "tier": "production",
+          "icon": "livekit",
+          "group": "Voice & realtime AI"
+        },
+        {
+          "name": "Retell AI",
+          "tier": "production",
+          "icon": "retell",
+          "group": "Voice & realtime AI"
+        },
+        {
+          "name": "Deepgram",
+          "tier": "production",
+          "icon": "deepgram",
+          "group": "Voice & realtime AI"
+        },
+        {
+          "name": "Cartesia",
+          "tier": "production",
+          "icon": "cartesia",
+          "group": "Voice & realtime AI"
+        },
+        {
+          "name": "Tavus Video Avatars",
+          "tier": "production",
+          "icon": "ip:Video",
+          "group": "Voice & realtime AI"
+        }
       ]
     },
     "Backend Development": {
       "rating": 5,
       "items": [
-        "Java - Spring Boot",
-        "Python - FastAPI, Django",
-        "JS/TS - Node.js",
-        "APIs & Microservices",
-        "Distributed Systems",
-        "Multi-Tenant Architecture",
-        "Software Architecture",
-        "Cloud Native Architecture",
-        "WebSockets, gRPC, SSE",
-        "Event Driven Architecture",
-        "Test Driven Development",
-        "LLD & HLD"
+        {
+          "name": "Java - Spring Boot",
+          "tier": "daily",
+          "icon": "springboot",
+          "group": "Frameworks & protocols"
+        },
+        {
+          "name": "Python - FastAPI, Django",
+          "tier": "production",
+          "icon": "fastapi",
+          "group": "Frameworks & protocols"
+        },
+        {
+          "name": "JS/TS - Node.js",
+          "tier": "production",
+          "icon": "nodedotjs",
+          "group": "Frameworks & protocols"
+        },
+        {
+          "name": "WebSockets, gRPC, SSE",
+          "tier": "production",
+          "icon": "socketdotio",
+          "group": "Frameworks & protocols"
+        },
+        {
+          "name": "Express.js",
+          "tier": "production",
+          "icon": "express",
+          "group": "Frameworks & protocols"
+        },
+        {
+          "name": "JPA & Hibernate",
+          "tier": "production",
+          "icon": "hibernate",
+          "group": "Frameworks & protocols"
+        },
+        {
+          "name": "REST APIs",
+          "tier": "daily",
+          "icon": "ip:ApiApp",
+          "group": "Frameworks & protocols"
+        },
+        {
+          "name": "APIs & Microservices",
+          "tier": "daily",
+          "icon": "ip:Api",
+          "group": "Architecture styles"
+        },
+        {
+          "name": "Distributed Systems",
+          "tier": "daily",
+          "icon": "ip:ConnectionPoint",
+          "group": "Architecture styles"
+        },
+        {
+          "name": "Multi-Tenant Architecture",
+          "tier": "daily",
+          "icon": "ip:BuildingOne",
+          "group": "Architecture styles"
+        },
+        {
+          "name": "Cloud Native Architecture",
+          "tier": "production",
+          "icon": "ip:LinkCloud",
+          "group": "Architecture styles"
+        },
+        {
+          "name": "Event Driven Architecture",
+          "tier": "production",
+          "icon": "ip:Broadcast",
+          "group": "Architecture styles"
+        },
+        {
+          "name": "Pub/Sub",
+          "tier": "production",
+          "icon": "googlepubsub",
+          "group": "Architecture styles"
+        },
+        {
+          "name": "Eureka & Service Discovery",
+          "tier": "production",
+          "icon": "spring",
+          "group": "Architecture styles"
+        },
+        {
+          "name": "Software Architecture",
+          "tier": "daily",
+          "icon": "ip:TreeDiagram",
+          "group": "Design & practice"
+        },
+        {
+          "name": "LLD & HLD",
+          "tier": "daily",
+          "icon": "ip:Components",
+          "group": "Design & practice"
+        },
+        {
+          "name": "Test Driven Development",
+          "tier": "production",
+          "icon": "ip:TestTube",
+          "group": "Design & practice"
+        },
+        {
+          "name": "Inter-Process Communication",
+          "tier": "production",
+          "icon": "ip:Transfer",
+          "group": "Design & practice"
+        },
+        {
+          "name": "Caching Strategies & CDN",
+          "tier": "production",
+          "icon": "ip:SpeedOne",
+          "group": "Design & practice"
+        },
+        {
+          "name": "Parallel Programming",
+          "tier": "familiar",
+          "icon": "ip:BranchOne",
+          "group": "Design & practice"
+        }
       ]
     },
     "Databases": {
       "rating": 4.5,
       "items": [
-        "PostgreSQL & MySQL",
-        "MongoDB & FireStore",
-        "ClickHouse",
-        "BigQuery",
-        "Cassandra & DynamoDB",
-        "Redis",
-        "Pinecone, Mem0, Neo4j",
-        "Elasticsearch"
+        {
+          "name": "PostgreSQL & MySQL",
+          "tier": "daily",
+          "icon": "postgresql",
+          "group": "Relational & analytical"
+        },
+        {
+          "name": "RDS & Aurora",
+          "tier": "production",
+          "icon": "rds",
+          "group": "Relational & analytical"
+        },
+        {
+          "name": "ClickHouse",
+          "tier": "production",
+          "icon": "clickhouse",
+          "group": "Relational & analytical"
+        },
+        {
+          "name": "BigQuery",
+          "tier": "production",
+          "icon": "googlebigquery",
+          "group": "Relational & analytical"
+        },
+        {
+          "name": "Supabase",
+          "tier": "production",
+          "icon": "supabase",
+          "group": "Relational & analytical"
+        },
+        {
+          "name": "MongoDB & FireStore",
+          "tier": "production",
+          "icon": "mongodb",
+          "group": "NoSQL & caching"
+        },
+        {
+          "name": "DynamoDB",
+          "tier": "production",
+          "icon": "dynamodb",
+          "group": "NoSQL & caching"
+        },
+        {
+          "name": "Cassandra",
+          "tier": "familiar",
+          "icon": "apachecassandra",
+          "group": "NoSQL & caching"
+        },
+        {
+          "name": "Redis",
+          "tier": "production",
+          "icon": "redis",
+          "group": "NoSQL & caching"
+        },
+        {
+          "name": "MongoDB Atlas",
+          "tier": "production",
+          "icon": "mongodb",
+          "group": "NoSQL & caching"
+        },
+        {
+          "name": "Pinecone, Mem0, Neo4j",
+          "tier": "production",
+          "icon": "neo4j",
+          "group": "Search, vector & graph"
+        },
+        {
+          "name": "Elasticsearch",
+          "tier": "familiar",
+          "icon": "elasticsearch",
+          "group": "Search, vector & graph"
+        },
+        {
+          "name": "Milvus",
+          "tier": "production",
+          "icon": "milvus",
+          "group": "Search, vector & graph"
+        },
+        {
+          "name": "Geospatial Queries",
+          "tier": "production",
+          "icon": "ip:Local",
+          "group": "Search, vector & graph"
+        },
+        {
+          "name": "Qdrant",
+          "tier": "production",
+          "icon": "qdrant",
+          "group": "Search, vector & graph"
+        },
+        {
+          "name": "pgvector",
+          "tier": "production",
+          "icon": "postgresql",
+          "group": "Search, vector & graph"
+        },
+        {
+          "name": "Chroma",
+          "tier": "production",
+          "icon": "chroma",
+          "group": "Search, vector & graph"
+        }
       ]
     },
     "Cloud & DevOps": {
       "rating": 4.0,
       "items": [
-        "AWS",
-        "GCP",
-        "Docker",
-        "Kubernetes",
-        "CI/CD",
-        "Terraform",
-        "Serverless Architecture",
-        "FinOps"
+        {
+          "name": "AWS",
+          "tier": "daily",
+          "icon": "aws",
+          "group": "Cloud & cost"
+        },
+        {
+          "name": "GCP",
+          "tier": "production",
+          "icon": "googlecloud",
+          "group": "Cloud & cost"
+        },
+        {
+          "name": "Serverless Architecture",
+          "tier": "familiar",
+          "icon": "ip:Cloudy",
+          "group": "Cloud & cost"
+        },
+        {
+          "name": "FinOps",
+          "tier": "familiar",
+          "icon": "ip:Wallet",
+          "group": "Cloud & cost"
+        },
+        {
+          "name": "Docker",
+          "tier": "daily",
+          "icon": "docker",
+          "group": "Containers & delivery"
+        },
+        {
+          "name": "Kubernetes",
+          "tier": "daily",
+          "icon": "kubernetes",
+          "group": "Containers & delivery"
+        },
+        {
+          "name": "CI/CD",
+          "tier": "production",
+          "icon": "githubactions",
+          "group": "Containers & delivery"
+        },
+        {
+          "name": "Terraform",
+          "tier": "production",
+          "icon": "terraform",
+          "group": "Containers & delivery"
+        },
+        {
+          "name": "Jenkins",
+          "tier": "production",
+          "icon": "jenkins",
+          "group": "Containers & delivery"
+        },
+        {
+          "name": "GitHub Actions",
+          "tier": "daily",
+          "icon": "githubactions",
+          "group": "Containers & delivery"
+        },
+        {
+          "name": "Helm",
+          "tier": "production",
+          "icon": "helm",
+          "group": "Containers & delivery"
+        },
+        {
+          "name": "Argo CD",
+          "tier": "production",
+          "icon": "argo",
+          "group": "Containers & delivery"
+        },
+        {
+          "name": "CloudFormation",
+          "tier": "familiar",
+          "icon": "cloudformation",
+          "group": "Infrastructure as code"
+        },
+        {
+          "name": "ARM & Bicep",
+          "tier": "familiar",
+          "icon": "azure",
+          "group": "Infrastructure as code"
+        },
+        {
+          "name": "API Gateways",
+          "tier": "production",
+          "icon": "ip:RouterOne",
+          "group": "Networking & traffic"
+        },
+        {
+          "name": "Load Balancing",
+          "tier": "production",
+          "icon": "ip:Scale",
+          "group": "Networking & traffic"
+        },
+        {
+          "name": "Kubernetes Ingress",
+          "tier": "production",
+          "icon": "nginx",
+          "group": "Networking & traffic"
+        },
+        {
+          "name": "Grafana",
+          "tier": "production",
+          "icon": "grafana",
+          "group": "Observability"
+        },
+        {
+          "name": "Prometheus",
+          "tier": "production",
+          "icon": "prometheus",
+          "group": "Observability"
+        },
+        {
+          "name": "OpenTelemetry",
+          "tier": "production",
+          "icon": "opentelemetry",
+          "group": "Observability"
+        },
+        {
+          "name": "JFrog Artifactory",
+          "tier": "production",
+          "icon": "jfrog",
+          "group": "Artifacts & code quality"
+        },
+        {
+          "name": "SonarQube",
+          "tier": "production",
+          "icon": "sonarqubeserver",
+          "group": "Artifacts & code quality"
+        },
+        {
+          "name": "S3",
+          "tier": "daily",
+          "icon": "s3",
+          "group": "AWS services"
+        },
+        {
+          "name": "Lambda",
+          "tier": "production",
+          "icon": "lambda",
+          "group": "AWS services"
+        },
+        {
+          "name": "SageMaker",
+          "tier": "production",
+          "icon": "aws",
+          "group": "AWS services"
+        },
+        {
+          "name": "ECS & EKS",
+          "tier": "production",
+          "icon": "eks",
+          "group": "AWS services"
+        },
+        {
+          "name": "SQS & SNS",
+          "tier": "production",
+          "icon": "sqs",
+          "group": "AWS services"
+        },
+        {
+          "name": "CloudWatch",
+          "tier": "production",
+          "icon": "cloudwatch",
+          "group": "AWS services"
+        },
+        {
+          "name": "IAM",
+          "tier": "production",
+          "icon": "iam",
+          "group": "AWS services"
+        },
+        {
+          "name": "Step Functions",
+          "tier": "familiar",
+          "icon": "stepfunctions",
+          "group": "AWS services"
+        },
+        {
+          "name": "EventBridge",
+          "tier": "familiar",
+          "icon": "eventbridge",
+          "group": "AWS services"
+        }
+      ]
+    },
+    "Security": {
+      "rating": 4.0,
+      "items": [
+        {
+          "name": "SSO",
+          "tier": "daily",
+          "icon": "ip:IdCard",
+          "group": "Identity & access"
+        },
+        {
+          "name": "OAuth 2.0 & OIDC",
+          "tier": "daily",
+          "icon": "openid",
+          "group": "Identity & access"
+        },
+        {
+          "name": "SAML",
+          "tier": "production",
+          "icon": "ip:Passport",
+          "group": "Identity & access"
+        },
+        {
+          "name": "Keycloak",
+          "tier": "production",
+          "icon": "keycloak",
+          "group": "Identity & access"
+        },
+        {
+          "name": "Auth0",
+          "tier": "production",
+          "icon": "auth0",
+          "group": "Identity & access"
+        },
+        {
+          "name": "JWT",
+          "tier": "daily",
+          "icon": "jsonwebtokens",
+          "group": "Identity & access"
+        },
+        {
+          "name": "API Token Auth",
+          "tier": "daily",
+          "icon": "ip:Ticket",
+          "group": "Identity & access"
+        },
+        {
+          "name": "RBAC",
+          "tier": "production",
+          "icon": "ip:Permissions",
+          "group": "Authorization & isolation"
+        },
+        {
+          "name": "Tenant Data Isolation",
+          "tier": "production",
+          "icon": "ip:LockOne",
+          "group": "Authorization & isolation"
+        },
+        {
+          "name": "API Gateways & Rate Limiting",
+          "tier": "production",
+          "icon": "ip:Protect",
+          "group": "App & API security"
+        },
+        {
+          "name": "Secrets Management",
+          "tier": "production",
+          "icon": "ip:Key",
+          "group": "App & API security"
+        },
+        {
+          "name": "OWASP Top 10",
+          "tier": "familiar",
+          "icon": "owasp",
+          "group": "App & API security"
+        },
+        {
+          "name": "Cloud Security",
+          "tier": "production",
+          "icon": "ip:ShieldAdd",
+          "group": "App & API security"
+        },
+        {
+          "name": "Data Protection & Vulnerability Detection",
+          "tier": "production",
+          "icon": "ip:Bug",
+          "group": "App & API security"
+        },
+        {
+          "name": "Snyk",
+          "tier": "familiar",
+          "icon": "snyk",
+          "group": "App & API security"
+        },
+        {
+          "name": "SOC 2",
+          "tier": "production",
+          "icon": "ip:Seal",
+          "group": "Compliance"
+        },
+        {
+          "name": "GDPR",
+          "tier": "production",
+          "icon": "ip:Earth",
+          "group": "Compliance"
+        },
+        {
+          "name": "HIPAA",
+          "tier": "production",
+          "icon": "ip:HospitalFour",
+          "group": "Compliance"
+        },
+        {
+          "name": "ISO 27001",
+          "tier": "familiar",
+          "icon": "ip:Certificate",
+          "group": "Compliance"
+        },
+        {
+          "name": "Audit Logging",
+          "tier": "production",
+          "icon": "ip:Audit",
+          "group": "Compliance"
+        },
+        {
+          "name": "Privacy-compliant Analytics",
+          "tier": "production",
+          "icon": "ip:DataLock",
+          "group": "Compliance"
+        }
+      ]
+    },
+    "Integrations": {
+      "rating": 4.5,
+      "items": [
+        {
+          "name": "Google Workspace",
+          "tier": "production",
+          "icon": "google",
+          "group": "Workspace & messaging"
+        },
+        {
+          "name": "Gmail",
+          "tier": "production",
+          "icon": "gmail",
+          "group": "Workspace & messaging"
+        },
+        {
+          "name": "Google Calendar",
+          "tier": "production",
+          "icon": "googlecalendar",
+          "group": "Workspace & messaging"
+        },
+        {
+          "name": "Directory Sync",
+          "tier": "production",
+          "icon": "ip:EveryUser",
+          "group": "Workspace & messaging"
+        },
+        {
+          "name": "Slack",
+          "tier": "production",
+          "icon": "slack",
+          "group": "Workspace & messaging"
+        },
+        {
+          "name": "SendGrid & Sub-users",
+          "tier": "production",
+          "icon": "sendgrid",
+          "group": "Workspace & messaging"
+        },
+        {
+          "name": "Microsoft 365",
+          "tier": "production",
+          "icon": "microsoft",
+          "group": "Workspace & messaging"
+        },
+        {
+          "name": "Salesforce",
+          "tier": "production",
+          "icon": "salesforce",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "CRM Platforms",
+          "tier": "production",
+          "icon": "ip:Peoples",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "Marketing Automation",
+          "tier": "production",
+          "icon": "ip:ChartLine",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "Analytics Platforms",
+          "tier": "production",
+          "icon": "ip:Pie",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "RudderStack",
+          "tier": "production",
+          "icon": "rudderstack",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "Segment",
+          "tier": "production",
+          "icon": "segment",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "HubSpot",
+          "tier": "production",
+          "icon": "hubspot",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "Marketo",
+          "tier": "production",
+          "icon": "marketo",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "Google Analytics",
+          "tier": "production",
+          "icon": "googleanalytics",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "Google Ads",
+          "tier": "production",
+          "icon": "googleads",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "Mixpanel",
+          "tier": "production",
+          "icon": "mixpanel",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "Intercom",
+          "tier": "production",
+          "icon": "intercom",
+          "group": "CRM & go-to-market"
+        },
+        {
+          "name": "Customer SSO & IdP",
+          "tier": "daily",
+          "icon": "ip:IdCard",
+          "group": "Identity & access"
+        },
+        {
+          "name": "OAuth App Integrations",
+          "tier": "daily",
+          "icon": "openid",
+          "group": "Identity & access"
+        },
+        {
+          "name": "Domain-wide Delegation",
+          "tier": "production",
+          "icon": "ip:Key",
+          "group": "Identity & access"
+        },
+        {
+          "name": "Microsoft Entra ID",
+          "tier": "production",
+          "icon": "microsoft",
+          "group": "Identity & access"
+        },
+        {
+          "name": "Anthropic & OpenAI APIs",
+          "tier": "daily",
+          "icon": "anthropic",
+          "group": "Services & documents"
+        },
+        {
+          "name": "GCP APIs",
+          "tier": "production",
+          "icon": "googlecloud",
+          "group": "Services & documents"
+        },
+        {
+          "name": "E-signature",
+          "tier": "production",
+          "icon": "ip:Edit",
+          "group": "Services & documents"
+        },
+        {
+          "name": "Mailing Services",
+          "tier": "production",
+          "icon": "ip:Mail",
+          "group": "Services & documents"
+        },
+        {
+          "name": "25+ SaaS Data Integrations",
+          "tier": "daily",
+          "icon": "ip:Sync",
+          "group": "Data sync"
+        },
+        {
+          "name": "Event Handling",
+          "tier": "production",
+          "icon": "ip:Broadcast",
+          "group": "Data sync"
+        },
+        {
+          "name": "Kubernetes Data Extraction",
+          "tier": "production",
+          "icon": "kubernetes",
+          "group": "Data sync"
+        }
       ]
     },
     "Programming Languages": {
       "rating": 4.5,
       "items": [
-        "Java",
-        "Python",
-        "JavaScript & TypeScript",
-        "GoLang",
-        "C++",
-        "SQL"
+        {
+          "name": "Java",
+          "tier": "daily",
+          "icon": "openjdk",
+          "group": "Server-side"
+        },
+        {
+          "name": "Python",
+          "tier": "daily",
+          "icon": "python",
+          "group": "Server-side"
+        },
+        {
+          "name": "GoLang",
+          "tier": "familiar",
+          "icon": "go",
+          "group": "Server-side"
+        },
+        {
+          "name": "JavaScript & TypeScript",
+          "tier": "production",
+          "icon": "typescript",
+          "group": "Web & query"
+        },
+        {
+          "name": "SQL",
+          "tier": "daily",
+          "icon": "mysql",
+          "group": "Web & query"
+        },
+        {
+          "name": "C++",
+          "tier": "familiar",
+          "icon": "cplusplus",
+          "group": "Systems"
+        },
+        {
+          "name": "Bash & Shell",
+          "tier": "daily",
+          "icon": "gnubash",
+          "group": "Systems"
+        },
+        {
+          "name": "Kotlin",
+          "tier": "familiar",
+          "icon": "kotlin",
+          "group": "Mobile"
+        },
+        {
+          "name": "Dart",
+          "tier": "familiar",
+          "icon": "dart",
+          "group": "Mobile"
+        }
       ]
     },
     "Tools & Other": {
       "rating": 4,
       "items": [
-        "Kafka",
-        "RabbitMQ",
-        "Git & GitHub",
-        "Linux, Windows, macOS",
-        "VSCode, Cursor, JetBrains",
-        "Postman"
+        {
+          "name": "Kafka",
+          "tier": "production",
+          "icon": "apachekafka",
+          "group": "Messaging"
+        },
+        {
+          "name": "RabbitMQ",
+          "tier": "production",
+          "icon": "rabbitmq",
+          "group": "Messaging"
+        },
+        {
+          "name": "Git & GitHub",
+          "tier": "daily",
+          "icon": "github",
+          "group": "Developer tools"
+        },
+        {
+          "name": "VSCode, JetBrains",
+          "tier": "daily",
+          "icon": "jetbrains",
+          "group": "Developer tools"
+        },
+        {
+          "name": "Postman",
+          "tier": "daily",
+          "icon": "postman",
+          "group": "Developer tools"
+        },
+        {
+          "name": "Linux, Windows, macOS",
+          "tier": "daily",
+          "icon": "linux",
+          "group": "Developer tools"
+        },
+        {
+          "name": "GitLab",
+          "tier": "production",
+          "icon": "gitlab",
+          "group": "Developer tools"
+        },
+        {
+          "name": "Claude Code",
+          "tier": "daily",
+          "icon": "claudecode",
+          "group": "AI coding agents"
+        },
+        {
+          "name": "Codex",
+          "tier": "production",
+          "icon": "codex",
+          "group": "AI coding agents"
+        },
+        {
+          "name": "Kiro",
+          "tier": "familiar",
+          "icon": "kiro",
+          "group": "AI coding agents"
+        },
+        {
+          "name": "Cursor",
+          "tier": "daily",
+          "icon": "cursor",
+          "group": "AI coding agents"
+        },
+        {
+          "name": "Antigravity",
+          "tier": "familiar",
+          "icon": "ip:Planet",
+          "group": "AI coding agents"
+        },
+        {
+          "name": "Mermaid",
+          "tier": "daily",
+          "icon": "mermaid",
+          "group": "Diagrams & docs"
+        },
+        {
+          "name": "PlantUML",
+          "tier": "production",
+          "icon": "plantuml",
+          "group": "Diagrams & docs"
+        },
+        {
+          "name": "Jira",
+          "tier": "daily",
+          "icon": "jira",
+          "group": "Collaboration"
+        },
+        {
+          "name": "Confluence",
+          "tier": "production",
+          "icon": "confluence",
+          "group": "Collaboration"
+        },
+        {
+          "name": "Notion",
+          "tier": "daily",
+          "icon": "notion",
+          "group": "Collaboration"
+        }
       ]
     },
     "Frontend Development": {
       "rating": 3.5,
       "items": [
-        "React",
-        "Angular",
-        "TypeScript",
-        "Next.js",
-        "Redux",
-        "Vite"
+        {
+          "name": "React",
+          "tier": "production",
+          "icon": "react",
+          "group": "Frameworks"
+        },
+        {
+          "name": "Angular",
+          "tier": "production",
+          "icon": "angular",
+          "group": "Frameworks"
+        },
+        {
+          "name": "Next.js",
+          "tier": "familiar",
+          "icon": "nextdotjs",
+          "group": "Frameworks"
+        },
+        {
+          "name": "TypeScript",
+          "tier": "production",
+          "icon": "typescript",
+          "group": "Types, state & tooling"
+        },
+        {
+          "name": "Redux",
+          "tier": "production",
+          "icon": "redux",
+          "group": "Types, state & tooling"
+        },
+        {
+          "name": "Vite",
+          "tier": "production",
+          "icon": "vite",
+          "group": "Types, state & tooling"
+        },
+        {
+          "name": "HTML5",
+          "tier": "daily",
+          "icon": "html5",
+          "group": "Markup & styling"
+        },
+        {
+          "name": "CSS3",
+          "tier": "daily",
+          "icon": "css",
+          "group": "Markup & styling"
+        },
+        {
+          "name": "Tailwind CSS",
+          "tier": "production",
+          "icon": "tailwindcss",
+          "group": "Markup & styling"
+        },
+        {
+          "name": "Material UI",
+          "tier": "production",
+          "icon": "mui",
+          "group": "Markup & styling"
+        },
+        {
+          "name": "ES6+",
+          "tier": "daily",
+          "icon": "javascript",
+          "group": "Markup & styling"
+        },
+        {
+          "name": "KaTeX & Markdown",
+          "tier": "production",
+          "icon": "markdown",
+          "group": "Markup & styling"
+        },
+        {
+          "name": "SSR",
+          "tier": "production",
+          "icon": "ip:ApplicationOne",
+          "group": "Rendering & architecture"
+        },
+        {
+          "name": "Module Federation",
+          "tier": "production",
+          "icon": "ip:Puzzle",
+          "group": "Rendering & architecture"
+        },
+        {
+          "name": "WebRTC",
+          "tier": "production",
+          "icon": "webrtc",
+          "group": "Rendering & architecture"
+        },
+        {
+          "name": "Offline-first & PWA",
+          "tier": "production",
+          "icon": "pwa",
+          "group": "Rendering & architecture"
+        },
+        {
+          "name": "React Native",
+          "tier": "production",
+          "icon": "react",
+          "group": "Mobile & desktop"
+        },
+        {
+          "name": "Electron",
+          "tier": "familiar",
+          "icon": "electron",
+          "group": "Mobile & desktop"
+        },
+        {
+          "name": "Android",
+          "tier": "familiar",
+          "icon": "android",
+          "group": "Mobile & desktop"
+        },
+        {
+          "name": "Flutter",
+          "tier": "familiar",
+          "icon": "flutter",
+          "group": "Mobile & desktop"
+        }
       ]
     },
     "Data Science": {
       "rating": 3.5,
       "items": [
-        "Big Data Analytics",
-        "Data Visualization",
-        "Data Engineering",
-        "Data Warehousing",
-        "ML & DL",
-        "Artificial Intelligence"
+        {
+          "name": "Data Engineering",
+          "tier": "production",
+          "icon": "ip:DataSwitching",
+          "group": "Data engineering"
+        },
+        {
+          "name": "Data Warehousing",
+          "tier": "production",
+          "icon": "ip:Warehousing",
+          "group": "Data engineering"
+        },
+        {
+          "name": "Big Data Analytics",
+          "tier": "production",
+          "icon": "ip:DataScreen",
+          "group": "Data engineering"
+        },
+        {
+          "name": "Databricks Lakehouse",
+          "tier": "production",
+          "icon": "databricks",
+          "group": "Data engineering"
+        },
+        {
+          "name": "Stream Processing",
+          "tier": "production",
+          "icon": "ip:Water",
+          "group": "Data engineering"
+        },
+        {
+          "name": "Big Data Systems",
+          "tier": "production",
+          "icon": "apachehadoop",
+          "group": "Data engineering"
+        },
+        {
+          "name": "Distributed Computing",
+          "tier": "production",
+          "icon": "apachespark",
+          "group": "Data engineering"
+        },
+        {
+          "name": "Real-time Monitoring & Analytics",
+          "tier": "production",
+          "icon": "ip:Dashboard",
+          "group": "Data engineering"
+        },
+        {
+          "name": "Airflow",
+          "tier": "familiar",
+          "icon": "apacheairflow",
+          "group": "Data engineering"
+        },
+        {
+          "name": "dbt",
+          "tier": "familiar",
+          "icon": "dbt",
+          "group": "Data engineering"
+        },
+        {
+          "name": "Snowflake",
+          "tier": "familiar",
+          "icon": "snowflake",
+          "group": "Data engineering"
+        },
+        {
+          "name": "Data Visualization",
+          "tier": "familiar",
+          "icon": "ip:ChartPie",
+          "group": "Analysis & ML"
+        },
+        {
+          "name": "ML & DL",
+          "tier": "familiar",
+          "icon": "pytorch",
+          "group": "Analysis & ML"
+        },
+        {
+          "name": "Artificial Intelligence",
+          "tier": "production",
+          "icon": "ip:Brain",
+          "group": "Analysis & ML"
+        },
+        {
+          "name": "Computer Vision & OpenCV",
+          "tier": "familiar",
+          "icon": "opencv",
+          "group": "Analysis & ML"
+        },
+        {
+          "name": "Jupyter",
+          "tier": "production",
+          "icon": "jupyter",
+          "group": "Analysis & ML"
+        },
+        {
+          "name": "Pandas & NumPy",
+          "tier": "production",
+          "icon": "pandas",
+          "group": "Analysis & ML"
+        },
+        {
+          "name": "scikit-learn",
+          "tier": "production",
+          "icon": "scikitlearn",
+          "group": "Analysis & ML"
+        },
+        {
+          "name": "PyTorch",
+          "tier": "familiar",
+          "icon": "pytorch",
+          "group": "Analysis & ML"
+        },
+        {
+          "name": "Reinforcement Learning",
+          "tier": "familiar",
+          "icon": "ip:Cycle",
+          "group": "Analysis & ML"
+        }
+      ]
+    },
+    "Engineering & Delivery": {
+      "rating": 4.5,
+      "items": [
+        {
+          "name": "System Design",
+          "tier": "daily",
+          "icon": "ip:TreeDiagram",
+          "group": "Craft"
+        },
+        {
+          "name": "Data Structures & Algorithms",
+          "tier": "daily",
+          "icon": "ip:Code",
+          "group": "Craft"
+        },
+        {
+          "name": "Code Reviews",
+          "tier": "daily",
+          "icon": "ip:CheckCorrect",
+          "group": "Craft"
+        },
+        {
+          "name": "Embedded & Low-memory Apps",
+          "tier": "production",
+          "icon": "ip:Chip",
+          "group": "Craft"
+        },
+        {
+          "name": "Forward-deployed Engineering",
+          "tier": "daily",
+          "icon": "ip:UserPositioning",
+          "group": "People & delivery"
+        },
+        {
+          "name": "Customer Onboarding & Rollouts",
+          "tier": "daily",
+          "icon": "ip:Rocket",
+          "group": "People & delivery"
+        },
+        {
+          "name": "Team Leadership & Mentoring",
+          "tier": "production",
+          "icon": "ip:Peoples",
+          "group": "People & delivery"
+        },
+        {
+          "name": "Technical Writing & Docs",
+          "tier": "daily",
+          "icon": "ip:Write",
+          "group": "People & delivery"
+        },
+        {
+          "name": "Performance Tuning",
+          "tier": "production",
+          "icon": "ip:SpeedOne",
+          "group": "Impact"
+        },
+        {
+          "name": "Cost Optimisation",
+          "tier": "production",
+          "icon": "ip:Wallet",
+          "group": "Impact"
+        }
       ]
     }
   },
+  "skillStack": [
+    {
+      "layer": "Interfaces",
+      "note": "Web, mobile and desktop apps",
+      "color": "cyan",
+      "items": [
+        {
+          "name": "React",
+          "icon": "react"
+        },
+        {
+          "name": "Angular",
+          "icon": "angular"
+        },
+        {
+          "name": "TypeScript",
+          "icon": "typescript"
+        },
+        {
+          "name": "Next.js",
+          "icon": "nextdotjs"
+        },
+        {
+          "name": "Redux",
+          "icon": "redux"
+        },
+        {
+          "name": "Vite",
+          "icon": "vite"
+        },
+        {
+          "name": "React Native",
+          "icon": "react"
+        },
+        {
+          "name": "Android",
+          "icon": "android"
+        },
+        {
+          "name": "Flutter",
+          "icon": "flutter"
+        },
+        {
+          "name": "Electron",
+          "icon": "electron"
+        },
+        {
+          "name": "PWA",
+          "icon": "pwa"
+        }
+      ]
+    },
+    {
+      "layer": "AI layer",
+      "note": "Agents that reason, call tools and get measured",
+      "color": "violet",
+      "items": [
+        {
+          "name": "Claude",
+          "icon": "claude"
+        },
+        {
+          "name": "Amazon Bedrock",
+          "icon": "bedrock"
+        },
+        {
+          "name": "LangGraph",
+          "icon": "langgraph"
+        },
+        {
+          "name": "LangChain",
+          "icon": "langchain"
+        },
+        {
+          "name": "Model Context Protocol",
+          "icon": "ip:Connection"
+        },
+        {
+          "name": "Ollama",
+          "icon": "ollama"
+        },
+        {
+          "name": "Hugging Face",
+          "icon": "huggingface"
+        },
+        {
+          "name": "n8n",
+          "icon": "n8n"
+        },
+        {
+          "name": "Zapier",
+          "icon": "zapier"
+        },
+        {
+          "name": "Retell AI",
+          "icon": "retell"
+        },
+        {
+          "name": "LiveKit",
+          "icon": "livekit"
+        },
+        {
+          "name": "LlamaIndex",
+          "icon": "llamaindex"
+        },
+        {
+          "name": "Pydantic AI",
+          "icon": "pydantic"
+        },
+        {
+          "name": "SageMaker",
+          "icon": "aws"
+        }
+      ]
+    },
+    {
+      "layer": "Services",
+      "note": "APIs, auth and integrations at multi-tenant scale",
+      "color": "magenta",
+      "items": [
+        {
+          "name": "Spring Boot",
+          "icon": "springboot"
+        },
+        {
+          "name": "FastAPI",
+          "icon": "fastapi"
+        },
+        {
+          "name": "Django",
+          "icon": "django"
+        },
+        {
+          "name": "Node.js",
+          "icon": "nodedotjs"
+        },
+        {
+          "name": "Temporal",
+          "icon": "temporal"
+        },
+        {
+          "name": "Keycloak",
+          "icon": "keycloak"
+        },
+        {
+          "name": "Auth0",
+          "icon": "auth0"
+        },
+        {
+          "name": "Nginx",
+          "icon": "nginx"
+        }
+      ]
+    },
+    {
+      "layer": "Integrations",
+      "note": "The SaaS, identity and AI services it connects to",
+      "color": "teal",
+      "items": [
+        {
+          "name": "Salesforce",
+          "icon": "salesforce"
+        },
+        {
+          "name": "Slack",
+          "icon": "slack"
+        },
+        {
+          "name": "SendGrid",
+          "icon": "sendgrid"
+        },
+        {
+          "name": "Google Workspace",
+          "icon": "google"
+        },
+        {
+          "name": "Gmail",
+          "icon": "gmail"
+        },
+        {
+          "name": "Anthropic & OpenAI",
+          "icon": "openai"
+        },
+        {
+          "name": "Customer SSO & IdP",
+          "icon": "ip:IdCard"
+        },
+        {
+          "name": "RudderStack",
+          "icon": "rudderstack"
+        },
+        {
+          "name": "Microsoft Entra ID",
+          "icon": "microsoft"
+        },
+        {
+          "name": "HubSpot",
+          "icon": "hubspot"
+        },
+        {
+          "name": "25+ SaaS platforms",
+          "icon": "ip:Sync"
+        }
+      ]
+    },
+    {
+      "layer": "Messaging",
+      "note": "Events and queues between services",
+      "color": "coral",
+      "items": [
+        {
+          "name": "Kafka",
+          "icon": "apachekafka"
+        },
+        {
+          "name": "RabbitMQ",
+          "icon": "rabbitmq"
+        },
+        {
+          "name": "Redis",
+          "icon": "redis"
+        },
+        {
+          "name": "WebSockets & SSE",
+          "icon": "socketdotio"
+        }
+      ]
+    },
+    {
+      "layer": "Data",
+      "note": "Operational, analytical and vector stores",
+      "color": "amber",
+      "items": [
+        {
+          "name": "Databricks",
+          "icon": "databricks"
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql"
+        },
+        {
+          "name": "RDS & Aurora",
+          "icon": "rds"
+        },
+        {
+          "name": "DynamoDB",
+          "icon": "dynamodb"
+        },
+        {
+          "name": "MongoDB",
+          "icon": "mongodb"
+        },
+        {
+          "name": "ClickHouse",
+          "icon": "clickhouse"
+        },
+        {
+          "name": "BigQuery",
+          "icon": "googlebigquery"
+        },
+        {
+          "name": "Elasticsearch",
+          "icon": "elasticsearch"
+        },
+        {
+          "name": "Neo4j",
+          "icon": "neo4j"
+        },
+        {
+          "name": "Milvus",
+          "icon": "milvus"
+        },
+        {
+          "name": "Firebase",
+          "icon": "firebase"
+        },
+        {
+          "name": "Qdrant",
+          "icon": "qdrant"
+        },
+        {
+          "name": "pgvector",
+          "icon": "postgresql"
+        },
+        {
+          "name": "Snowflake",
+          "icon": "snowflake"
+        },
+        {
+          "name": "S3",
+          "icon": "s3"
+        }
+      ]
+    },
+    {
+      "layer": "Platform",
+      "note": "Containers, clusters, cloud and delivery",
+      "color": "teal",
+      "items": [
+        {
+          "name": "AWS",
+          "icon": "aws"
+        },
+        {
+          "name": "Google Cloud",
+          "icon": "googlecloud"
+        },
+        {
+          "name": "Kubernetes",
+          "icon": "kubernetes"
+        },
+        {
+          "name": "Docker",
+          "icon": "docker"
+        },
+        {
+          "name": "Terraform",
+          "icon": "terraform"
+        },
+        {
+          "name": "GitHub Actions",
+          "icon": "githubactions"
+        },
+        {
+          "name": "Jenkins",
+          "icon": "jenkins"
+        },
+        {
+          "name": "Helm",
+          "icon": "helm"
+        },
+        {
+          "name": "Argo CD",
+          "icon": "argo"
+        },
+        {
+          "name": "Lambda",
+          "icon": "lambda"
+        },
+        {
+          "name": "S3",
+          "icon": "s3"
+        }
+      ]
+    },
+    {
+      "layer": "Observability",
+      "note": "Traces, metrics and evals that show what is really happening",
+      "color": "violet",
+      "items": [
+        {
+          "name": "LangFuse",
+          "icon": "langfuse"
+        },
+        {
+          "name": "LangSmith",
+          "icon": "langchain"
+        },
+        {
+          "name": "OpenTelemetry",
+          "icon": "opentelemetry"
+        },
+        {
+          "name": "Grafana",
+          "icon": "grafana"
+        },
+        {
+          "name": "Prometheus",
+          "icon": "prometheus"
+        },
+        {
+          "name": "CloudWatch",
+          "icon": "cloudwatch"
+        }
+      ]
+    },
+    {
+      "layer": "Security",
+      "note": "Identity, access and compliance across every layer",
+      "color": "magenta",
+      "items": [
+        {
+          "name": "Keycloak",
+          "icon": "keycloak"
+        },
+        {
+          "name": "Auth0",
+          "icon": "auth0"
+        },
+        {
+          "name": "OAuth 2.0 & OIDC",
+          "icon": "openid"
+        },
+        {
+          "name": "JWT",
+          "icon": "jsonwebtokens"
+        },
+        {
+          "name": "SAML",
+          "icon": "ip:Passport"
+        },
+        {
+          "name": "RBAC",
+          "icon": "ip:Permissions"
+        },
+        {
+          "name": "Secrets Management",
+          "icon": "ip:Key"
+        },
+        {
+          "name": "SOC 2",
+          "icon": "ip:Seal"
+        },
+        {
+          "name": "HIPAA",
+          "icon": "ip:HospitalFour"
+        },
+        {
+          "name": "GDPR",
+          "icon": "ip:Earth"
+        }
+      ]
+    },
+    {
+      "layer": "Workbench",
+      "note": "Where the code gets written",
+      "color": "cyan",
+      "items": [
+        {
+          "name": "Claude Code",
+          "icon": "claudecode"
+        },
+        {
+          "name": "Codex",
+          "icon": "codex"
+        },
+        {
+          "name": "Kiro",
+          "icon": "kiro"
+        },
+        {
+          "name": "Antigravity",
+          "icon": "ip:Planet"
+        },
+        {
+          "name": "Cursor",
+          "icon": "cursor"
+        },
+        {
+          "name": "JetBrains",
+          "icon": "jetbrains"
+        },
+        {
+          "name": "GitHub",
+          "icon": "github"
+        },
+        {
+          "name": "GitLab",
+          "icon": "gitlab"
+        },
+        {
+          "name": "Postman",
+          "icon": "postman"
+        },
+        {
+          "name": "Linux",
+          "icon": "linux"
+        },
+        {
+          "name": "SonarQube",
+          "icon": "sonarqubeserver"
+        },
+        {
+          "name": "JFrog",
+          "icon": "jfrog"
+        },
+        {
+          "name": "Mermaid",
+          "icon": "mermaid"
+        },
+        {
+          "name": "Jira",
+          "icon": "jira"
+        },
+        {
+          "name": "Notion",
+          "icon": "notion"
+        }
+      ]
+    }
+  ],
+  "skillHighlights": [
+    "AI & Agentic System Design",
+    "Multi-Agent Systems",
+    "Model Context Protocol",
+    "LangGraph",
+    "LangFuse",
+    "Python",
+    "Java - Spring Boot",
+    "Kubernetes",
+    "AWS",
+    "PostgreSQL & MySQL",
+    "Claude Code",
+    "Customer SSO & IdP"
+  ],
+  "skillProof": {
+    "AI & Agentic System Design": [
+      "GE HealthCare: agentic AI for healthcare workflows",
+      "RevSure AI: multi-agent workflow automation"
+    ],
+    "Agentic AI": [
+      "RevSure AI: LLM agents that automate customer workflows",
+      "GE HealthCare: agentic AI in healthcare operations"
+    ],
+    "Multi-Agent Systems": [
+      "RevSure AI: distributed agents with task delegation and parallel work",
+      "Project: Agentic Loan Lifecycle Intelligence Platform"
+    ],
+    "Model Context Protocol": [
+      "RevSure AI: MCP server exposing in-house APIs as agent tools"
+    ],
+    "Agent to Agent Protocol": [
+      "RevSure AI: agent-to-agent communication across workflows"
+    ],
+    "LangGraph": [
+      "Project: Agentic Loan Lifecycle Intelligence Platform"
+    ],
+    "LangChain": [
+      "Project: Agentic Loan Lifecycle Intelligence Platform"
+    ],
+    "LLM Evals": [
+      "GE HealthCare: eval suites for quality and regressions before release"
+    ],
+    "AI Observability": [
+      "GE HealthCare: tracing and metrics across LLM pipelines"
+    ],
+    "LangFuse": [
+      "GE HealthCare: LLM tracing and evals"
+    ],
+    "Small Language Models": [
+      "GE HealthCare: local SLM inference to keep healthcare data on-premises"
+    ],
+    "Inference Engineering": [
+      "GE HealthCare: on-prem inference within latency and cost budgets"
+    ],
+    "Amazon Bedrock": [
+      "Anthropic course: Claude with Amazon Bedrock",
+      "GE HealthCare: AWS-based AI/ML systems"
+    ],
+    "Retell AI": [
+      "Project: Voice Agent Platform for Logistics"
+    ],
+    "LiveKit Agents": [
+      "Project: Intelligent Voice Agent with Avatar"
+    ],
+    "Tavus Video Avatars": [
+      "Project: Intelligent Voice Agent with Avatar"
+    ],
+    "On-device AI & WebGPU": [
+      "Project: Promptuary Markdown, AI that runs in the browser"
+    ],
+    "Java - Spring Boot": [
+      "Finvolv: data security platform",
+      "Beskar Technologies: RevOps platform and e-signature microservice",
+      "Project: Hotel Booking Microservices Platform"
+    ],
+    "Python - FastAPI, Django": [
+      "Project: Voice Agent Platform for Logistics (FastAPI)",
+      "GE HealthCare: AI applications"
+    ],
+    "APIs & Microservices": [
+      "Beskar Technologies: REST APIs for third-party integrations",
+      "Rugged Monitoring: REST APIs for AI services"
+    ],
+    "Multi-Tenant Architecture": [
+      "RevSure AI: multi-tenant SaaS auth and data"
+    ],
+    "Inter-Process Communication": [
+      "Rugged Monitoring: IPC between AI services and the core backend"
+    ],
+    "Eureka & Service Discovery": [
+      "Project: Hotel Booking Microservices Platform"
+    ],
+    "Kubernetes": [
+      "RevSure AI: data extraction system on Kubernetes, 40% cheaper",
+      "RevSure AI: ingress controllers and load balancers"
+    ],
+    "Kubernetes Data Extraction": [
+      "RevSure AI: scalable extraction from external sources, 40% cost saving"
+    ],
+    "API Gateways": [
+      "RevSure AI: API gateways for high-availability deployments",
+      "Project: Hotel Booking Microservices Platform"
+    ],
+    "GCP": [
+      "Finvolv: security features built on GCP APIs"
+    ],
+    "AWS": [
+      "GE HealthCare: AWS-based enterprise AI/ML systems"
+    ],
+    "Customer SSO & IdP": [
+      "RevSure AI: SP and IdP-based SSO for enterprise customers"
+    ],
+    "SSO": [
+      "RevSure AI: SP and IdP-based SSO for enterprise customers"
+    ],
+    "Keycloak": [
+      "RevSure AI: Keycloak integration and multi-IAM auth layer"
+    ],
+    "Auth0": [
+      "RevSure AI: multi-IAM auth layer (Auth0 and Keycloak)"
+    ],
+    "RBAC": [
+      "RevSure AI: fine-grained access control across tenants"
+    ],
+    "Privacy-compliant Analytics": [
+      "RevSure AI: cookieless and cookie-based site analytics"
+    ],
+    "Data Protection & Vulnerability Detection": [
+      "Finvolv: data protection and real-time vulnerability detection"
+    ],
+    "HIPAA": [
+      "GE HealthCare: keeping patient data on-premises"
+    ],
+    "25+ SaaS Data Integrations": [
+      "RevSure AI: CRM, marketing and analytics sync, 30% lower latency"
+    ],
+    "Google Workspace": [
+      "RevSure AI: domain-wide delegation for calendar, email and directory data"
+    ],
+    "Domain-wide Delegation": [
+      "RevSure AI: Google Workspace sync for the data and agent layers"
+    ],
+    "SendGrid & Sub-users": [
+      "RevSure AI: agents send email from customer-branded domains"
+    ],
+    "Salesforce": [
+      "RevSure AI: production-grade Salesforce integration"
+    ],
+    "Slack": [
+      "RevSure AI: production-grade Slack integration"
+    ],
+    "E-signature": [
+      "Beskar Technologies: e-signature in a quality management system"
+    ],
+    "React": [
+      "Finvolv: security platform UI",
+      "Rugged Monitoring: product frontend",
+      "Project: Voice Agent Platform for Logistics"
+    ],
+    "Angular": [
+      "Rugged Monitoring: fixed memory leaks, UI 20% faster"
+    ],
+    "Embedded & Low-memory Apps": [
+      "Rugged Monitoring: lightweight app for resource-constrained hardware"
+    ],
+    "Performance Tuning": [
+      "Rugged Monitoring: memory leaks and change detection, UI 20% faster"
+    ],
+    "Cost Optimisation": [
+      "RevSure AI: 40% cheaper data extraction on Kubernetes"
+    ],
+    "Team Leadership & Mentoring": [
+      "Rugged Monitoring: led 10+ engineers and interns"
+    ],
+    "Forward-deployed Engineering": [
+      "GE HealthCare: AI with enterprise healthcare customers",
+      "RevSure AI: onboarding and rollouts with global customers"
+    ],
+    "Customer Onboarding & Rollouts": [
+      "RevSure AI: onboarding, solution design and production rollouts"
+    ],
+    "Technical Writing & Docs": [
+      "Project: Promptuary Markdown and Draw"
+    ],
+    "Mermaid": [
+      "Project: Promptuary Draw, text-to-diagram"
+    ],
+    "PlantUML": [
+      "Project: Promptuary Draw imports and exports"
+    ],
+    "RabbitMQ": [
+      "Project: Hotel Booking Microservices Platform"
+    ],
+    "Redis": [
+      "Project: Risk-Based Data Policy Management System"
+    ],
+    "JPA & Hibernate": [
+      "Project: Risk-Based Data Policy Management System"
+    ],
+    "Computer Vision & OpenCV": [
+      "Project: Drowsiness Detection System"
+    ],
+    "Databricks Lakehouse": [
+      "Databricks Fundamentals certification"
+    ],
+    "Claude Code": [
+      "Anthropic course: Claude Code in Action"
+    ],
+    "Claude Agent Skills": [
+      "Anthropic course: Introduction to Agent Skills"
+    ],
+    "System Design": [
+      "Arpit Bhayani: System Design Masterclass"
+    ],
+    "Big Data Systems": [
+      "BITS Pilani M.Tech: Big Data Systems"
+    ],
+    "Stream Processing": [
+      "BITS Pilani M.Tech: Stream Processing and Analytics"
+    ],
+    "Cloud Security": [
+      "BITS Pilani M.Tech: Cloud Security"
+    ],
+    "Geospatial Queries": ["Project: Contextual News Retrieval & Trending Intelligence System"],
+    "Hugging Face": ["Project: Social Media Content Moderator"],
+    "NLP": ["Project: Social Media Content Moderator"],
+    "Supabase": ["Project: Intelligent Voice Agent with Avatar", "Project: Voice Agent Platform for Logistics"],
+    "Deepgram": ["Project: Intelligent Voice Agent with Avatar"],
+    "Cartesia": ["Project: Intelligent Voice Agent with Avatar"],
+    "WebRTC": ["Project: Intelligent Voice Agent with Avatar"],
+    "Offline-first & PWA": ["Project: Promptuary Markdown and Draw"],
+    "KaTeX & Markdown": ["Project: Promptuary Markdown"],
+    "CloudFormation": ["Project: Promptuary Draw, IaC import and export"],
+    "ARM & Bicep": ["Project: Promptuary Draw, IaC import and export"],
+    "Caching Strategies & CDN": ["Project: Contextual News Retrieval & Trending Intelligence System", "Arpit Bhayani: System Design Masterclass"]
+  },
   "projects": [
+    {
+      "id": 8,
+      "name": "Promptuary Markdown",
+      "description": "A full Markdown workspace in the browser: write, read and present documents with live preview, slides and on-device AI. Nothing leaves your device.",
+      "longDescription": "Built Promptuary Markdown, a browser-based Markdown workspace that lets you write, read and present documents without an account and without uploading anything. It offers live preview in split, editor or reading view, organises work with tabs, folders, wiki links, tasks and deadlines, and presents straight from any heading or bookmark. On-device AI uses the model built into the browser to help write READMEs, guides and references. Documents export to PDF (with cover page and header), Word, HTML and Markdown, can be published as a website with sidebar and search, and the whole workspace works offline after the first visit.",
+      "technologies": [
+        "Markdown",
+        "Mermaid",
+        "KaTeX",
+        "On-device AI",
+        "PDF & Word Export",
+        "Offline-first",
+        "Browser-only"
+      ],
+      "status": "Live",
+      "demo": "https://markdown.promptuary.in",
+      "reference": {
+        "name": "Promptuary",
+        "url": "https://promptuary.in/"
+      },
+      "highlights": [
+        "Live preview in split, editor or reading view, with Mermaid diagrams and KaTeX maths",
+        "Present from any heading or bookmark; PDF and PowerPoint presenter downloads",
+        "Exports to PDF, Word, HTML and Markdown, or publish as a website with sidebar and search",
+        "Runs entirely in the browser: no account, nothing uploaded, works offline"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Promptuary Draw",
+      "description": "Architecture diagrams that stay on your device: 6,000+ official cloud icons, 128 templates, text-to-diagram, animation and presenting in the browser.",
+      "longDescription": "Built Promptuary Draw, a browser-based architecture diagramming tool with no account and no uploads. It ships 6,000+ icons (AWS, Google Cloud, Azure and tech logos), 137 core shapes and 128 templates from cloud architecture to interview prep. Type a description and it is drawn as a diagram; flows can be animated and presented frame by frame. Boards import and export Mermaid, PlantUML, diagrams.net and infrastructure-as-code formats (Terraform, CloudFormation, ARM, Bicep, Kubernetes YAML), export to 12 formats including GIF and video, and work offline after the first visit.",
+      "technologies": [
+        "Text-to-Diagram",
+        "Mermaid",
+        "PlantUML",
+        "diagrams.net",
+        "Terraform",
+        "CloudFormation",
+        "ARM & Bicep",
+        "Kubernetes YAML",
+        "Offline-first"
+      ],
+      "status": "Live",
+      "demo": "https://draw.promptuary.in",
+      "reference": {
+        "name": "Promptuary",
+        "url": "https://promptuary.in/"
+      },
+      "highlights": [
+        "6,000+ official AWS, Google Cloud, Azure and tech icons, 137 shapes and 128 templates",
+        "Text to diagram: type it, and it's drawn",
+        "Animated flows and frame-by-frame presenting",
+        "12 export formats including GIF and video; imports Mermaid, PlantUML, diagrams.net and IaC"
+      ]
+    },
     {
       "id": 0,
       "name": "Intelligent Voice Agent with Avatar",
@@ -566,6 +2770,33 @@
   ],
   "certifications": [
     {
+      "id": 7,
+      "title": "Databricks Fundamentals",
+      "institute": "Databricks",
+      "logo": "/certifications/databricks.jpg",
+      "date": "August 2026",
+      "certificateLink": "https://credentials.databricks.com/d21f3cb0-2061-4ae2-8a4d-a662bf2dc80a",
+      "skills": [
+        "Databricks",
+        "Lakehouse",
+        "Data Engineering",
+        "Data Analytics"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "AI Fluency: Framework & Foundations",
+      "institute": "Anthropic",
+      "date": "July 2026",
+      "certificateLink": "https://verify.skilljar.com/c/iisufdu2hms7",
+      "logo": "/certifications/aifluency.jpg",
+      "skills": [
+        "AI Fluency",
+        "Anthropic Claude",
+        "Human-AI Collaboration"
+      ]
+    },
+    {
       "id": 0,
       "title": "Applied AI Masterclass",
       "instructor": "Arpit Bhayani",
@@ -573,6 +2804,67 @@
       "duration": "1 Month",
       "logo": "/certifications/aimaster.png",
       "skills": ["Applied AI", "Generative AI", "LLMs", "AI Applications", "Agentic AI"]
+    },
+    {
+      "id": 9,
+      "title": "Claude with Amazon Bedrock",
+      "institute": "Anthropic",
+      "date": "April 2026",
+      "certificateLink": "https://verify.skilljar.com/c/mzyggzozfx75",
+      "logo": "/certifications/bedrock.jpg",
+      "skills": [
+        "Anthropic Claude",
+        "Amazon Web Services (AWS)",
+        "Amazon Bedrock"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Introduction to Agent Skills",
+      "institute": "Anthropic",
+      "date": "March 2026",
+      "certificateLink": "https://verify.skilljar.com/c/ytae65dbikn5",
+      "logo": "/certifications/agentskills.jpg",
+      "skills": [
+        "Claude Skills",
+        "Anthropic Claude"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Claude Code in Action",
+      "institute": "Anthropic",
+      "date": "March 2026",
+      "certificateLink": "https://verify.skilljar.com/c/58gda8n2o99v",
+      "logo": "/certifications/claudecode.jpg",
+      "skills": [
+        "Anthropic Claude",
+        "Claude Code"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Building with the Claude API",
+      "institute": "Anthropic",
+      "date": "March 2026",
+      "certificateLink": "https://verify.skilljar.com/c/wqq8tmjh2z46",
+      "logo": "/certifications/claudeapi.jpg",
+      "skills": [
+        "Model Context Protocol (MCP)",
+        "Anthropic Claude"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Claude 101",
+      "institute": "Anthropic",
+      "date": "March 2026",
+      "certificateLink": "https://verify.skilljar.com/c/5o4nuwfmvk97",
+      "logo": "/certifications/claude101.jpg",
+      "skills": [
+        "Context Engineering",
+        "Agentic AI"
+      ]
     },
     {
       "id": 1,
@@ -739,10 +3031,11 @@
   "blogs": [],
   "resume": {
     "pdfUrl": "/Resume.pdf",
-    "lastUpdated": "2024-01-10",
+    "lastUpdated": "2026-12-11",
     "sections": {
-      "summary": "Senior Forward Deployed AI Engineer with 5+ years of experience building scalable, secure, and AI-driven enterprise platforms across SaaS, cloud-native, and distributed systems. Proven expertise in Agentic AI, multi-agent architectures, backend and microservices development, and Kubernetes-based infrastructure. Strong background in designing secure authentication and authorization systems (SSO, OAuth, IdP/SP), building high-performance data pipelines, and developing robust third-party integrations. Experienced in forward-deployed engineering, collaborating directly with global customers to drive onboarding, data integrations, security integrations, and production adoption. Adept at delivering reliable, privacy-compliant, and highly scalable systems in fast-paced, multi-tenant environments.",
+      "summary": "Senior Forward Deployed AI Engineer with 5+ years of experience building scalable, secure, and AI-driven enterprise platforms across SaaS, cloud-native, and distributed systems. Proven expertise in Agentic AI, multi-agent architectures, AI observability and evaluation, local inference with small language models, backend and microservices development, and Kubernetes-based infrastructure. Strong background in designing secure authentication and authorization systems (SSO, OAuth, IdP/SP), building high-performance data pipelines, and developing robust third-party integrations. Experienced in forward-deployed engineering, collaborating directly with global customers to drive onboarding, data integrations, security integrations, and production adoption. Adept at delivering reliable, privacy-compliant, and highly scalable systems in fast-paced, multi-tenant environments.",
       "highlights": [
+        "Building AI applications and reusable AI components at GE HealthCare, with observability, evals and local SLM inference for sensitive healthcare data",
         "Pioneered agentic AI features by integrating LLM-based intelligent agents into workflows, automating repetitive tasks and improving customer productivity through AI-driven automation",
         "Built Model Context Protocol (MCP) server to expose in-house APIs as tools for Multi-Agent systems, enabling sophisticated agent-to-agent communication and workflow orchestration",
         "Designed and developed multi-agent systems leveraging distributed AI agents for complex workflow automation with intelligent task delegation and parallel processing",
