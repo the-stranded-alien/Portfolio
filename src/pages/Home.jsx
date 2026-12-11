@@ -9,7 +9,7 @@ import SpotlightCard from '../components/vendor/reactbits/SpotlightCard';
 import Marquee from '../components/Marquee';
 import { getAssetPath } from '../utils/paths';
 import {
-  ArrowRight, Book, Briefcase, Certificate, Code, Degree, Download, Pdf, Pin, Rocket, Sparkles, Terminal, User, Check,
+  ArrowRight, Book, Briefcase, Calendar, Certificate, Code, Degree, Download, Mail, Pdf, Pin, Refresh, Rocket, Sparkles, Terminal, User, Check,
 } from '../components/icons';
 
 function RotatingWord({ words }) {
@@ -83,6 +83,185 @@ function AgentTerminal({ personal, work }) {
   );
 }
 
+const CARD_ICONS = { Mail, Calendar, Sparkles };
+
+// Teaching, Topmate sessions and Promptuary, in one row under the hero buttons.
+// They flip up after the intro, their icons idle-bob, and each card tilts toward the pointer with a shine sweep.
+function HomeCards({ cards, email, introDone }) {
+  const root = useRef(null);
+  const reduce = prefersReduced();
+  const [flipped, setFlipped] = useState({});
+
+  // Turn a card over to show the story behind it
+  const flip = (id) => {
+    const card = root.current?.querySelector(`[data-hc-id="${id}"] [data-hc-flip]`);
+    const next = !flipped[id];
+    setFlipped((f) => ({ ...f, [id]: next }));
+    if (!card) return;
+    if (reduce) { card.style.transform = next ? 'rotateY(180deg)' : ''; return; }
+    animate(card, { rotateY: next ? 180 : 0, duration: 1000, ease: 'outElastic(1, .75)' });
+  };
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el || reduce || !introDone) return undefined;
+    const items = el.querySelectorAll('[data-hc]');
+    const icons = el.querySelectorAll('[data-hc-icon]');
+    const entry = animate(items, {
+      y: [70, 0],
+      rotateX: [-75, 0],
+      scale: [0.85, 1],
+      opacity: [0, 1],
+      duration: 1300,
+      delay: stagger(140, { start: 1500 }),
+      ease: 'outElastic(1, .7)',
+    });
+    const pop = animate(icons, { scale: [0, 1], rotate: [-200, 0], duration: 1200, delay: stagger(140, { start: 1800 }), ease: 'outElastic(1, .5)' });
+    const bob = animate(icons, {
+      y: [0, -5],
+      rotate: () => utils.random(-8, 8),
+      duration: () => utils.random(1400, 2000),
+      delay: stagger(220, { start: 3200 }),
+      loop: true,
+      alternate: true,
+      ease: 'inOutSine',
+    });
+    return () => { entry.revert(); pop.revert(); bob.revert(); };
+  }, [introDone, reduce]);
+
+  if (!cards?.length) return null;
+
+  const tilt = (e) => {
+    if (reduce || e.pointerType === 'touch') return;
+    const card = e.currentTarget;
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    animate(card, { rotateY: px * 14, rotateX: -py * 14, duration: 400, ease: 'outQuad' });
+  };
+  const enter = (e) => {
+    if (reduce) return;
+    const card = e.currentTarget;
+    animate(card.querySelector('[data-hc-shine]'), { x: ['-120%', '220%'], duration: 900, ease: 'inOutQuad' });
+    animate(card.querySelector('[data-hc-icon] > span'), { rotate: [0, 360], scale: [1, 1.25, 1], duration: 700, ease: 'outBack(2)' });
+  };
+  const leave = (e) => {
+    if (reduce) return;
+    animate(e.currentTarget, { rotateX: 0, rotateY: 0, duration: 900, ease: 'outElastic(1, .5)' });
+  };
+
+  return (
+    <div ref={root} className="grid gap-5 [perspective:1100px] md:grid-cols-3">
+      {cards.map((c) => {
+        const Icon = CARD_ICONS[c.icon] || Sparkles;
+        const mail = c.link === 'mailto';
+        const href = mail ? `mailto:${email}?subject=${encodeURIComponent(c.title)}` : c.link;
+        const dark = ['violet', 'magenta'].includes(c.color);
+        const ink = dark ? '#fff' : '#120d2b';
+        const isFlipped = !!flipped[c.id];
+        const face = 'relative flex flex-col overflow-hidden rounded-3xl border-[3px] border-line p-5 shadow-[7px_7px_0_var(--shadow-ink)] transition-shadow duration-300 [backface-visibility:hidden] [grid-area:1/1] group-hover:shadow-[11px_11px_0_var(--shadow-ink)] sm:p-6';
+        const cta = (
+          <a
+            href={href}
+            {...(mail ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex items-center gap-2 rounded-xl border-[2.5px] border-line bg-[#120d2b] px-4 py-2.5 text-sm font-extrabold text-white shadow-[3px_3px_0_var(--shadow-ink)] transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            {c.cta} <ArrowRight size={16} />
+          </a>
+        );
+        const badge = (text) => (
+          <span className="mono inline-flex items-center gap-1.5 rounded-full border-2 border-line bg-surface px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-1">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-75 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-teal" />
+            </span>
+            {text}
+          </span>
+        );
+        return (
+          <div
+            key={c.id}
+            data-hc
+            data-hc-id={c.id}
+            className="group [transform-style:preserve-3d]"
+            style={{ opacity: reduce ? 1 : 0 }}
+            onPointerMove={tilt}
+            onPointerEnter={enter}
+            onPointerLeave={leave}
+          >
+            <div data-hc-flip className="grid h-full cursor-pointer [transform-style:preserve-3d]" onClick={() => flip(c.id)}>
+              {/* Front: what it is */}
+              <div
+                className={face}
+                style={{ background: `var(--${c.color})`, color: ink }}
+                role="button"
+                tabIndex={isFlipped ? -1 : 0}
+                aria-expanded={isFlipped}
+                aria-label={`${c.title}. Show why I do this`}
+                inert={isFlipped ? '' : undefined}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(c.id); } }}
+              >
+                <span data-hc-shine aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[120%] -skew-x-12 bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+                <Icon size={150} className="pointer-events-none absolute -bottom-8 -right-6 opacity-[0.12] transition-transform duration-700 group-hover:-rotate-12 group-hover:scale-110" aria-hidden="true" />
+                <div className="relative flex items-center justify-between gap-3">
+                  <span data-hc-icon className="inline-flex">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border-[2.5px] border-line bg-surface text-ink-1 shadow-[3px_3px_0_var(--shadow-ink)]">
+                      <Icon size={24} />
+                    </span>
+                  </span>
+                  {badge(c.kicker)}
+                </div>
+                <h3 className="relative mt-5 text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-[26px]">{c.title}</h3>
+                <p className="relative mt-2 text-[15px] font-semibold leading-snug opacity-90">{c.text}</p>
+                {c.tags?.length > 0 && (
+                  <ul className="relative mt-4 flex flex-wrap gap-1.5">
+                    {c.tags.map((t) => (
+                      <li key={t} className="rounded-lg border-2 border-line bg-surface px-2 py-0.5 text-xs font-bold text-ink-1">{t}</li>
+                    ))}
+                  </ul>
+                )}
+                <div className="relative mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
+                  {cta}
+                  {c.why && <span className="mono inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.1em] opacity-80">Why I do this <Refresh size={13} /></span>}
+                </div>
+              </div>
+
+              {/* Back: why I do it */}
+              {c.why && (
+                <div
+                  className={`${face} [transform:rotateY(180deg)]`}
+                  style={{ background: `color-mix(in srgb, var(--${c.color}) 30%, var(--surface))` }}
+                  inert={isFlipped ? undefined : ''}
+                  aria-hidden={!isFlipped}
+                >
+                  <div className="relative flex items-center justify-between gap-3">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border-[2.5px] border-line shadow-[3px_3px_0_var(--shadow-ink)]" style={{ background: `var(--${c.color})`, color: ink }}>
+                      <Icon size={24} />
+                    </span>
+                    {badge('Why I do this')}
+                  </div>
+                  <p className="relative mt-5 text-[15px] font-medium leading-relaxed text-ink-1">{c.why}</p>
+                  <div className="relative mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
+                    {cta}
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); flip(c.id); }}
+                      className="mono inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-2"
+                    >
+                      <Refresh size={13} /> Flip back
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 const TOUR_ICONS = { '/about': User, '/work': Briefcase, '/education': Degree, '/skills': Sparkles, '/projects': Code, '/certifications': Certificate, '/reading': Book, '/resume': Pdf };
 
 export default function Home({ data }) {
@@ -114,7 +293,7 @@ export default function Home({ data }) {
   const stats = [
     { n: '5', suffix: '+', label: 'Years shipping production software', bg: 'var(--violet)', fg: '#fff' },
     { n: '25', suffix: '+', label: 'Enterprise SaaS integrations', bg: 'var(--amber)', fg: '#120d2b' },
-    { n: '40', suffix: '%', label: 'Infra cost saved on Kubernetes', bg: 'var(--teal)', fg: '#120d2b' },
+    { n: String((data.certifications || []).filter((c) => c.institute === 'Anthropic').length), suffix: '', label: 'Claude certifications from Anthropic', bg: 'var(--teal)', fg: '#120d2b' },
     { n: '10', suffix: '+', label: 'Engineers led & mentored', bg: 'var(--magenta)', fg: '#fff' },
   ];
 
@@ -128,7 +307,7 @@ export default function Home({ data }) {
             {personal.showAvailableForOpportunities !== false && <span className="sticker bg-amber">Open to opportunities</span>}
             <span className="eyebrow">Portfolio · {new Date().getFullYear()}</span>
           </div>
-          <h1 className="display text-[22vw] uppercase leading-[0.82] sm:text-[9rem] lg:text-[9.5rem] xl:text-[11rem]">
+          <h1 className="display text-[17vw] uppercase leading-[0.85] sm:text-[6.5rem] lg:text-[7rem] xl:text-[8rem]">
             <span ref={first} className="block" style={{ opacity: introDone ? undefined : 0 }}>{lineA}</span>
             <span ref={last} className="block text-magenta" style={{ opacity: introDone ? undefined : 0 }}>{lineB}</span>
           </h1>
@@ -167,6 +346,9 @@ export default function Home({ data }) {
             <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-cyan">K8s at scale</span>
           </div>
           <AgentTerminal personal={personal} work={work} />
+        </div>
+        <div className="lg:col-span-2">
+          <HomeCards cards={data.homeCards} email={personal.email} introDone={introDone} />
         </div>
       </section>
 

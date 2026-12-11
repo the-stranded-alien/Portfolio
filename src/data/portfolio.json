@@ -27,6 +27,60 @@
       "website": "https://guptasahil.in/"
     }
   },
+  "homeCards": [
+    {
+      "id": "teach",
+      "kicker": "Open to teach",
+      "title": "Mentor, instructor or TA",
+      "text": "Part-time roles teaching what I build every day: agentic AI, backend engineering and system design.",
+      "tags": [
+        "1:1 mentorship",
+        "Part-time instructor",
+        "Teaching assistant",
+        "Workshops"
+      ],
+      "why": "Most of what I know came from people who took the time to explain things well: seniors who reviewed my code line by line, and teachers who made hard ideas feel simple. Leading a team of 10+ engineers and interns showed me that teaching is also the fastest way to sharpen my own understanding. Mentoring, instructing or TA-ing lets me pass that on, especially in agentic AI and system design, where clear, practical guidance is still hard to find.",
+      "cta": "Email me",
+      "link": "mailto",
+      "icon": "Mail",
+      "color": "amber"
+    },
+    {
+      "id": "topmate",
+      "kicker": "Book a session",
+      "title": "Mock interviews & career guidance",
+      "text": "One-on-one sessions with a Senior Forward Deployed AI Engineer, built around the role you are going for.",
+      "tags": [
+        "Mock interviews",
+        "System design",
+        "Resume review",
+        "Career moves"
+      ],
+      "why": "Interviews test a narrow slice of what an engineer can do, and many strong people fall short only because nobody showed them what the room expects. Having prepared for and gone through many of these myself, I want to make that know-how easy to get: honest mock interviews, clear feedback on system design, and practical advice on picking the next role. If one session saves someone months of guessing, it is worth it.",
+      "cta": "Book on Topmate",
+      "link": "https://topmate.io/sahil_gupta_1611/",
+      "icon": "Calendar",
+      "color": "teal"
+    },
+    {
+      "id": "promptuary",
+      "kicker": "Now building",
+      "title": "Promptuary",
+      "text": "One home for AI skills, knowledge and dev tools, all running in your browser. Private by default, free, and no account needed.",
+      "tags": [
+        "Markdown · live",
+        "Draw · live",
+        "AI Vault · soon",
+        "Lessons · soon",
+        "Newsletter · soon"
+      ],
+      "why": "Most everyday tools now want an account, a subscription and a copy of your data. I wanted the opposite: fast, private tools that run entirely in the browser and get out of the way. Promptuary is where I build them in the open, together with the AI skills, lessons and notes I wish I had when I started. It is also my playground for ideas like on-device AI before they reach my day job.",
+      "cta": "Try promptuary.in",
+      "link": "https://promptuary.in/",
+      "icon": "Sparkles",
+      "color": "violet"
+    }
+  ],
   "about": {
     "description": "I'm a Senior Forward Deployed AI Engineer at GE HealthCare with 5+ years of experience building scalable, secure, and AI-driven enterprise platforms across healthcare, SaaS, cloud-native, and distributed systems. My expertise spans Agentic AI, multi-agent architectures, backend and microservices development, and Kubernetes-based infrastructure. I specialize in designing secure authentication and authorization systems (SSO, OAuth, IdP/SP), building high-performance data pipelines, and developing robust third-party integrations. I'm passionate about forward-deployed engineering, collaborating directly with global customers to drive onboarding, data integrations, security integrations, and production adoption of innovative AI solutions.",
     "highlights": [

@@ -55,6 +55,7 @@ import {
   Plug as IpPlug,
   Down as IpDown,
   Protect as IpShield,
+  Refresh as IpRefresh,
 } from '@icon-park/react';
 
 const wrap = (Cmp, defaults = {}) => {
@@ -124,6 +125,7 @@ export const Terminal = wrap(IpTerminal);
 export const Time = wrap(IpTime);
 export const Chart = wrap(IpChart);
 export const Shield = wrap(IpShield);
+export const Refresh = wrap(IpRefresh);
 export const Pen = wrap(IpPen);
 export const Team = wrap(IpTeam);
 export const Plug = wrap(IpPlug);
