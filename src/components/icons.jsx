@@ -59,6 +59,7 @@ import {
   Search as IpSearch,
   Copy as IpCopy,
   Command as IpCommand,
+  Printer as IpPrinter,
 } from '@icon-park/react';
 
 const wrap = (Cmp, defaults = {}) => {
@@ -132,6 +133,7 @@ export const Refresh = wrap(IpRefresh);
 export const Search = wrap(IpSearch);
 export const Copy = wrap(IpCopy);
 export const Command = wrap(IpCommand);
+export const Printer = wrap(IpPrinter);
 export const Pen = wrap(IpPen);
 export const Team = wrap(IpTeam);
 export const Plug = wrap(IpPlug);

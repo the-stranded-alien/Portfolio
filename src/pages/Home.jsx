@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { animate, createTimeline, stagger, utils } from 'animejs';
 import { useAnime, revealAll, countUp, scrambleTo, splitIn, prefersReduced } from '../lib/motion';
@@ -8,6 +8,8 @@ import Magnet from '../components/vendor/reactbits/Magnet';
 import SpotlightCard from '../components/vendor/reactbits/SpotlightCard';
 import Marquee from '../components/Marquee';
 import { getAssetPath } from '../utils/paths';
+
+const TopmateBooking = lazy(() => import('../components/TopmateBooking'));
 import {
   ArrowRight, Book, Briefcase, Calendar, Certificate, Code, Degree, Download, Mail, Pdf, Pin, Refresh, Rocket, Sparkles, Terminal, User, Check,
 } from '../components/icons';
@@ -189,8 +191,15 @@ function HomeCards({ cards, email, introDone }) {
     animate(e.currentTarget, { rotateX: 0, rotateY: 0, duration: 900, ease: 'outElastic(1, .5)' });
   };
 
+  const [booking, setBooking] = useState(null);
+
   return (
     <div ref={root} className="grid gap-5 [perspective:1100px] md:grid-cols-3">
+      {booking && (
+        <Suspense fallback={null}>
+          <TopmateBooking user={booking.user} profileUrl={booking.url} onClose={() => setBooking(null)} />
+        </Suspense>
+      )}
       {cards.map((c) => {
         const Icon = CARD_ICONS[c.icon] || Sparkles;
         const mail = c.link === 'mailto';
@@ -201,8 +210,19 @@ function HomeCards({ cards, email, introDone }) {
         const face = 'relative flex flex-col overflow-hidden rounded-3xl border-[3px] border-line p-5 shadow-[7px_7px_0_var(--shadow-ink)] transition-shadow duration-300 [backface-visibility:hidden] [grid-area:1/1] group-hover:shadow-[11px_11px_0_var(--shadow-ink)] sm:p-6';
         const btnCls = 'inline-flex items-center gap-2 rounded-xl border-[2.5px] border-line bg-[#120d2b] px-4 py-2.5 text-sm font-extrabold text-white shadow-[3px_3px_0_var(--shadow-ink)] transition-transform duration-300 hover:-translate-y-0.5';
         // mailto: does nothing for visitors without a mail app, so email opens a small chooser instead
+        const topmate = /topmate\.io\/([^/?#]+)/.exec(c.link || '')?.[1];
         const cta = mail ? (
           <EmailChooser email={email} subject={c.title} label={c.cta} className={btnCls} />
+        ) : topmate ? (
+          // Booking opens in a popup on the page; the iframe loads only on click
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setBooking({ user: topmate, url: c.link }); }}
+            onPointerEnter={() => import('../components/TopmateBooking')}
+            className={btnCls}
+          >
+            {c.cta} <ArrowRight size={16} />
+          </button>
         ) : (
           <a href={href} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className={btnCls}>
             {c.cta} <ArrowRight size={16} />
@@ -378,17 +398,19 @@ export default function Home({ data }) {
           </div>
         </div>
 
-        <div className="relative">
-          <div data-float className="absolute -left-4 -top-10 z-20 hidden -rotate-6 sm:block">
-            <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-magenta !text-white">Agentic AI</span>
+        <div>
+          <div className="relative">
+            <div data-float className="absolute -left-4 -top-10 z-20 hidden -rotate-6 sm:block">
+              <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-magenta !text-white">Agentic AI</span>
+            </div>
+            <div data-float className="absolute -right-3 top-1/2 z-20 hidden rotate-6 sm:block">
+              <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-amber">FDE</span>
+            </div>
+            <div data-float className="absolute -bottom-8 left-10 z-20 hidden -rotate-3 sm:block">
+              <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-cyan">Cloud · Distributed systems</span>
+            </div>
+            <AgentTerminal personal={personal} work={work} />
           </div>
-          <div data-float className="absolute -right-3 top-1/2 z-20 hidden rotate-6 sm:block">
-            <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-amber">FDE</span>
-          </div>
-          <div data-float className="absolute -bottom-8 left-10 z-20 hidden -rotate-3 sm:block">
-            <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-cyan">Cloud · Distributed systems</span>
-          </div>
-          <AgentTerminal personal={personal} work={work} />
         </div>
         <div className="lg:col-span-2">
           <HomeCards cards={data.homeCards} email={personal.email} introDone={introDone} />
@@ -471,7 +493,7 @@ export default function Home({ data }) {
       <section className="wrap py-16">
         <div className="card grid gap-5 p-5 sm:gap-8 sm:p-10 lg:grid-cols-[auto_1fr] lg:items-center" data-reveal="up">
           {work[0]?.logo && (
-            <img src={getAssetPath(work[0].logo)} alt={`${work[0].company} logo`} className="h-16 w-16 rounded-2xl border-[2.5px] sm:h-24 sm:w-24 border-line bg-white object-contain p-2 shadow-[4px_4px_0_var(--shadow-ink)]" />
+            <img src={getAssetPath(work[0].logo)} alt={`${work[0].company} logo`} width="96" height="96" loading="lazy" decoding="async" className="h-16 w-16 rounded-2xl border-[2.5px] sm:h-24 sm:w-24 border-line bg-white object-contain p-2 shadow-[4px_4px_0_var(--shadow-ink)]" />
           )}
           <div>
             <p className="eyebrow">Right now</p>

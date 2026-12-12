@@ -389,6 +389,47 @@ html.motion-ok [data-reveal] { opacity: 0; }
   *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
   html.motion-ok [data-reveal] { opacity: 1; }
 }
+/* Touch screens: frosted blur is the most expensive thing to paint on a phone.
+   Swap it for a denser tinted fill that reads the same at a glance. */
+@media (pointer: coarse) {
+  :root, .dark, .dim {
+    --glass-fill: color-mix(in srgb, var(--surface) 88%, transparent);
+    --glass-fill-2: color-mix(in srgb, var(--surface) 74%, transparent);
+  }
+  .glass, html.liquid .glass-liquid, [style*="backdrop-filter"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
 @media (prefers-reduced-transparency: reduce) {
   .glass { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--surface) !important; }
+}
+
+/* ── Print: the Resume page prints its one-pager, nothing else ───────── */
+[data-print] { display: none; }
+@media print {
+  @page { size: A4; margin: 12mm 13mm 11mm; }
+  html:has([data-print]), html:has([data-print]) body { background: #fff !important; }
+  html:has([data-print]) body > *:not([data-print]) { display: none !important; }
+  html [data-print] {
+    display: block;
+    color: #000; font: 8.9pt/1.33 'Inter Variable', Inter, Arial, sans-serif; letter-spacing: 0;
+  }
+  /* The full version has room to breathe across two pages */
+  html [data-print][data-mode='full'] { font-size: 9pt; line-height: 1.36; }
+  [data-print] .skill-row { margin-bottom: 2pt; }
+  [data-print] h1 { font-size: 22pt; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  [data-print] .role { font-size: 11pt; font-weight: 700; margin: 2pt 0 0; }
+  [data-print] .contact { font-size: 8.6pt; color: #333; margin: 3pt 0 0; }
+  [data-print] h2 {
+    font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+    border-bottom: 1.2pt solid #000; padding-bottom: 2pt; margin: 9pt 0 4pt;
+  }
+  [data-print] p { margin: 0; }
+  [data-print] article { margin: 0 0 6pt; break-inside: avoid; }
+  [data-print] .row { display: flex; justify-content: space-between; gap: 12pt; margin-bottom: 2pt; }
+  [data-print] .row > span:last-child { white-space: nowrap; color: #333; }
+  [data-print] ul { margin: 2pt 0 0 12pt; padding: 0; list-style: disc; }
+  [data-print] li { margin: 0 0 1.5pt; }
+  [data-print] a { color: #000; }
 }

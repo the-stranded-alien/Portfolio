@@ -3,42 +3,11 @@ import { Link } from 'react-router-dom';
 import { animate, onScroll, stagger } from 'animejs';
 import { useAnime } from '../lib/motion';
 import { Briefcase, Degree } from './icons';
+import { pack, short, toYear } from '../lib/timeline';
 
-const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 const WORK = ['var(--violet)', 'var(--magenta)', 'var(--coral)', 'var(--amber)', 'var(--teal)'];
 const STUDY = ['var(--cyan)', 'var(--teal)', 'var(--amber)'];
 const DARK_FILL = ['var(--violet)', 'var(--magenta)', 'var(--coral)'];
-
-// "July 2026" → 2026.5; "Present" → today; "2015" → 2015
-function toYear(s, end) {
-  if (!s || /present/i.test(s)) {
-    const d = new Date();
-    return d.getFullYear() + d.getMonth() / 12;
-  }
-  const [m, y] = s.trim().split(/\s+/);
-  if (!y) return Number(m) + (end ? 1 : 0);
-  return Number(y) + Math.max(0, MONTHS.indexOf(m.toLowerCase())) / 12 + (end ? 1 / 12 : 0);
-}
-
-const short = (name) => name.replace(/Jaypee Institute of Information Technology, Noida/, 'JIIT Noida').replace(/ Technologies| Monitoring/, '');
-
-// Greedy rows so overlapping items in one lane stack instead of colliding
-function pack(items) {
-  const rows = [];
-  items.sort((a, b) => a.from - b.from);
-  // A month shared by two back-to-back roles belongs to the new one
-  items.forEach((it, i) => {
-    const next = items[i + 1];
-    if (next && it.to > next.from && it.to - next.from <= 1 / 12 + 0.001) it.to = next.from;
-  });
-  items.forEach((it) => {
-    let r = rows.findIndex((end) => end <= it.from + 0.001);
-    if (r === -1) { r = rows.length; rows.push(0); }
-    rows[r] = it.to;
-    it.row = r;
-  });
-  return Math.max(rows.length, 1);
-}
 
 export default function CareerTimeline({ work = [], education = [] }) {
   const lanes = useMemo(() => {

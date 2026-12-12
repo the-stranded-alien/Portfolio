@@ -57,7 +57,7 @@
         "Career moves"
       ],
       "why": "Interviews test a narrow slice of what an engineer can do, and many strong people fall short only because nobody showed them what the room expects. Having prepared for and gone through many of these myself, I want to make that know-how easy to get: honest mock interviews, clear feedback on system design, and practical advice on picking the next role. If one session saves someone months of guessing, it is worth it.",
-      "cta": "Book on Topmate",
+      "cta": "Book a session",
       "link": "https://topmate.io/sahil_gupta_1611/",
       "icon": "Calendar",
       "color": "teal"
@@ -130,12 +130,22 @@
     {
       "id": 0,
       "company": "GE HealthCare",
+      "headlines": [
+        {
+          "value": "On-prem",
+          "label": "local SLM inference keeps healthcare data in-house"
+        },
+        {
+          "value": "Evals",
+          "label": "suites that gate AI quality before every release"
+        }
+      ],
       "position": "Senior Forward Deployed AI Engineer",
       "location": "Bengaluru, Karnataka, India",
       "startDate": "July 2026",
       "endDate": "Present",
       "level": "",
-      "logo": "/img/work/gehealth.jpeg",
+      "logo": "/img/work/gehealth.webp",
       "website": "https://www.gehealthcare.com/",
       "description": "Senior Forward Deployed AI Engineer working at the intersection of AI and healthcare technology, collaborating directly with enterprise customers to drive adoption and deployment of cutting-edge AI-powered solutions in clinical and operational workflows.",
       "achievements": [
@@ -148,6 +158,20 @@
     {
       "id": 1,
       "company": "RevSure AI",
+      "headlines": [
+        {
+          "value": "25+",
+          "label": "enterprise SaaS platforms integrated"
+        },
+        {
+          "value": "40%",
+          "label": "cost efficiency gain on Kubernetes data extraction"
+        },
+        {
+          "value": "30%",
+          "label": "lower sync latency"
+        }
+      ],
       "position": "Lead Software Engineer",
       "positions": [
         { "title": "Senior Software Engineer", "startDate": "January 2025", "endDate": "December 2025" },
@@ -180,6 +204,16 @@
     {
       "id": 2,
       "company": "Rugged Monitoring",
+      "headlines": [
+        {
+          "value": "10+",
+          "label": "engineers and interns led"
+        },
+        {
+          "value": "20%",
+          "label": "faster UI after fixing memory leaks"
+        }
+      ],
       "position": "Software Engineer II",
       "positions": [
         { "title": "Software Engineer I", "startDate": "August 2023", "endDate": "October 2023" },
@@ -204,12 +238,22 @@
     {
       "id": 3,
       "company": "Beskar Technologies",
+      "headlines": [
+        {
+          "value": "0 → 1",
+          "label": "RevOps platform built from the ground up"
+        },
+        {
+          "value": "QMS",
+          "label": "e-signature added to a quality management system"
+        }
+      ],
       "position": "Associate Consultant",
       "location": "Bengaluru, Karnataka, India",
       "startDate": "May 2022",
       "endDate": "July 2023",
       "level": "",
-      "logo": "/img/work/beskar.jpeg",
+      "logo": "/img/work/beskar.webp",
       "website": "https://www.beskar.tech/",
       "description": "Developed enterprise microservices and APIs, including e-signature integration and a configurable Revenue Operations platform, delivering scalable backend systems, dashboards, and integrations for compliance-driven and operational workflows.",
       "achievements": [
@@ -222,6 +266,16 @@
     {
       "id": 4,
       "company": "Finvolv",
+      "headlines": [
+        {
+          "value": "3 mo",
+          "label": "from intern to Software Engineer"
+        },
+        {
+          "value": "GCP",
+          "label": "security and compliance features on a cyber-safety platform"
+        }
+      ],
       "position": "Software Engineer",
       "positions": [
         { "title": "Product Engineer Intern", "startDate": "February 2021", "endDate": "July 2021" },
@@ -231,7 +285,7 @@
       "startDate": "February 2021",
       "endDate": "May 2022",
       "level": "",
-      "logo": "/img/work/finvolv.jpeg",
+      "logo": "/img/work/finvolv.webp",
       "website": "https://www.finvolv.ai/",
       "description": "Contributed to a cloud-native security and cyber-safety platform using Spring Boot, React, and GCP, building scalable security features, monitoring, and compliance capabilities for distributed enterprise cloud environments.",
       "achievements": [
@@ -250,7 +304,7 @@
       "field": "GenAI, Agentic AI and ML Applications for Engineers",
       "startDate": "May 2025",
       "endDate": "April 2026",
-      "logo": "/img/education/iitr.jpeg",
+      "logo": "/img/education/iitr.webp",
       "website": "https://www.iitr.ac.in/",
       "subjects": [
         [
@@ -292,7 +346,7 @@
       "field": "Cloud Computing",
       "startDate": "January 2024",
       "endDate": "December 2025",
-      "logo": "/img/education/bits.jpeg",
+      "logo": "/img/education/bits.webp",
       "website": "https://www.bits-pilani.ac.in/",
       "gpa": "9.47 / 10 CGPA",
       "subjects": [
@@ -309,7 +363,7 @@
           "API Driven Cloud Native Solutions"
         ],
         [
-          "Cloud Computing", 
+          "Cloud Computing",
           "Big Data Systems",
           "Parallel and Distributed Computing",
           "Network Fundamentals for Cloud"
@@ -342,7 +396,7 @@
       "field": "Computer Science & Engineering",
       "startDate": "July 2017",
       "endDate": "July 2021",
-      "logo": "/img/education/jiit.jpeg",
+      "logo": "/img/education/jiit.webp",
       "website": "https://www.jiit.ac.in/",
       "gpa": "8.6 / 10 CGPA",
       "subjects": [
@@ -387,7 +441,7 @@
       "field": "Science: Physics, Chemistry & Mathematics (PCM)",
       "startDate": "2015",
       "endDate": "2016",
-      "logo": "/img/education/balbharti.png",
+      "logo": "/img/education/balbharti.webp",
       "website": "https://balbhartischool.edu.in/",
       "gpa": "81.6%",
       "subjects": [],
@@ -406,7 +460,7 @@
       "field": "Secondary Education",
       "startDate": "2013",
       "endDate": "2014",
-      "logo": "/img/education/balbharti.png",
+      "logo": "/img/education/balbharti.webp",
       "website": "https://balbhartischool.edu.in/",
       "gpa": "10 / 10 CGPA",
       "subjects": [],
@@ -2442,12 +2496,8 @@
     "Retell AI": [
       "Project: Voice Agent Platform for Logistics"
     ],
-    "LiveKit Agents": [
-      "Project: Intelligent Voice Agent with Avatar"
-    ],
-    "Tavus Video Avatars": [
-      "Project: Intelligent Voice Agent with Avatar"
-    ],
+    "LiveKit Agents": ["Project: Intelligent Voice Agent with Avatar"],
+    "Tavus Video Avatars": ["Project: Intelligent Voice Agent with Avatar"],
     "On-device AI & WebGPU": [
       "Project: Promptuary Markdown, AI that runs in the browser"
     ],
@@ -2562,9 +2612,7 @@
     "Customer Onboarding & Rollouts": [
       "RevSure AI: onboarding, solution design and production rollouts"
     ],
-    "Technical Writing & Docs": [
-      "Project: Promptuary Markdown and Draw"
-    ],
+    "Technical Writing & Docs": ["Project: Promptuary Markdown and Draw"],
     "Mermaid": [
       "Project: Promptuary Draw, text-to-diagram"
     ],
@@ -2814,7 +2862,7 @@
       "id": 7,
       "title": "Databricks Fundamentals",
       "institute": "Databricks",
-      "logo": "/img/certifications/databricks.jpg",
+      "logo": "/img/certifications/databricks.webp",
       "date": "August 2026",
       "certificateLink": "https://credentials.databricks.com/d21f3cb0-2061-4ae2-8a4d-a662bf2dc80a",
       "skills": [
@@ -2830,7 +2878,7 @@
       "institute": "Anthropic",
       "date": "July 2026",
       "certificateLink": "https://verify.skilljar.com/c/iisufdu2hms7",
-      "logo": "/img/certifications/aifluency.jpg",
+      "logo": "/img/certifications/aifluency.webp",
       "skills": [
         "AI Fluency",
         "Anthropic Claude",
@@ -2843,7 +2891,7 @@
       "instructor": "Arpit Bhayani",
       "date": "June 2026",
       "duration": "1 Month",
-      "logo": "/img/certifications/aimaster.png",
+      "logo": "/img/certifications/aimaster.webp",
       "skills": ["Applied AI", "Generative AI", "LLMs", "AI Applications", "Agentic AI"]
     },
     {
@@ -2852,7 +2900,7 @@
       "institute": "Anthropic",
       "date": "April 2026",
       "certificateLink": "https://verify.skilljar.com/c/mzyggzozfx75",
-      "logo": "/img/certifications/bedrock.jpg",
+      "logo": "/img/certifications/bedrock.webp",
       "skills": [
         "Anthropic Claude",
         "Amazon Web Services (AWS)",
@@ -2865,7 +2913,7 @@
       "institute": "Anthropic",
       "date": "March 2026",
       "certificateLink": "https://verify.skilljar.com/c/ytae65dbikn5",
-      "logo": "/img/certifications/agentskills.jpg",
+      "logo": "/img/certifications/agentskills.webp",
       "skills": [
         "Claude Skills",
         "Anthropic Claude"
@@ -2877,7 +2925,7 @@
       "institute": "Anthropic",
       "date": "March 2026",
       "certificateLink": "https://verify.skilljar.com/c/58gda8n2o99v",
-      "logo": "/img/certifications/claudecode.jpg",
+      "logo": "/img/certifications/claudecode.webp",
       "skills": [
         "Anthropic Claude",
         "Claude Code"
@@ -2889,7 +2937,7 @@
       "institute": "Anthropic",
       "date": "March 2026",
       "certificateLink": "https://verify.skilljar.com/c/wqq8tmjh2z46",
-      "logo": "/img/certifications/claudeapi.jpg",
+      "logo": "/img/certifications/claudeapi.webp",
       "skills": [
         "Model Context Protocol (MCP)",
         "Anthropic Claude"
@@ -2901,7 +2949,7 @@
       "institute": "Anthropic",
       "date": "March 2026",
       "certificateLink": "https://verify.skilljar.com/c/5o4nuwfmvk97",
-      "logo": "/img/certifications/claude101.jpg",
+      "logo": "/img/certifications/claude101.webp",
       "skills": [
         "Context Engineering",
         "Agentic AI"
@@ -2913,7 +2961,7 @@
       "instructor": "Arpit Bhayani",
       "date": "January 2026",
       "duration": "2 Months",
-      "logo": "/img/certifications/system.png",
+      "logo": "/img/certifications/system.webp",
       "skills": ["System Design", "Software Architecture", "Databases", "CDN", "Caching", "Cloud Services"]
     },
     {
@@ -2923,7 +2971,7 @@
       "instructor": "Prateek Narang",
       "date": "September 2021",
       "duration": "30 Hours",
-      "logo": "/img/certifications/dsa.jpg",
+      "logo": "/img/certifications/dsa.webp",
       "githubLink": "https://github.com/the-stranded-alien/DSA",
       "certificateLink": "https://www.udemy.com/certificate/UC-8d6a63cf-4f74-4622-b158-121444f123b5/",
       "skills": ["Data Structures", "Algorithms", "Problem Solving"]
@@ -2935,7 +2983,7 @@
       "institute": "Coding Blocks",
       "date": "2022-12",
       "duration": "3 months",
-      "logo": "/img/certifications/datascience.png",
+      "logo": "/img/certifications/datascience.webp",
       "githubLink": "https://github.com/the-stranded-alien/Deep_Learning",
       "certificateLink": "https://online.codingblocks.com/certificates/CBOL-22769-d845",
       "skills": ["Data Analysis", "Data Visualization", "Artificial Intelligence", "Machine Learning", "Deep Learning", "Computer Vision", "NLP", "Reinforcement Learning"]
@@ -2947,7 +2995,7 @@
       "instructor": "Prateek Narang",
       "date": "December 2020",
       "duration": "6 Months",
-      "logo": "/img/certifications/competitive.png",
+      "logo": "/img/certifications/competitive.webp",
       "certificateLink": "https://online.codingblocks.com/app/certificates/CBOL-98620-924f",
       "skills": ["Data Structures", "Algorithms", "Problem Solving", "Competitive Programming"]
     },
@@ -2968,7 +3016,7 @@
       "institute": "Coding Blocks",
       "date": "July 2019",
       "duration": "9 Months",
-      "logo": "/img/certifications/webdev.png",
+      "logo": "/img/certifications/webdev.webp",
       "certificateLink": "https://online.codingblocks.com/app/certificates/CBOL-6289-f0de53f9",
       "githubLink": "https://github.com/the-stranded-alien/Node.js",
       "skills": ["Node.js", "Express.js", "WebSockets", "React", "Redux", "TypeScript", "ES6+"]
@@ -2980,7 +3028,7 @@
       "title": "AWS Certified Solutions Architect – Associate",
       "institute": "Amazon Web Services",
       "expectedDate": "Q4 2026",
-      "logo": "/img/certifications/awssaa.png",
+      "logo": "/img/certifications/awssaa.webp",
       "skills": ["AWS", "Cloud Architecture", "Solutions Design", "Infrastructure"],
       "registrationLink": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
     },
@@ -2989,7 +3037,7 @@
       "title": "AWS Certified Machine Learning Engineer – Associate",
       "institute": "Amazon Web Services",
       "expectedDate": "Q1 2027",
-      "logo": "/img/certifications/awsml.png",
+      "logo": "/img/certifications/awsml.webp",
       "skills": ["AWS", "Machine Learning", "SageMaker", "MLOps"],
       "registrationLink": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
     },
@@ -2998,7 +3046,7 @@
       "title": "AWS Certified Generative AI Developer - Professional",
       "institute": "Amazon Web Services",
       "expectedDate": "Q2 2027",
-      "logo": "/img/certifications/awsgenaipro.png",
+      "logo": "/img/certifications/awsgenaipro.webp",
       "skills": ["AWS", "Generative AI", "Amazon Bedrock", "Foundation Models"],
       "registrationLink": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/"
     }
@@ -3011,16 +3059,26 @@
       "year": "2024",
       "description": "Comprehensive Guide to Building Scalable, Reliable, and Maintainable Data Systems.",
       "link": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/",
-      "category": "System Architecture"
+      "category": "System Architecture",
+      "takeaways": [
+        "Choose the consistency the product actually needs, not the strongest one available. Replication lag is a design input, not an edge case.",
+        "An append-only log is the most useful building block: sync, audit and replay all fall out of it.",
+        "\"Exactly once\" is really at-least-once delivery plus idempotent handlers. Design for the retry."
+      ]
     },
     {
       "id": 2,
       "title": "The StatQuest Illustrated Guide to Neural Networks and AI",
       "author": "Josh Starmer",
       "year": "2026",
-      "description": "Comprehensive Guide to Building Scalable, Reliable, and Maintainable Data Systems.",
+      "description": "A visual, step-by-step guide to how neural networks learn, from the basics up to transformers",
       "link": "https://statquest.gumroad.com/l/kihdi",
-      "category": "Artificial Intelligence"
+      "category": "Artificial Intelligence",
+      "takeaways": [
+        "Backpropagation is the chain rule applied with care. Working one example by hand removes the magic.",
+        "Embeddings and attention are weighted sums. Seeing them as numbers makes LLM behaviour easier to reason about.",
+        "Overfitting shows up long before production does, so held-out data belongs in the design from day one."
+      ]
     },
     {
       "id": 3,
@@ -3029,7 +3087,12 @@
       "year": "2026",
       "description": "A Hands-On Guide to Building Intelligent Systems",
       "link": "https://books.google.co.in/books/about/Agentic_Design_Patterns.html?id=5Z6TEQAAQBAJ&redir_esc=y",
-      "category": "Agentic AI"
+      "category": "Agentic AI",
+      "takeaways": [
+        "Start with the simplest pattern that works. A prompt chain beats a multi-agent system until it doesn't.",
+        "Reflection and planning pay off when the goal is checkable. Evals are what turn a demo agent into a reliable one.",
+        "Treat tools and memory as interfaces with contracts, and keep a human in the loop for anything irreversible."
+      ]
     },
     {
       "id": 4,
@@ -3038,7 +3101,12 @@
       "year": "2025",
       "description": "Principles, Practices, and Patterns Using AWS",
       "link": "https://www.oreilly.com/library/view/building-multi-tenant-saas/9781098140632/",
-      "category": "Multi-Tenant SaaS"
+      "category": "Multi-Tenant SaaS",
+      "takeaways": [
+        "Tenant context has to flow through every layer: the token, the query, the cache key and the log line.",
+        "Silo, pool and bridge are a dial between isolation and cost, and one product can use all three.",
+        "Onboarding, tiering and noisy-neighbour limits are architecture, not admin screens added later."
+      ]
     },
     {
       "id": 5,
@@ -3047,7 +3115,12 @@
       "year": "2025",
       "description": "Deep Dive into How Distributed Data Systems Work",
       "link": "https://www.oreilly.com/library/view/database-internals/9781492040330/",
-      "category": "Databases"
+      "category": "Databases",
+      "takeaways": [
+        "B-trees favour reads and LSM trees favour writes. Knowing which one you are on explains most performance surprises.",
+        "Write-ahead logs and checkpoints are why a crash costs seconds instead of data.",
+        "Consensus is expensive, so keep it for the few decisions that truly need every node to agree."
+      ]
     },
     {
       "id": 6,
@@ -3056,7 +3129,12 @@
       "year": "2025",
       "description": "Modern Trade-Off Analyses for Distributed Architectures",
       "link": "https://www.oreilly.com/library/view/software-architecture-the/9781492086888/",
-      "category": "System Architecture"
+      "category": "System Architecture",
+      "takeaways": [
+        "There are no best practices in architecture, only trade-offs. Write down the one you picked and why.",
+        "Split services by who owns the data first. A shared database quietly couples everything around it.",
+        "Pick orchestration or choreography per workflow, based on how much you need to see and fix failures."
+      ]
     },
     {
       "id": 7,
@@ -3065,7 +3143,12 @@
       "year": "2024",
       "description": "Patterns and Paradigms for Scalable, Reliable Systems Using Kubernetes",
       "link": "https://www.oreilly.com/library/view/designing-distributed-systems/9781491983638/",
-      "category": "Distributed Systems"
+      "category": "Distributed Systems",
+      "takeaways": [
+        "Sidecars and ambassadors add TLS, retries and metrics without touching application code.",
+        "Sharding and scatter/gather are the same ideas whether the worker is a pod or an LLM call.",
+        "Small, single-purpose containers compose into systems that are easier to scale and to reason about."
+      ]
     }
   ],
   "papers": [],

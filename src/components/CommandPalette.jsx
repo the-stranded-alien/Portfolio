@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { animate } from 'animejs';
 import { prefersReduced } from '../lib/motion';
+import { rankResults } from '../lib/search';
 import { SECTIONS } from '../lib/sections';
 import { useTheme } from '../contexts/ThemeContext';
 import {
@@ -11,19 +12,6 @@ import {
 
 const TOPMATE = 'https://topmate.io/sahil_gupta_1611/';
 const PROMPTUARY = 'https://promptuary.in/';
-
-// Ranks how well a query fits a label: prefix > word start > substring > letters in order
-function score(q, text, loose = true) {
-  const t = text.toLowerCase();
-  if (t.startsWith(q)) return 100 - t.length / 100;
-  const at = t.indexOf(q);
-  if (at > 0 && /[\s(/&·-]/.test(t[at - 1])) return 80 - at / 100;
-  if (at > 0) return 60 - at / 100;
-  if (!loose) return 0;
-  let i = 0;
-  for (const ch of t) if (ch === q[i]) i += 1;
-  return i === q.length && q.length > 1 ? 20 : 0;
-}
 
 function buildItems(data, { setTheme, email }) {
   const items = [];
@@ -77,20 +65,7 @@ export default function CommandPalette({ data, initial, onReady, onClose }) {
   const email = data.personal.email;
   const all = useMemo(() => buildItems(data, { setTheme, email }), [data, setTheme, email]);
 
-  const results = useMemo(() => {
-    const query = q.trim().toLowerCase();
-    if (!query) return all.filter((i) => i.group === 'Pages' || i.group === 'Actions');
-    const scored = all
-      .map((i) => ({ i, s: Math.max(score(query, i.label), score(query, i.sub || '', false) * 0.5, i.keys ? score(query, i.keys, false) * 0.6 : 0) }))
-      .filter((x) => x.s > 0);
-    // Groups appear in order of their best match, so an exact skill beats a loose project match
-    const groups = GROUP_ORDER.map((g) => {
-      const hits = scored.filter((x) => x.i.group === g).sort((a, b) => b.s - a.s).slice(0, g === 'Skills' ? 8 : 5);
-      return { g, best: hits[0]?.s ?? 0, hits };
-    }).filter((x) => x.hits.length);
-    groups.sort((a, b) => b.best - a.best || GROUP_ORDER.indexOf(a.g) - GROUP_ORDER.indexOf(b.g));
-    return groups.flatMap((x) => x.hits.map((h) => h.i));
-  }, [q, all]);
+  const results = useMemo(() => rankResults(all, q, GROUP_ORDER), [q, all]);
 
   useEffect(() => setSel(0), [q]);
 

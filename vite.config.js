@@ -39,6 +39,44 @@ function firstLoad() {
 // and chat apps see the right page and a refresh stays on it. Also writes the
 // 404 page, sitemap.xml and robots.txt.
 const SITE = 'https://guptasahil.in'
+
+// Readable page content written into each HTML file at build time. Search
+// engines and no-JS readers get the real text; with JS, React replaces it
+// on mount (the splash covers the swap, so visitors never see it).
+function pageContent(path, data, esc, sections) {
+  const h = (t) => esc(String(t ?? ''))
+  const li = (xs) => xs.map((x) => `<li>${x}</li>`).join('')
+  const skillNames = (v) => (Array.isArray(v) ? v : v.items).map((i) => (typeof i === 'string' ? i : i.name))
+  const p = data.personal
+  const body = {
+    '/': () => `<p>${h(p.bio)}</p><ul>${li(data.homeCards.map((c) => `<strong>${h(c.title)}</strong>: ${h(c.text)}`))}</ul>`,
+    '/about': () => `<p>${h(data.about.description)}</p><h2>Highlights</h2><ul>${li(data.about.highlights.map(h))}</ul>`,
+    '/work': () => data.work.map((w) => `<article><h2>${h(w.position)}, ${h(w.company)}</h2><p>${h(w.startDate)} – ${h(w.endDate)} · ${h(w.location)}</p><p>${h(w.description)}</p><ul>${li((w.achievements || []).map(h))}</ul></article>`).join(''),
+    '/education': () => data.education.map((e) => `<article><h2>${h(e.degree)}${e.field ? `, ${h(e.field)}` : ''}</h2><p>${h(e.institution)} · ${h(e.startDate)} – ${h(e.endDate)}</p></article>`).join(''),
+    '/skills': () => Object.entries(data.skills).map(([area, v]) => `<h2>${h(area)}</h2><p>${skillNames(v).map(h).join(', ')}</p>`).join(''),
+    '/projects': () => data.projects.map((x) => `<article><h2>${h(x.name)}</h2><p>${h(x.description)}</p><p>${(x.technologies || []).map(h).join(', ')}</p></article>`).join(''),
+    '/certifications': () => `<ul>${li(data.certifications.map((c) => `${h(c.title)}${c.institute ? ` (${h(c.institute)})` : ''}`))}</ul><h2>Planned</h2><ul>${li(data.plannedCertifications.map((c) => `${h(c.title)}, ${h(c.expectedDate)}`))}</ul>`,
+    '/reading': () => `<ul>${li(data.books.map((b) => `<strong>${h(b.title)}</strong> by ${h(b.author)}: ${h(b.description)}${b.takeaways?.length ? `<ol>${li(b.takeaways.map(h))}</ol>` : ''}`))}</ul>`,
+    '/resume': () => `<p>${h(data.resume.sections.summary)}</p><p><a href="${data.resume.pdfUrl}">Download the resume (PDF)</a></p>`,
+  }[path]
+  const s = sections.find((x) => x.path === path)
+  const title = path === '/' ? `${h(p.name)}, ${h(p.titleLines?.[0] || p.title)}` : h(s.name)
+  const nav = sections.map((x) => `<a href="${x.path}">${h(x.name)}</a>`).join(' · ')
+  return `<div class="wrap" style="padding:7rem 0 4rem"><nav aria-label="Sections">${nav}</nav><main><h1>${title}</h1><p>${h(s.desc)}</p>${body ? body() : ''}</main></div>`
+}
+// Cloudflare Web Analytics: cookieless visit counts, added to production builds only
+// so local development never shows up in the stats
+function analytics() {
+  return {
+    name: 'cloudflare-analytics',
+    apply: 'build',
+    transformIndexHtml: (html) => html.replace(
+      '</body>',
+      `  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dddfa49bf084457bac133b332fcf2c9c"}'></script><!-- End Cloudflare Web Analytics -->\n  </body>`,
+    ),
+  }
+}
+
 function staticPages() {
   const data = JSON.parse(readFileSync(resolve('src/data/portfolio.json'), 'utf8'))
   const p = data.personal
@@ -63,6 +101,8 @@ function staticPages() {
     const img = `${SITE}/og/${home ? 'home' : s.path.slice(1)}.png`
     return { title, tags: [
       notFound ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${url}" />`,
+      // GitHub Pages answers /skills/ with this 404 page: send known pages to their clean URL first
+      ...(notFound ? [`<script>(function(l){var p=l.pathname.replace(/\\/+$/,'');if(p!==l.pathname&&${JSON.stringify(SECTIONS.map((x) => x.path).filter((x) => x !== '/'))}.indexOf(p)>-1)l.replace(p+l.search+l.hash)})(location)</script>`] : []),
       `<meta property="og:type" content="${home ? 'profile' : 'website'}" />`,
       `<meta property="og:site_name" content="${p.name}" />`,
       `<meta property="og:title" content="${esc(title)}" />`,
@@ -78,6 +118,7 @@ function staticPages() {
   }
   const render = (html, s, opts) => {
     const { title, tags } = head(s, opts)
+    if (!opts?.notFound) html = html.replace('<div id="root"></div>', `<div id="root">${pageContent(s.path, data, esc, SECTIONS)}</div>`)
     return html
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
       .replace(/<meta\s+name="description"[\s\S]*?\/>/, `<meta name="description" content="${esc(s.desc)}" />`)
@@ -106,7 +147,7 @@ function staticPages() {
 
 export default defineConfig({
   base: '/',
-  plugins: [react(), firstLoad(), staticPages()],
+  plugins: [react(), firstLoad(), analytics(), staticPages()],
   server: {
     port: 3000,
   },
@@ -122,9 +163,7 @@ export default defineConfig({
     },
   },
   test: {
-    globals: true,
-    environment: 'jsdom',
-    setupFiles: './tests/setup.js',
-    css: true,
+    environment: 'node',
+    include: ['tests/**/*.test.js'],
   },
 })

@@ -57,6 +57,11 @@ function SkillRadar({ cats, active, focus, onPick }) {
   const vals = cats.map(([, c]) => c.rating ?? 5);
   const pts = vals.map((v, i) => at(i, n, (RR * v) / 5));
   const hl = focus ?? active;
+  // The three skills that best represent each area: daily drivers first, in data order
+  const tops = useMemo(
+    () => cats.map(([, c]) => c.items.map(norm).sort((a, b) => TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier)).slice(0, 3)),
+    [cats]
+  );
 
   // Grow the shape out of the centre once it scrolls into view
   useEffect(() => {
@@ -76,7 +81,8 @@ function SkillRadar({ cats, active, focus, onPick }) {
     <div
       className="relative mx-auto aspect-[600/470] w-full max-w-[600px]"
       role="group"
-      aria-label={`Skill depth by area: ${cats.map(([nm, c]) => `${nm} ${c.rating ?? 5} of 5`).join(', ')}`}
+      aria-label="Skill areas"
+      onPointerLeave={() => setTip(null)}
     >
       <svg viewBox={`0 0 ${RW} ${RH}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
         <g stroke="var(--text-3)" strokeOpacity="0.35" fill="none" strokeWidth="1.5">
@@ -108,22 +114,9 @@ function SkillRadar({ cats, active, focus, onPick }) {
               stroke="var(--line)"
               strokeWidth="2.5"
               onPointerEnter={() => setTip(i)}
-              onPointerLeave={() => setTip(null)}
             />
           ))}
         </g>
-        {tip != null && (() => {
-          const [x, y] = pts[tip];
-          const text = `${cats[tip][0]} · ${vals[tip]}/5`;
-          const w = text.length * 7.2 + 20;
-          const tx = Math.min(Math.max(x - w / 2, 4), RW - w - 4);
-          return (
-            <g pointerEvents="none">
-              <rect x={tx} y={y - 40} width={w} height="26" rx="6" fill="var(--surface)" stroke="var(--line)" strokeWidth="2" />
-              <text x={tx + w / 2} y={y - 22.5} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--text-1)">{text}</text>
-            </g>
-          );
-        })()}
       </svg>
       {cats.map(([name], i) => {
         const [x, y] = at(i, n, RR + 30);
@@ -134,6 +127,9 @@ function SkillRadar({ cats, active, focus, onPick }) {
             key={name}
             type="button"
             onClick={() => onPick(i)}
+            onPointerEnter={() => setTip(i)}
+            onFocus={() => setTip(i)}
+            onBlur={() => setTip(null)}
             className={`absolute whitespace-pre rounded-[5px] border-2 px-1.5 py-0.5 text-center text-[10px] font-bold leading-[1.2] transition-colors sm:text-xs ${
               hl === i
                 ? 'border-[color:var(--line)] bg-amber font-extrabold text-[#120d2b]'
@@ -143,10 +139,36 @@ function SkillRadar({ cats, active, focus, onPick }) {
             aria-pressed={active === i}
           >
             {label(name)}
-            <span className="sr-only">: {name}, {vals[i]} of 5. Show only this area</span>
+            <span className="sr-only">: {name}. Top skills: {tops[i].map((t) => t.name).join(', ')}. Show only this area</span>
           </button>
         );
       })}
+      {tip != null && (() => {
+        // Card sits on the inner side of the point so it never leaves the map
+        const [x, y] = pts[tip];
+        const left = x > RC.x;
+        return (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute z-20 w-[200px] rounded-xl border-[2.5px] border-line bg-[color:var(--surface)] p-3 shadow-[4px_4px_0_var(--shadow-ink)]"
+            style={{
+              left: `${(x / RW) * 100}%`,
+              top: `${(y / RH) * 100}%`,
+              transform: `translate(${left ? 'calc(-100% - 12px)' : '12px'}, ${y > RC.y ? 'calc(-100% + 8px)' : '-8px'})`,
+            }}
+          >
+            <div className="mono mb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-3">{cats[tip][0]}</div>
+            <ul className="space-y-1.5">
+              {tops[tip].map((t) => (
+                <li key={t.name} className="flex items-center gap-2 text-[13px] font-bold leading-tight text-ink-1">
+                  {t.icon ? <SkillLogo slug={t.icon} size={14} className="shrink-0" /> : <span className="h-3.5 w-3.5 shrink-0" />}
+                  <span className="truncate">{t.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })()}
     </div>
   );
 }
@@ -246,7 +268,8 @@ function SkillCard({ name, c, i, query, tier, proof, onEnter, onLeave }) {
         </div>
       </div>
 
-      <div className={`mt-4 grid gap-x-6 gap-y-3 sm:mt-5 ${wide ? 'md:grid-cols-2 lg:grid-cols-3' : ''}`}>
+      {/* Off-screen chip lists skip layout and paint until they scroll near (padding keeps chip shadows inside the clip) */}
+      <div className={`-m-1 mt-3 grid gap-x-6 gap-y-3 p-1 [contain-intrinsic-size:auto_260px] [content-visibility:auto] sm:mt-4 ${wide ? 'md:grid-cols-2 lg:grid-cols-3' : ''}`}>
         {sections.map(([g, l]) => (
           <div key={g || 'all'}>
             {g && <p className="mono mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">{g}</p>}

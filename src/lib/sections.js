@@ -16,3 +16,12 @@ export const sectionIndex = (path) => {
   const i = SECTIONS.findIndex((s) => s.path === path);
   return i === -1 ? 0 : i;
 };
+
+export const isSection = (path) => SECTIONS.some((s) => s.path === path);
+
+// Browser tab title for a route; unknown routes are the 404 page
+export const pageTitle = (path, name = 'Sahil Gupta') => {
+  if (!isSection(path)) return `Page not found · ${name}`;
+  const s = SECTIONS[sectionIndex(path)];
+  return s.path === '/' ? `${name} | Senior Forward Deployed AI Engineer` : `${s.name} · ${name}`;
+};

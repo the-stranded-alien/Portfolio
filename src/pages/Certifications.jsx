@@ -27,7 +27,7 @@ function Front({ cert, color }) {
       <div className="relative min-h-0 flex-1">
         {cert.logo ? (
           <div className="absolute inset-0 m-3 overflow-hidden rounded-xl border-[2.5px] border-line bg-white">
-            <img src={getAssetPath(cert.logo)} alt="" loading="lazy" draggable={false} className="h-full w-full object-contain p-1" />
+            <img src={getAssetPath(cert.logo)} alt="" width="640" height="460" loading="lazy" decoding="async" draggable={false} className="h-full w-full object-contain p-1" />
           </div>
         ) : (
           // No certificate image: a typographic issuer tile in the same space
@@ -72,7 +72,7 @@ function Badge({ cert }) {
   }
   return (
     <div className="absolute inset-0 overflow-hidden rounded-xl border-2 border-line bg-white">
-      <img src={getAssetPath(cert.logo)} alt={`${cert.title} badge`} onError={() => setBroken(true)} className="h-full w-full scale-[1.45] object-contain" draggable={false} />
+      <img src={getAssetPath(cert.logo)} alt={`${cert.title} badge`} width="400" height="400" loading="lazy" decoding="async" onError={() => setBroken(true)} className="h-full w-full scale-[1.45] object-contain" draggable={false} />
     </div>
   );
 }

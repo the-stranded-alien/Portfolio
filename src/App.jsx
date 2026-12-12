@@ -12,7 +12,7 @@ import Curtain from './components/Curtain';
 import ExploreTracker from './components/ExploreTracker';
 import NextSection from './components/NextSection';
 import ClickSpark from './components/vendor/reactbits/ClickSpark';
-import { SECTIONS, sectionIndex } from './lib/sections';
+import { SECTIONS, sectionIndex, isSection, pageTitle } from './lib/sections';
 import { prefersReduced, useGlassPointer } from './lib/motion';
 import Home from './pages/Home';
 
@@ -29,7 +29,6 @@ const LOADERS = {
   '/resume': () => import('./pages/Resume'),
   '*': () => import('./pages/NotFound'),
 };
-const isSection = (path) => SECTIONS.some((s) => s.path === path);
 const loadPage = (path) => (LOADERS[path] || (isSection(path) ? null : LOADERS['*']))?.() ?? Promise.resolve();
 const About = lazy(LOADERS['/about']);
 const Work = lazy(LOADERS['/work']);
@@ -155,13 +154,10 @@ function Shell() {
 
   const known = isSection(shown.pathname);
   useEffect(() => {
-    if (!known) {
-      document.title = 'Page not found · Sahil Gupta';
-      return;
-    }
+    document.title = pageTitle(shown.pathname);
+    if (!known) return;
     markVisited(shown.pathname);
     const s = SECTIONS[sectionIndex(shown.pathname)];
-    document.title = s.path === '/' ? 'Sahil Gupta | Senior Forward Deployed AI Engineer' : `${s.name} · Sahil Gupta`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', s.desc);
   }, [shown.pathname, known, markVisited]);
 

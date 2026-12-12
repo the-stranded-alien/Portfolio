@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { pack, short, toYear } from '../src/lib/timeline';
+
+describe('toYear', () => {
+  it('turns month names into fractional years', () => {
+    expect(toYear('January 2024')).toBe(2024);
+    expect(toYear('July 2026')).toBeCloseTo(2026.5);
+  });
+
+  it('counts the end month as finished', () => {
+    expect(toYear('December 2025', true)).toBeCloseTo(2026);
+    expect(toYear('2016', true)).toBe(2017);
+  });
+
+  it('treats Present as today', () => {
+    const now = new Date();
+    expect(toYear('Present')).toBeCloseTo(now.getFullYear() + now.getMonth() / 12);
+  });
+});
+
+describe('pack', () => {
+  const role = (start, end) => ({ from: toYear(start), to: toYear(end, true) });
+
+  it('gives a shared month to the new role and keeps back-to-back roles on one row', () => {
+    const a = role('February 2021', 'May 2022');
+    const b = role('May 2022', 'July 2023');
+    expect(pack([a, b])).toBe(1);
+    expect(a.to).toBeCloseTo(b.from);
+    expect([a.row, b.row]).toEqual([0, 0]);
+  });
+
+  it('stacks study that genuinely overlaps', () => {
+    const bits = role('January 2024', 'December 2025');
+    const iitr = role('May 2025', 'April 2026');
+    expect(pack([bits, iitr])).toBe(2);
+    expect(iitr.row).toBe(1);
+  });
+});
+
+describe('short', () => {
+  it('shortens long institution and company names', () => {
+    expect(short('Jaypee Institute of Information Technology, Noida')).toBe('JIIT Noida');
+    expect(short('Rugged Monitoring')).toBe('Rugged');
+  });
+});

@@ -50,7 +50,7 @@ export default function Education({ data }) {
           return (
             <article key={edu.id} className="card overflow-hidden !p-0" data-reveal="tilt">
               <div className="flex flex-wrap items-center gap-4 border-b-[2.5px] border-line p-4 sm:gap-6 sm:p-8" style={{ background: `color-mix(in srgb, ${color} 85%, transparent)`, color: '#120d2b' }}>
-                {edu.logo && <img src={getAssetPath(edu.logo)} alt={`${edu.institution} logo`} loading="lazy" className="h-20 w-20 rounded-2xl border-[2.5px] border-[#120d2b] bg-white object-contain p-1.5 shadow-[3px_3px_0_#120d2b] sm:h-28 sm:w-28 sm:p-2 sm:shadow-[4px_4px_0_#120d2b]" />}
+                {edu.logo && <img src={getAssetPath(edu.logo)} alt={`${edu.institution} logo`} width="80" height="80" loading="lazy" decoding="async" className="h-20 w-20 rounded-2xl border-[2.5px] border-[#120d2b] bg-white object-contain p-1.5 shadow-[3px_3px_0_#120d2b] sm:h-28 sm:w-28 sm:p-2 sm:shadow-[4px_4px_0_#120d2b]" />}
                 <div className="min-w-0 flex-1">
                   <div className="mono inline-flex items-center gap-1.5 text-sm font-bold sm:text-base"><Calendar size={16} /> {edu.startDate} — {edu.endDate}</div>
                   <h2 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-5xl">{edu.degree}</h2>

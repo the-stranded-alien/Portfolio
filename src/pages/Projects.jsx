@@ -185,7 +185,7 @@ export default function Projects({ data }) {
             const i = projects.indexOf(p);
             const st = statusStyle(p.status);
             return (
-              <button key={p.id} onClick={() => setOpen(i)} className="group block h-full text-left" aria-label={`Open project: ${p.name}`}>
+              <button key={p.id} onClick={() => setOpen(i)} className="group block h-full text-left">
                 <SpotlightCard
                   theme="light"
                   spotlightColor={HEX[i % HEX.length]}
@@ -206,7 +206,7 @@ export default function Projects({ data }) {
                     {p.reference && (
                       <span className="mono mb-2 inline-flex items-center gap-1.5 self-start rounded-md border-2 border-line bg-surface px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em]"><Cube size={12} /> {p.reference.name}</span>
                     )}
-                    <h3 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">{p.name}</h3>
+                    <h2 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">{p.name}</h2>
                     <p className="mt-2 text-[15px] leading-relaxed text-ink-2 sm:mt-3 sm:text-base">{p.description}</p>
                     <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5">
                       {p.technologies?.slice(0, 5).map((t) => (

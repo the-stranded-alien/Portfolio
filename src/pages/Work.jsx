@@ -68,7 +68,7 @@ export default function Work({ data }) {
                 <article className="card p-4 sm:p-8" data-reveal="right">
                   <div className="flex flex-wrap items-start gap-3 sm:gap-5">
                     {job.logo && (
-                      <img src={getAssetPath(job.logo)} alt={`${job.company} logo`} loading="lazy" className="h-12 w-12 rounded-xl border-[2.5px] border-line bg-white object-contain p-1 shadow-[3px_3px_0_var(--shadow-ink)] sm:h-20 sm:w-20 sm:rounded-2xl sm:p-1.5" />
+                      <img src={getAssetPath(job.logo)} alt={`${job.company} logo`} width="48" height="48" loading="lazy" decoding="async" className="h-12 w-12 rounded-xl border-[2.5px] border-line bg-white object-contain p-1 shadow-[3px_3px_0_var(--shadow-ink)] sm:h-20 sm:w-20 sm:rounded-2xl sm:p-1.5" />
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
@@ -105,6 +105,22 @@ export default function Work({ data }) {
                         </span>
                       ))}
                     </div>
+                  )}
+
+                  {job.headlines?.length > 0 && (
+                    <dl className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4" data-stagger="pop" data-step="80">
+                      {job.headlines.map((hd, k) => {
+                        const bg = [color, 'var(--surface)', 'var(--amber)'][k % 3];
+                        const dark = bg === 'var(--violet)' || bg === 'var(--magenta)' || bg === 'var(--coral)';
+                        return (
+                          <div key={hd.label} className={`brutal rounded-[16px] p-3.5 sm:p-5 ${k === 2 ? 'col-span-2 sm:col-span-1' : ''}`} style={{ background: bg, color: bg === 'var(--surface)' ? 'var(--text-1)' : dark ? '#fff' : '#120d2b' }}>
+                            <dt className="sr-only">{hd.label}</dt>
+                            <dd className="display text-3xl leading-none sm:text-5xl">{hd.value}</dd>
+                            <dd className="mt-2 text-[13px] font-bold leading-snug sm:text-sm">{hd.label}</dd>
+                          </div>
+                        );
+                      })}
+                    </dl>
                   )}
 
                   <p className="mt-4 text-[15px] leading-relaxed text-ink-2 sm:mt-6 sm:text-[17px]">{job.description}</p>
