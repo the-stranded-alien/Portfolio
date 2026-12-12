@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { animate, onScroll, stagger } from 'animejs';
+import { useSearchParams } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import { useAnime, revealAll, prefersReduced } from '../lib/motion';
-import { useTheme } from '../contexts/ThemeContext';
 import { SkillLogo } from '../lib/skillIcons';
 import { Brain, Chart, Close, Cloud, Code, Cpu, Database, Link, Rocket, Server, Settings, Shield, Star } from '../components/icons';
 
@@ -37,91 +37,117 @@ const matcher = (query, tier) => {
   return (s) => (!q || s.name.toLowerCase().includes(q) || s.group?.toLowerCase().includes(q)) && (tier === 'all' || s.tier === tier);
 };
 
+// Hand-drawn SVG radar: same look as before without shipping a chart library.
+// Area labels are real buttons, so the map is clickable and keyboard reachable.
+const RW = 600;
+const RH = 470;
+const RC = { x: RW / 2, y: RH / 2 + 4 };
+const RR = 168;
+const LEVELS = 5;
+const at = (i, n, r) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+  return [RC.x + Math.cos(a) * r, RC.y + Math.sin(a) * r];
+};
+const ring = (n, r) => Array.from({ length: n }, (_, i) => at(i, n, r).join(',')).join(' ');
+
 function SkillRadar({ cats, active, focus, onPick }) {
-  const box = useRef(null);
-  const chart = useRef(null);
-  const lib = useRef(null);
-  const pick = useRef(onPick);
-  pick.current = onPick;
-  const { theme } = useTheme();
+  const shape = useRef(null);
+  const [tip, setTip] = useState(null);
+  const n = cats.length;
+  const vals = cats.map(([, c]) => c.rating ?? 5);
+  const pts = vals.map((v, i) => at(i, n, (RR * v) / 5));
+  const hl = focus ?? active;
 
+  // Grow the shape out of the centre once it scrolls into view
   useEffect(() => {
-    let alive = true;
-    let ro;
-    import('../lib/echarts').then((mod) => {
-      if (!alive || !box.current) return;
-      lib.current = mod;
-      const echarts = mod.default;
-      const t = mod.tokens();
-      chart.current?.dispose();
-      const c = echarts.init(box.current, null, { renderer: 'svg' });
-      chart.current = c;
-      c.setOption({
-        aria: { enabled: true, decal: { show: false } },
-        animationDuration: prefersReduced() ? 0 : 1600,
-        animationEasing: 'elasticOut',
-        tooltip: { trigger: 'item', backgroundColor: t.surface, borderColor: t.line, borderWidth: 2, textStyle: { color: t.text1, fontFamily: t.font } },
-        radar: {
-          triggerEvent: true,
-          indicator: cats.map(([name]) => ({ name: label(name), max: 5 })),
-          radius: '64%',
-          splitNumber: 5,
-          axisName: { color: t.text1, fontFamily: t.font, fontWeight: 700, fontSize: 12, lineHeight: 15 },
-          splitLine: { lineStyle: { color: t.text3, opacity: 0.35, width: 1.5 } },
-          splitArea: { show: false },
-          axisLine: { lineStyle: { color: t.text3, opacity: 0.35 } },
-        },
-        series: [{
-          type: 'radar',
-          name: 'Self-rated depth (out of 5)',
-          symbol: 'rect',
-          symbolSize: 10,
-          lineStyle: { width: 3.5, color: t.line },
-          itemStyle: { color: t.amber, borderColor: t.line, borderWidth: 2.5 },
-          areaStyle: { color: t.violet, opacity: 0.55 },
-          data: [{ value: cats.map(([, c]) => c.rating ?? 5), name: 'Depth' }],
-        }],
-      });
-      // Clicking an area's label on the map filters the cards below to that area
-      c.on('click', (p) => {
-        if (p.componentType !== 'radar') return;
-        const i = cats.findIndex(([n]) => label(n) === p.name);
-        if (i >= 0) pick.current(i);
-      });
-      ro = new ResizeObserver(() => c.resize());
-      ro.observe(box.current);
-    });
-    return () => {
-      alive = false;
-      ro?.disconnect();
-      chart.current?.dispose();
-      chart.current = null;
-    };
-  }, [cats, theme]);
-
-  useEffect(() => {
-    const c = chart.current;
-    if (!c) return;
-    const t = lib.current.tokens();
-    const hl = focus ?? active;
-    const hot = hl == null ? null : label(cats[hl][0]);
-    c.setOption({
-      radar: {
-        axisName: {
-          formatter: (n) => (n === hot ? `{hl|${n}}` : n),
-          rich: { hl: { backgroundColor: t.amber, color: '#120d2b', borderColor: t.line, borderWidth: 2, borderRadius: 5, padding: [4, 6], fontWeight: 800, fontSize: 12, lineHeight: 15 } },
-        },
-      },
-    });
-  }, [active, focus, cats]);
+    const el = shape.current;
+    if (!el || prefersReduced()) return undefined;
+    el.style.transform = 'scale(0)';
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      animate(el, { scale: [0, 1], duration: 1400, ease: 'outElastic(1, .55)' });
+    }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <div
-      ref={box}
-      className="h-[320px] w-full sm:h-[460px]"
-      role="img"
-      aria-label={`Skill depth by area: ${cats.map(([n, c]) => `${n} ${c.rating ?? 5} of 5`).join(', ')}`}
-    />
+      className="relative mx-auto aspect-[600/470] w-full max-w-[600px]"
+      role="group"
+      aria-label={`Skill depth by area: ${cats.map(([nm, c]) => `${nm} ${c.rating ?? 5} of 5`).join(', ')}`}
+    >
+      <svg viewBox={`0 0 ${RW} ${RH}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+        <g stroke="var(--text-3)" strokeOpacity="0.35" fill="none" strokeWidth="1.5">
+          {Array.from({ length: LEVELS }, (_, l) => (
+            <polygon key={l} points={ring(n, (RR * (l + 1)) / LEVELS)} />
+          ))}
+          {cats.map((_, i) => {
+            const [x, y] = at(i, n, RR);
+            return <line key={i} x1={RC.x} y1={RC.y} x2={x} y2={y} strokeWidth={hl === i ? 2.5 : 1} strokeOpacity={hl === i ? 0.9 : 0.35} />;
+          })}
+        </g>
+        <g ref={shape} style={{ transformOrigin: `${RC.x}px ${RC.y}px`, transformBox: 'view-box' }}>
+          <polygon
+            points={pts.map((p) => p.join(',')).join(' ')}
+            fill="var(--violet)"
+            fillOpacity="0.55"
+            stroke="var(--line)"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          {pts.map(([x, y], i) => (
+            <rect
+              key={i}
+              x={x - 5}
+              y={y - 5}
+              width="10"
+              height="10"
+              fill={hl === i ? 'var(--magenta)' : 'var(--amber)'}
+              stroke="var(--line)"
+              strokeWidth="2.5"
+              onPointerEnter={() => setTip(i)}
+              onPointerLeave={() => setTip(null)}
+            />
+          ))}
+        </g>
+        {tip != null && (() => {
+          const [x, y] = pts[tip];
+          const text = `${cats[tip][0]} · ${vals[tip]}/5`;
+          const w = text.length * 7.2 + 20;
+          const tx = Math.min(Math.max(x - w / 2, 4), RW - w - 4);
+          return (
+            <g pointerEvents="none">
+              <rect x={tx} y={y - 40} width={w} height="26" rx="6" fill="var(--surface)" stroke="var(--line)" strokeWidth="2" />
+              <text x={tx + w / 2} y={y - 22.5} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--text-1)">{text}</text>
+            </g>
+          );
+        })()}
+      </svg>
+      {cats.map(([name], i) => {
+        const [x, y] = at(i, n, RR + 30);
+        const dx = x - RC.x;
+        const align = Math.abs(dx) < 8 ? '-50%' : dx > 0 ? '0%' : '-100%';
+        return (
+          <button
+            key={name}
+            type="button"
+            onClick={() => onPick(i)}
+            className={`absolute whitespace-pre rounded-[5px] border-2 px-1.5 py-0.5 text-center text-[10px] font-bold leading-[1.2] transition-colors sm:text-xs ${
+              hl === i
+                ? 'border-[color:var(--line)] bg-amber font-extrabold text-[#120d2b]'
+                : 'border-transparent text-[color:var(--text-1)] hover:border-[color:var(--line)] hover:bg-[color:var(--surface)]'
+            }`}
+            style={{ left: `${(x / RW) * 100}%`, top: `${(y / RH) * 100}%`, transform: `translate(${align}, -50%)` }}
+            aria-pressed={active === i}
+          >
+            {label(name)}
+            <span className="sr-only">: {name}, {vals[i]} of 5. Show only this area</span>
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -300,7 +326,13 @@ export default function Skills({ data }) {
   const highlights = (data.skillHighlights || []).map((n) => lookup.get(n)).filter(Boolean);
   const [active, setActive] = useState(null);
   const [focus, setFocus] = useState(null);
-  const [query, setQuery] = useState('');
+  const [params] = useSearchParams();
+  const urlQ = params.get('q');
+  const [query, setQuery] = useState(() => urlQ || '');
+  // A new ?q= while already on the page (from the command palette) replaces the search
+  useEffect(() => {
+    if (urlQ != null) setQuery(urlQ);
+  }, [urlQ]);
   const [tier, setTier] = useState('all');
   const grid = useRef(null);
   const total = cats.reduce((n, [, c]) => n + c.items.length, 0);

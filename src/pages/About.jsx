@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { animate, onScroll, splitText, stagger } from 'animejs';
 import PageHeader from '../components/PageHeader';
+import CareerTimeline from '../components/CareerTimeline';
 import { useAnime, revealAll } from '../lib/motion';
 import { Mail, Phone, Pin, profileIcon, ArrowRight, Sparkles } from '../components/icons';
 
@@ -43,6 +44,8 @@ export default function About({ data }) {
           {about.description}
         </p>
       </section>
+
+      <CareerTimeline work={data.work} education={data.education} />
 
       <section className="wrap grid gap-6 py-12 sm:py-16 lg:grid-cols-[1fr_380px]">
         <div>

@@ -56,6 +56,9 @@ import {
   Down as IpDown,
   Protect as IpShield,
   Refresh as IpRefresh,
+  Search as IpSearch,
+  Copy as IpCopy,
+  Command as IpCommand,
 } from '@icon-park/react';
 
 const wrap = (Cmp, defaults = {}) => {
@@ -126,6 +129,9 @@ export const Time = wrap(IpTime);
 export const Chart = wrap(IpChart);
 export const Shield = wrap(IpShield);
 export const Refresh = wrap(IpRefresh);
+export const Search = wrap(IpSearch);
+export const Copy = wrap(IpCopy);
+export const Command = wrap(IpCommand);
 export const Pen = wrap(IpPen);
 export const Team = wrap(IpTeam);
 export const Plug = wrap(IpPlug);

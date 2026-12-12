@@ -5,7 +5,9 @@ import { useTheme } from '../contexts/ThemeContext';
 import { useTour } from '../contexts/TourContext';
 import { SECTIONS } from '../lib/sections';
 import { prefersReduced } from '../lib/motion';
-import { Close, ExitFullScreen, FullScreen, Menu, Moon, Sun, SunDim } from './icons';
+import { Close, ExitFullScreen, FullScreen, Menu, Moon, Search, Sun, SunDim } from './icons';
+
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 const THEME_BTNS = [
   { id: 'light', label: 'Light theme', Icon: Sun },
@@ -124,11 +126,12 @@ export default function Navbar({ personalData }) {
             scrolled ? 'shadow-[6px_6px_0_var(--shadow-ink)]' : 'shadow-[3px_3px_0_var(--shadow-ink)]'
           }`}
         >
-          <Link to="/" className="group flex items-center gap-3" aria-label="Home">
-            <span className="display grid h-11 w-11 place-items-center rounded-xl border-[2.5px] border-line bg-violet text-lg text-white shadow-[3px_3px_0_var(--shadow-ink)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+          <Link to="/" className="group flex items-center gap-3">
+            <span className="sr-only">Home: </span>
+            <span aria-hidden="true" className="display grid h-11 w-11 place-items-center rounded-xl border-[2.5px] border-line bg-violet text-lg text-white shadow-[3px_3px_0_var(--shadow-ink)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
               {initials}
             </span>
-            <span className="hidden text-[17px] font-extrabold tracking-tight sm:block">{personalData?.name}</span>
+            <span className="sr-only text-[17px] font-extrabold tracking-tight sm:not-sr-only sm:block">{personalData?.name}</span>
           </Link>
 
           <div ref={links} className="relative hidden items-center xl:flex">
@@ -153,6 +156,18 @@ export default function Navbar({ personalData }) {
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('palette:open'))}
+              onPointerEnter={() => window.dispatchEvent(new Event('palette:warm'))}
+              onFocus={() => window.dispatchEvent(new Event('palette:warm'))}
+              className="icon-btn"
+              aria-label="Search the portfolio"
+              aria-keyshortcuts="Meta+K Control+K"
+              title={`Search (${isMac ? '⌘' : 'Ctrl+'}K)`}
+            >
+              <Search size={17} />
+            </button>
             <ThemeSwitch />
             <button onClick={toggleFull} className="icon-btn hidden sm:inline-grid" aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen' : 'Full screen'}>
               {full ? <ExitFullScreen size={17} /> : <FullScreen size={17} />}

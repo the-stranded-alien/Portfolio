@@ -233,12 +233,7 @@ function HomeCards({ cards, email, introDone }) {
               <div
                 className={face}
                 style={{ background: `var(--${c.color})`, color: ink }}
-                role="button"
-                tabIndex={isFlipped ? -1 : 0}
-                aria-expanded={isFlipped}
-                aria-label={`${c.title}. Show why I do this`}
                 inert={isFlipped ? '' : undefined}
-                onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(c.id); } }}
               >
                 <span data-hc-shine aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[120%] -skew-x-12 bg-gradient-to-r from-transparent via-white/60 to-transparent" />
                 <Icon size={150} className="pointer-events-none absolute -bottom-8 -right-6 opacity-[0.12] transition-transform duration-700 group-hover:-rotate-12 group-hover:scale-110" aria-hidden="true" />
@@ -250,7 +245,18 @@ function HomeCards({ cards, email, introDone }) {
                   </span>
                   {badge(c.kicker)}
                 </div>
-                <h3 className="relative mt-5 text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-[26px]">{c.title}</h3>
+                <h2 className="relative mt-5 text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-[26px]">
+                  {c.why ? (
+                    <button
+                      type="button"
+                      className="relative text-left"
+                      aria-expanded={isFlipped}
+                      onClick={(e) => { e.stopPropagation(); flip(c.id); }}
+                    >
+                      {c.title}<span className="sr-only">. Show why I do this</span>
+                    </button>
+                  ) : c.title}
+                </h2>
                 <p className="relative mt-2 text-[15px] font-semibold leading-snug opacity-90">{c.text}</p>
                 {c.tags?.length > 0 && (
                   <ul className="relative mt-4 flex flex-wrap gap-1.5">
@@ -316,7 +322,7 @@ export default function Home({ data }) {
     splitIn(first.current, { delay: 100, step: 55, reduce });
     splitIn(last.current, { delay: 350, step: 55, reduce });
     if (reduce) return;
-    animate(root.querySelectorAll('[data-hero]'), { y: [40, 0], opacity: [0, 1], duration: 1000, delay: stagger(110, { start: 650 }), ease: 'outExpo' });
+    animate(root.querySelectorAll('[data-hero]'), { y: [40, 0], opacity: [0, 1], duration: 1000, delay: stagger(90, { start: 250 }), ease: 'outExpo' });
     animate(root.querySelectorAll('[data-float]'), {
       y: () => utils.random(-26, -12),
       rotate: () => utils.random(-6, 6),
@@ -343,7 +349,6 @@ export default function Home({ data }) {
           <div data-hero className="mb-6 flex flex-wrap items-center gap-3">
             <span className="sticker bg-teal"><Pin size={14} /> {personal.location?.split(',')[0]}</span>
             {personal.showAvailableForOpportunities !== false && <span className="sticker bg-amber">Open to opportunities</span>}
-            <span className="eyebrow">Portfolio · {new Date().getFullYear()}</span>
           </div>
           <h1 className="display text-[17vw] uppercase leading-[0.85] sm:text-[6.5rem] lg:text-[7rem] xl:text-[8rem]">
             <span ref={first} className="block" style={{ opacity: introDone ? undefined : 0 }}>{lineA}</span>
@@ -378,7 +383,7 @@ export default function Home({ data }) {
             <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-magenta !text-white">Agentic AI</span>
           </div>
           <div data-float className="absolute -right-3 top-1/2 z-20 hidden rotate-6 sm:block">
-            <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-amber">MCP · A2A</span>
+            <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-amber">FDE</span>
           </div>
           <div data-float className="absolute -bottom-8 left-10 z-20 hidden -rotate-3 sm:block">
             <span data-sticker-in style={{ display: 'inline-flex' }} className="sticker bg-cyan">Cloud · Distributed systems</span>

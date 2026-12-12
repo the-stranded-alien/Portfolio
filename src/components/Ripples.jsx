@@ -180,14 +180,24 @@ export default function Ripples() {
     };
     const onDown = (e) => drop(e.clientX, e.clientY, lite ? 5 : 6, 90);
     const onVis = () => { if (document.hidden) sleep(); else wake(); };
-    const idle = setInterval(() => wake(), 6000);
+    // The water only starts moving once the page has finished loading,
+    // so the simulation never competes with first paint
+    let idle = 0;
+    let startTimer = 0;
+    const start = () => {
+      startTimer = setTimeout(() => {
+        idle = setInterval(() => wake(), 6000);
+        wake();
+      }, 1200);
+    };
     // Re-colour the dots when the theme changes
     const themeWatch = new MutationObserver(() => { readColor(); if (!running) draw(); });
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
 
     readColor();
     resize();
-    wake();
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
@@ -196,6 +206,8 @@ export default function Ripples() {
       running = false;
       cancelAnimationFrame(raf);
       clearInterval(idle);
+      clearTimeout(startTimer);
+      window.removeEventListener('load', start);
       themeWatch.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);

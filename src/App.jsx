@@ -27,8 +27,10 @@ const LOADERS = {
   '/certifications': () => import('./pages/Certifications'),
   '/reading': () => import('./pages/Reading'),
   '/resume': () => import('./pages/Resume'),
+  '*': () => import('./pages/NotFound'),
 };
-const loadPage = (path) => (LOADERS[path] ? LOADERS[path]() : Promise.resolve());
+const isSection = (path) => SECTIONS.some((s) => s.path === path);
+const loadPage = (path) => (LOADERS[path] || (isSection(path) ? null : LOADERS['*']))?.() ?? Promise.resolve();
 const About = lazy(LOADERS['/about']);
 const Work = lazy(LOADERS['/work']);
 const Education = lazy(LOADERS['/education']);
@@ -37,6 +39,54 @@ const Projects = lazy(LOADERS['/projects']);
 const Certifications = lazy(LOADERS['/certifications']);
 const Reading = lazy(LOADERS['/reading']);
 const Resume = lazy(LOADERS['/resume']);
+const NotFound = lazy(LOADERS['*']);
+const loadPalette = () => import('./components/CommandPalette');
+const CommandPalette = lazy(loadPalette);
+
+// Cmd/Ctrl + K (or "/") opens search from anywhere; the navbar button fires the same event.
+// The palette's code is fetched on first use (or when the visitor hovers the button).
+function PaletteHost() {
+  const [open, setOpen] = useState(false);
+  const pending = useRef('');
+  const mounted = useRef(false);
+  useEffect(() => {
+    const onKey = (e) => {
+      // Keys typed before the palette has mounted go into its search box
+      if (open && !mounted.current && e.key.length === 1 && !e.metaKey && !e.ctrlKey) {
+        pending.current += e.key;
+        return;
+      }
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        pending.current = '';
+        setOpen((o) => !o);
+      } else if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !open) {
+        e.preventDefault();
+        pending.current = '';
+        setOpen(true);
+      }
+    };
+    const onOpen = () => setOpen(true);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('palette:open', onOpen);
+    window.addEventListener('palette:warm', loadPalette, { once: true });
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('palette:open', onOpen);
+      window.removeEventListener('palette:warm', loadPalette);
+    };
+  }, [open]);
+  if (!open) {
+    mounted.current = false;
+    return null;
+  }
+  return (
+    <Suspense fallback={null}>
+      <CommandPalette data={data} initial={pending} onReady={() => (mounted.current = true)} onClose={() => setOpen(false)} />
+    </Suspense>
+  );
+}
 import data from './data/portfolio.json';
 
 function Shell() {
@@ -91,7 +141,7 @@ function Shell() {
     const warm = () => {
       timer = setTimeout(() => {
         const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1));
-        idleId = idle(() => Object.values(LOADERS).forEach((l) => l()));
+        idleId = idle(() => [...Object.values(LOADERS), () => import('./components/CommandPalette')].forEach((l) => l()));
       }, 1500);
     };
     if (document.readyState === 'complete') warm();
@@ -103,11 +153,17 @@ function Shell() {
     };
   }, []);
 
+  const known = isSection(shown.pathname);
   useEffect(() => {
+    if (!known) {
+      document.title = 'Page not found · Sahil Gupta';
+      return;
+    }
     markVisited(shown.pathname);
     const s = SECTIONS[sectionIndex(shown.pathname)];
     document.title = s.path === '/' ? 'Sahil Gupta | Senior Forward Deployed AI Engineer' : `${s.name} · Sahil Gupta`;
-  }, [shown.pathname, markVisited]);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', s.desc);
+  }, [shown.pathname, known, markVisited]);
 
   return (
     <ClickSpark sparkColor={['#6a1bff', '#ff2d95', '#ffb000', '#00c49a']} sparkCount={10} sparkRadius={34} sparkSize={12} shape="line" className="min-h-screen">
@@ -133,14 +189,15 @@ function Shell() {
             <Route path="/certifications" element={<Certifications data={data} />} />
             <Route path="/reading" element={<Reading data={data} />} />
             <Route path="/resume" element={<Resume data={data} />} />
-            <Route path="*" element={<Home data={data} />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>
-          <NextSection />
+          {known && <NextSection />}
         </main>
         <Footer key={`footer-${shown.pathname}`} personalData={data.personal} />
       </div>
       <ExploreTracker />
+      <PaletteHost />
     </ClickSpark>
   );
 }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useSearchParams } from 'react-router-dom';
 import { animate, createTimeline, stagger } from 'animejs';
 import PageHeader from '../components/PageHeader';
 import SpotlightCard from '../components/vendor/reactbits/SpotlightCard';
@@ -82,13 +83,41 @@ export default function Projects({ data }) {
   const projects = data.projects || [];
   const filters = useMemo(() => ['All', ...Array.from(new Set(projects.map((p) => p.status).filter(Boolean)))], [projects]);
   const [filter, setFilter] = useState('All');
-  const [open, setOpen] = useState(null);
+  const [params, setParams] = useSearchParams();
+  const tech = params.get('tech');
+  const [allTech, setAllTech] = useState(false);
+  // Every technology, most used first; ones used in a single project wait behind "more"
+  const techs = useMemo(() => {
+    const n = new Map();
+    projects.forEach((p) => p.technologies?.forEach((t) => n.set(t, (n.get(t) || 0) + 1)));
+    return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }, [projects]);
+  const common = techs.filter(([, c]) => c > 1);
+  const listed = allTech || (tech && !common.some(([t]) => t === tech)) ? techs : common;
+  const setTech = (t) => setParams((prev) => {
+    const next = new URLSearchParams(prev);
+    if (t && t !== tech) next.set('tech', t); else next.delete('tech');
+    return next;
+  }, { replace: true });
+  // Deep link: /projects?open=<id> opens that project (used by the command palette)
+  const [open, setOpen] = useState(() => {
+    const i = projects.findIndex((p) => String(p.id) === params.get('open'));
+    return i >= 0 ? i : null;
+  });
   const grid = useRef(null);
   const tabs = useRef(null);
   const knob = useRef(null);
   const first = useRef(true);
-  const close = useCallback(() => setOpen(null), []);
-  const shown = projects.filter((p) => filter === 'All' || p.status === filter);
+  const close = useCallback(() => {
+    setOpen(null);
+    setParams((prev) => {
+      if (!prev.has('open')) return prev;
+      const next = new URLSearchParams(prev);
+      next.delete('open');
+      return next;
+    }, { replace: true });
+  }, [setParams]);
+  const shown = projects.filter((p) => (filter === 'All' || p.status === filter) && (!tech || p.technologies?.includes(tech)));
 
   const root = useAnime(({ root, reduce }) => revealAll(root, reduce));
 
@@ -99,14 +128,14 @@ export default function Projects({ data }) {
     if (!prefersReduced() && grid.current) {
       animate(grid.current.children, { scale: [0.7, 1], rotate: [-4, 0], opacity: [0, 1], duration: 700, delay: stagger(60), ease: 'outBack(1.4)' });
     }
-  }, [filter]);
+  }, [filter, tech]);
 
   return (
     <div ref={root} className="page">
       <PageHeader title="Projects" lede="Voice agents, multi-agent platforms, retrieval systems and microservices. Click any card to open it." />
 
       <section className="wrap pb-10">
-        <div ref={tabs} className="glass relative mb-8 inline-flex max-w-full overflow-x-auto rounded-2xl sm:mb-10 border-[2.5px] border-line p-1.5 shadow-[4px_4px_0_var(--shadow-ink)]" role="tablist" aria-label="Filter projects" data-reveal="up">
+        <div ref={tabs} className="glass no-scrollbar relative mb-6 inline-flex max-w-full overflow-x-auto rounded-2xl border-[2.5px] border-line p-1.5 shadow-[4px_4px_0_var(--shadow-ink)]" role="tablist" aria-label="Filter projects" data-reveal="up">
           <span ref={knob} className="absolute bottom-1.5 left-0 top-1.5 rounded-xl border-2 border-line bg-amber" aria-hidden="true" />
           {filters.map((f) => (
             <button key={f} data-f={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)} className={`relative z-10 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-bold sm:px-4 sm:text-sm transition-colors ${filter === f ? 'text-[#120d2b]' : ''}`}>
@@ -114,6 +143,42 @@ export default function Projects({ data }) {
             </button>
           ))}
         </div>
+
+        <div className="mb-8 sm:mb-10" data-reveal="up">
+          <div className="mono mb-3 text-xs font-bold uppercase tracking-[0.15em] text-ink-3" id="tech-label">Filter by technology</div>
+          <div className="flex flex-wrap gap-2" role="group" aria-labelledby="tech-label">
+            {listed.map(([t, c]) => {
+              const on = tech === t;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTech(t)}
+                  aria-pressed={on}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border-2 border-line px-2.5 py-1 text-[13px] font-bold transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_var(--shadow-ink)] ${
+                    on ? 'bg-violet text-white shadow-[3px_3px_0_var(--shadow-ink)]' : 'bg-[color:var(--surface)]'
+                  }`}
+                >
+                  {t}
+                  <span className="mono text-[11px] opacity-70">{c}</span>
+                  {on && <Close size={12} />}
+                </button>
+              );
+            })}
+            {techs.length > common.length && (
+              <button type="button" onClick={() => setAllTech((v) => !v)} className="rounded-lg border-2 border-dashed border-[color:var(--text-3)] px-2.5 py-1 text-[13px] font-bold text-ink-2 hover:border-line hover:text-ink-1" aria-expanded={allTech}>
+                {allTech ? 'Fewer' : `+${techs.length - common.length} more`}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {shown.length === 0 && (
+          <div className="brutal rounded-[22px] bg-[color:var(--surface)] p-8 text-center">
+            <p className="text-lg font-bold">No {filter === 'All' ? '' : `${filter.toLowerCase()} `}projects use {tech} yet.</p>
+            <button type="button" onClick={() => { setFilter('All'); setTech(null); }} className="btn btn-amber btn-sm mt-4">Show all projects</button>
+          </div>
+        )}
 
         <div ref={grid} className="grid gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3" data-stagger="up" data-step="70">
           {shown.map((p) => {

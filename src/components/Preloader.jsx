@@ -35,7 +35,7 @@ export default function Preloader({ name = 'Sahil Gupta' }) {
     const counter = el.querySelector('[data-counter]');
     const n = { v: 0 };
     const quick = window.matchMedia('(max-width: 640px)').matches;
-    const t = quick ? 0.7 : 1;
+    const t = quick ? 0.5 : 0.75;
     const tl = createTimeline({
       defaults: { ease: 'outExpo' },
       onComplete: () => {

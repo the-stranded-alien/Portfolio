@@ -109,7 +109,8 @@
 
 /* ── Base ─────────────────────────────────────────────────────────────── */
 @layer base {
-  html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+  /* clip (not hidden): stray decoration can never make the page pan sideways on phones */
+  html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; overflow-x: clip; }
   body {
     margin: 0;
     background: var(--bg);
@@ -118,6 +119,7 @@
     font-feature-settings: 'cv11', 'ss01', 'ss03';
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    overflow-x: clip;
     transition: background-color 400ms var(--ease-out), color 400ms var(--ease-out);
   }
   h1, h2, h3, h4 { font-family: var(--font-sans); letter-spacing: -0.03em; }
@@ -348,11 +350,23 @@ html.motion-ok [data-reveal] { opacity: 0; }
 @media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 12px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--violet); border: 3px solid var(--bg); border-radius: 999px; }
+/* Branded page scrollbar for mouse users only. On phones a styled scrollbar turns
+   into a permanent bar, so touch screens hide it (the prism bar up top shows progress). */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 12px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--violet); border: 3px solid var(--bg); border-radius: 999px; }
+}
+@media (pointer: coarse) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+}
 
 /* Slim, inset scrollbar for scrolling panels (project popup) */
+/* Sideways scrollers that should swipe without showing a bar */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 .scroll-slim { scrollbar-width: thin; scrollbar-color: var(--violet) transparent; }
 .scroll-slim::-webkit-scrollbar { width: 10px; }
 .scroll-slim::-webkit-scrollbar-track { background: transparent; margin: 10px 0; }

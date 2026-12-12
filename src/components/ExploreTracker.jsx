@@ -70,7 +70,7 @@ export default function ExploreTracker() {
         <Link to={prev.path} className="grid h-9 w-9 place-items-center rounded-lg hover:bg-[color-mix(in_srgb,var(--text-1)_10%,transparent)]" aria-label={`Previous section: ${prev.name}`} title={`← ${prev.name}`}>
           <ChevronLeft size={18} />
         </Link>
-        <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={`Explored ${count} of ${total} sections. Show all sections`} className="flex items-center gap-2.5 rounded-lg px-2 py-1">
+        <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex items-center gap-2.5 rounded-lg px-2 py-1">
           <span ref={meter} className="flex h-6 items-end gap-[3px]" aria-hidden="true">
             {SECTIONS.map((s) => (
               <span key={s.path} data-on={visited.has(s.path) ? '1' : '0'} className="block h-6 w-[5px] origin-bottom rounded-sm border border-line" style={{ background: visited.has(s.path) ? s.color : 'color-mix(in srgb, var(--text-1) 18%, transparent)' }} />
@@ -80,6 +80,7 @@ export default function ExploreTracker() {
             <span className="hidden sm:inline">{done ? 'TOUR COMPLETE' : 'EXPLORED'}</span>
             <br className="hidden sm:inline" />
             <span className="text-base text-accent-ink">{count}/{total}</span>
+            <span className="sr-only"> sections explored. Show all sections</span>
           </span>
         </button>
         <Link to={next.path} className="grid h-9 w-9 place-items-center rounded-lg bg-amber text-[#120d2b] hover:brightness-105" aria-label={`Next section: ${next.name}`} title={`${next.name} →`}>

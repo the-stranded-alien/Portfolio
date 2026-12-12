@@ -135,7 +135,7 @@
       "startDate": "July 2026",
       "endDate": "Present",
       "level": "",
-      "logo": "/work/gehealth.jpeg",
+      "logo": "/img/work/gehealth.jpeg",
       "website": "https://www.gehealthcare.com/",
       "description": "Senior Forward Deployed AI Engineer working at the intersection of AI and healthcare technology, collaborating directly with enterprise customers to drive adoption and deployment of cutting-edge AI-powered solutions in clinical and operational workflows.",
       "achievements": [
@@ -157,7 +157,7 @@
       "startDate": "January 2025",
       "endDate": "July 2026",
       "level": "",
-      "logo": "/work/revsure.svg",
+      "logo": "/img/work/revsure.svg",
       "website": "https://www.revsure.ai/",
       "description": "Led the design and implementation of agentic and multi-agent AI systems integrated into enterprise workflows, building scalable backend infrastructure, data integrations, third-party integrations, MCP tooling, secure auth systems, and Kubernetes-based data pipelines. Acted as a Forward-Deployed Engineer collaborating directly with global enterprise customers to drive onboarding, security integrations, and production adoption.",
       "achievements": [
@@ -189,7 +189,7 @@
       "startDate": "August 2023",
       "endDate": "January 2025",
       "level": "",
-      "logo": "/work/rugged.webp",
+      "logo": "/img/work/rugged.webp",
       "website": "https://www.ruggedmonitoring.com/",
       "description": "Built high-performance backend and embedded systems enabling real-time AI monitoring, implemented IPC and API integrations, optimized memory-constrained applications, and led a 10+ member team delivering scalable, production-grade systems.",
       "achievements": [
@@ -209,7 +209,7 @@
       "startDate": "May 2022",
       "endDate": "July 2023",
       "level": "",
-      "logo": "/work/beskar.jpeg",
+      "logo": "/img/work/beskar.jpeg",
       "website": "https://www.beskar.tech/",
       "description": "Developed enterprise microservices and APIs, including e-signature integration and a configurable Revenue Operations platform, delivering scalable backend systems, dashboards, and integrations for compliance-driven and operational workflows.",
       "achievements": [
@@ -231,7 +231,7 @@
       "startDate": "February 2021",
       "endDate": "May 2022",
       "level": "",
-      "logo": "/work/finvolv.jpeg",
+      "logo": "/img/work/finvolv.jpeg",
       "website": "https://www.finvolv.ai/",
       "description": "Contributed to a cloud-native security and cyber-safety platform using Spring Boot, React, and GCP, building scalable security features, monitoring, and compliance capabilities for distributed enterprise cloud environments.",
       "achievements": [
@@ -250,7 +250,7 @@
       "field": "GenAI, Agentic AI and ML Applications for Engineers",
       "startDate": "May 2025",
       "endDate": "April 2026",
-      "logo": "/education/iitr.jpeg",
+      "logo": "/img/education/iitr.jpeg",
       "website": "https://www.iitr.ac.in/",
       "subjects": [
         [
@@ -292,7 +292,7 @@
       "field": "Cloud Computing",
       "startDate": "January 2024",
       "endDate": "December 2025",
-      "logo": "/education/bits.jpeg",
+      "logo": "/img/education/bits.jpeg",
       "website": "https://www.bits-pilani.ac.in/",
       "gpa": "9.47 / 10 CGPA",
       "subjects": [
@@ -342,7 +342,7 @@
       "field": "Computer Science & Engineering",
       "startDate": "July 2017",
       "endDate": "July 2021",
-      "logo": "/education/jiit.jpeg",
+      "logo": "/img/education/jiit.jpeg",
       "website": "https://www.jiit.ac.in/",
       "gpa": "8.6 / 10 CGPA",
       "subjects": [
@@ -387,7 +387,7 @@
       "field": "Science: Physics, Chemistry & Mathematics (PCM)",
       "startDate": "2015",
       "endDate": "2016",
-      "logo": "/education/balbharti.png",
+      "logo": "/img/education/balbharti.png",
       "website": "https://balbhartischool.edu.in/",
       "gpa": "81.6%",
       "subjects": [],
@@ -406,7 +406,7 @@
       "field": "Secondary Education",
       "startDate": "2013",
       "endDate": "2014",
-      "logo": "/education/balbharti.png",
+      "logo": "/img/education/balbharti.png",
       "website": "https://balbhartischool.edu.in/",
       "gpa": "10 / 10 CGPA",
       "subjects": [],
@@ -2394,20 +2394,7 @@
       ]
     }
   ],
-  "skillHighlights": [
-    "AI & Agentic System Design",
-    "Multi-Agent Systems",
-    "Model Context Protocol",
-    "LangGraph",
-    "LangFuse",
-    "Python",
-    "Java - Spring Boot",
-    "Kubernetes",
-    "AWS",
-    "PostgreSQL & MySQL",
-    "Claude Code",
-    "Customer SSO & IdP"
-  ],
+  "skillHighlights": ["AI & Agentic System Design", "Agentic AI", "Multi-Agent Systems", "Model Context Protocol", "LangGraph", "RAG Architectures", "Context Engineering", "LLM Evals", "AI Observability", "LangFuse", "OpenAI, Anthropic, Gemini", "Claude Code", "Python", "Python - FastAPI, Django", "APIs & Microservices", "Distributed Systems", "Multi-Tenant Architecture", "Event Driven Architecture", "PostgreSQL & MySQL", "Kubernetes", "AWS"],
   "skillProof": {
     "AI & Agentic System Design": [
       "GE HealthCare: agentic AI for healthcare workflows",
@@ -2827,7 +2814,7 @@
       "id": 7,
       "title": "Databricks Fundamentals",
       "institute": "Databricks",
-      "logo": "/certifications/databricks.jpg",
+      "logo": "/img/certifications/databricks.jpg",
       "date": "August 2026",
       "certificateLink": "https://credentials.databricks.com/d21f3cb0-2061-4ae2-8a4d-a662bf2dc80a",
       "skills": [
@@ -2843,7 +2830,7 @@
       "institute": "Anthropic",
       "date": "July 2026",
       "certificateLink": "https://verify.skilljar.com/c/iisufdu2hms7",
-      "logo": "/certifications/aifluency.jpg",
+      "logo": "/img/certifications/aifluency.jpg",
       "skills": [
         "AI Fluency",
         "Anthropic Claude",
@@ -2856,7 +2843,7 @@
       "instructor": "Arpit Bhayani",
       "date": "June 2026",
       "duration": "1 Month",
-      "logo": "/certifications/aimaster.png",
+      "logo": "/img/certifications/aimaster.png",
       "skills": ["Applied AI", "Generative AI", "LLMs", "AI Applications", "Agentic AI"]
     },
     {
@@ -2865,7 +2852,7 @@
       "institute": "Anthropic",
       "date": "April 2026",
       "certificateLink": "https://verify.skilljar.com/c/mzyggzozfx75",
-      "logo": "/certifications/bedrock.jpg",
+      "logo": "/img/certifications/bedrock.jpg",
       "skills": [
         "Anthropic Claude",
         "Amazon Web Services (AWS)",
@@ -2878,7 +2865,7 @@
       "institute": "Anthropic",
       "date": "March 2026",
       "certificateLink": "https://verify.skilljar.com/c/ytae65dbikn5",
-      "logo": "/certifications/agentskills.jpg",
+      "logo": "/img/certifications/agentskills.jpg",
       "skills": [
         "Claude Skills",
         "Anthropic Claude"
@@ -2890,7 +2877,7 @@
       "institute": "Anthropic",
       "date": "March 2026",
       "certificateLink": "https://verify.skilljar.com/c/58gda8n2o99v",
-      "logo": "/certifications/claudecode.jpg",
+      "logo": "/img/certifications/claudecode.jpg",
       "skills": [
         "Anthropic Claude",
         "Claude Code"
@@ -2902,7 +2889,7 @@
       "institute": "Anthropic",
       "date": "March 2026",
       "certificateLink": "https://verify.skilljar.com/c/wqq8tmjh2z46",
-      "logo": "/certifications/claudeapi.jpg",
+      "logo": "/img/certifications/claudeapi.jpg",
       "skills": [
         "Model Context Protocol (MCP)",
         "Anthropic Claude"
@@ -2914,7 +2901,7 @@
       "institute": "Anthropic",
       "date": "March 2026",
       "certificateLink": "https://verify.skilljar.com/c/5o4nuwfmvk97",
-      "logo": "/certifications/claude101.jpg",
+      "logo": "/img/certifications/claude101.jpg",
       "skills": [
         "Context Engineering",
         "Agentic AI"
@@ -2926,7 +2913,7 @@
       "instructor": "Arpit Bhayani",
       "date": "January 2026",
       "duration": "2 Months",
-      "logo": "/certifications/system.png",
+      "logo": "/img/certifications/system.png",
       "skills": ["System Design", "Software Architecture", "Databases", "CDN", "Caching", "Cloud Services"]
     },
     {
@@ -2936,7 +2923,7 @@
       "instructor": "Prateek Narang",
       "date": "September 2021",
       "duration": "30 Hours",
-      "logo": "/certifications/dsa.jpg",
+      "logo": "/img/certifications/dsa.jpg",
       "githubLink": "https://github.com/the-stranded-alien/DSA",
       "certificateLink": "https://www.udemy.com/certificate/UC-8d6a63cf-4f74-4622-b158-121444f123b5/",
       "skills": ["Data Structures", "Algorithms", "Problem Solving"]
@@ -2948,7 +2935,7 @@
       "institute": "Coding Blocks",
       "date": "2022-12",
       "duration": "3 months",
-      "logo": "/certifications/datascience.png",
+      "logo": "/img/certifications/datascience.png",
       "githubLink": "https://github.com/the-stranded-alien/Deep_Learning",
       "certificateLink": "https://online.codingblocks.com/certificates/CBOL-22769-d845",
       "skills": ["Data Analysis", "Data Visualization", "Artificial Intelligence", "Machine Learning", "Deep Learning", "Computer Vision", "NLP", "Reinforcement Learning"]
@@ -2960,7 +2947,7 @@
       "instructor": "Prateek Narang",
       "date": "December 2020",
       "duration": "6 Months",
-      "logo": "/certifications/competitive.png",
+      "logo": "/img/certifications/competitive.png",
       "certificateLink": "https://online.codingblocks.com/app/certificates/CBOL-98620-924f",
       "skills": ["Data Structures", "Algorithms", "Problem Solving", "Competitive Programming"]
     },
@@ -2970,7 +2957,7 @@
       "institute": "MongoDB University",
       "date": "August 2019",
       "duration": "2 months",
-      "logo": "/certifications/mongo.webp",
+      "logo": "/img/certifications/mongo.webp",
       "certificateLink": "https://university.mongodb.com/course_completion/8bc1a2ff-feee-4229-a16e-bd8974fdd5c1",
       "skills": ["NoSQL", "MongoDB", "Mongoose", "MongoDB Atlas", "MongoDB Compass"]
     },
@@ -2981,7 +2968,7 @@
       "institute": "Coding Blocks",
       "date": "July 2019",
       "duration": "9 Months",
-      "logo": "/certifications/webdev.png",
+      "logo": "/img/certifications/webdev.png",
       "certificateLink": "https://online.codingblocks.com/app/certificates/CBOL-6289-f0de53f9",
       "githubLink": "https://github.com/the-stranded-alien/Node.js",
       "skills": ["Node.js", "Express.js", "WebSockets", "React", "Redux", "TypeScript", "ES6+"]
@@ -2993,7 +2980,7 @@
       "title": "AWS Certified Solutions Architect – Associate",
       "institute": "Amazon Web Services",
       "expectedDate": "Q4 2026",
-      "logo": "/certifications/awssaa.png",
+      "logo": "/img/certifications/awssaa.png",
       "skills": ["AWS", "Cloud Architecture", "Solutions Design", "Infrastructure"],
       "registrationLink": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
     },
@@ -3002,7 +2989,7 @@
       "title": "AWS Certified Machine Learning Engineer – Associate",
       "institute": "Amazon Web Services",
       "expectedDate": "Q1 2027",
-      "logo": "/certifications/awsml.png",
+      "logo": "/img/certifications/awsml.png",
       "skills": ["AWS", "Machine Learning", "SageMaker", "MLOps"],
       "registrationLink": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
     },
@@ -3011,7 +2998,7 @@
       "title": "AWS Certified Generative AI Developer - Professional",
       "institute": "Amazon Web Services",
       "expectedDate": "Q2 2027",
-      "logo": "/certifications/awsgenaipro.png",
+      "logo": "/img/certifications/awsgenaipro.png",
       "skills": ["AWS", "Generative AI", "Amazon Bedrock", "Foundation Models"],
       "registrationLink": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/"
     }

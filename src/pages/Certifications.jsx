@@ -99,6 +99,60 @@ function Back({ cert, color }) {
   );
 }
 
+// "Q4 2026" → the last day of that quarter
+const quarterEnd = (q) => {
+  const m = /Q([1-4])\s*(\d{4})/.exec(q || '');
+  return m ? new Date(Number(m[2]), Number(m[1]) * 3, 0, 23, 59) : null;
+};
+const DAY = 864e5;
+function countdown(q, now = new Date()) {
+  const end = quarterEnd(q);
+  if (!end) return null;
+  const days = Math.ceil((end - now) / DAY);
+  if (days < 0) return { days, text: 'Wrapping up' };
+  if (days <= 45) return { days, text: `${days} day${days === 1 ? '' : 's'} to go` };
+  return { days, text: `~${Math.round(days / 30.4)} months to go` };
+}
+
+// A track from today to the last target date, one marker per planned exam
+function Roadmap({ certs }) {
+  const now = new Date();
+  const ends = certs.map((c) => quarterEnd(c.expectedDate)).filter(Boolean);
+  if (!ends.length) return null;
+  const last = Math.max(...ends.map(Number));
+  const span = Math.max(last - now, DAY);
+  const at = (d) => `${Math.min(100, Math.max(0, ((d - now) / span) * 100)) * 0.92 + 4}%`;
+  return (
+    <div className="card mb-10 px-5 pb-6 pt-5 sm:px-8" data-reveal="up">
+      <div className="mono flex justify-between text-[11px] font-bold uppercase tracking-[0.12em] text-ink-3">
+        <span>Today</span>
+        <span>{certs[certs.length - 1].expectedDate}</span>
+      </div>
+      <div className="relative mt-10 h-3 rounded-full border-[2.5px] border-line bg-[color:var(--surface-2)]">
+        <span className="absolute -left-1 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border-[2.5px] border-line bg-magenta" aria-hidden="true" />
+        {certs.map((c, i) => {
+          const end = quarterEnd(c.expectedDate);
+          if (!end) return null;
+          const cd = countdown(c.expectedDate, now);
+          return (
+            <div key={c.id} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: at(end) }}>
+              <span className="display grid h-8 w-8 place-items-center rounded-lg border-[2.5px] border-line bg-amber text-sm text-[#120d2b] shadow-[3px_3px_0_var(--shadow-ink)]">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className={`mono absolute w-max whitespace-nowrap text-[11px] font-bold ${i % 2 ? 'top-10' : 'bottom-10'} ${
+                i === 0 ? 'left-0' : i === certs.length - 1 ? 'right-0' : 'left-1/2 -translate-x-1/2'
+              }`}>
+                {c.expectedDate} · <span className="text-magenta-ink">{cd?.text}</span>
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      <div className="h-6" />
+    </div>
+  );
+}
+
 export default function Certifications({ data }) {
   const { certifications = [], plannedCertifications = [] } = data;
   const root = useAnime(({ root, reduce }) => revealAll(root, reduce));
@@ -107,7 +161,8 @@ export default function Certifications({ data }) {
     <div ref={root} className="page">
       <PageHeader title="Certifications" lede="Flick a card (drag, click, or press Enter) to see what it covered and where to verify it." />
 
-      <section className="wrap pb-16">
+      <section className="wrap pb-16" aria-labelledby="earned-h">
+        <h2 id="earned-h" className="sr-only">Earned certifications</h2>
         <div className="grid justify-items-center gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-stagger="tilt" data-step="80" style={{ perspective: 1200 }}>
           {certifications.map((c, i) => {
             const color = FACETS[i % FACETS.length];
@@ -132,6 +187,7 @@ export default function Certifications({ data }) {
             <h2 id="next-h" className="display text-5xl uppercase sm:text-6xl" data-reveal="left">On deck</h2>
             <span className="sticker bg-amber" data-reveal="pop"><Hourglass size={14} /> {plannedCertifications.length} in preparation</span>
           </div>
+          <Roadmap certs={plannedCertifications} />
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-stagger="up" data-step="90">
             {plannedCertifications.map((c, i) => (
               <div key={c.id} className="flex flex-col items-center">
@@ -160,6 +216,9 @@ export default function Certifications({ data }) {
                     <div className="px-4 pb-4">
                       <h3 className="font-extrabold leading-tight">{c.title}</h3>
                       <p className="text-sm font-semibold text-ink-3">{c.institute}</p>
+                      {countdown(c.expectedDate) && (
+                        <p className="mono mt-1.5 text-xs font-bold text-magenta-ink">{countdown(c.expectedDate).text}</p>
+                      )}
                     </div>
                   </div>
                 </TiltedCard>
