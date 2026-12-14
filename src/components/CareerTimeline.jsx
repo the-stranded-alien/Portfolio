@@ -4,6 +4,24 @@ import { animate, onScroll, stagger } from 'animejs';
 import { useAnime } from '../lib/motion';
 import { Briefcase, Degree } from './icons';
 import { pack, short, toYear } from '../lib/timeline';
+import { getAssetPath } from '../utils/paths';
+
+// The company or school logo, on a white tile so every logo reads on any bar colour
+function Logo({ src, size = 20, className = '' }) {
+  if (!src) return null;
+  return (
+    <img
+      src={getAssetPath(src)}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+      className={`shrink-0 rounded-[5px] border-[1.5px] border-[#120d2b] bg-white object-contain p-[1px] ${className}`}
+      style={{ width: size, height: size }}
+    />
+  );
+}
 
 const WORK = ['var(--violet)', 'var(--magenta)', 'var(--coral)', 'var(--amber)', 'var(--teal)'];
 const STUDY = ['var(--cyan)', 'var(--teal)', 'var(--amber)'];
@@ -14,14 +32,14 @@ export default function CareerTimeline({ work = [], education = [] }) {
     const w = work.map((x, i) => ({
       id: `w${x.id}`, kind: 'Work', name: short(x.company), title: x.position, place: x.company,
       dates: `${x.startDate} – ${x.endDate}`, from: toYear(x.startDate), to: toYear(x.endDate, true),
-      color: WORK[i % WORK.length], now: /present/i.test(x.endDate), to_: '/work',
+      color: WORK[i % WORK.length], now: /present/i.test(x.endDate), to_: '/work', logo: x.logo,
     }));
     const e = education
       .filter((x) => !/class/i.test(x.degree))
       .map((x, i) => ({
         id: `e${x.id}`, kind: 'Study', name: short(x.institution), title: [x.degree, x.field].filter(Boolean).join(', '), place: x.institution,
         dates: `${x.startDate} – ${x.endDate}`, from: toYear(x.startDate), to: toYear(x.endDate, true),
-        color: STUDY[i % STUDY.length], to_: '/education',
+        color: STUDY[i % STUDY.length], to_: '/education', logo: x.logo,
       }));
     return [
       { label: 'Work', Icon: Briefcase, items: w, rows: pack(w) },
@@ -64,7 +82,9 @@ export default function CareerTimeline({ work = [], education = [] }) {
         <ol className="divide-y-2 divide-dashed divide-[color:var(--text-3)]/30 sm:hidden">
           {[...all].sort((a, b) => b.from - a.from).map((it) => (
             <li key={it.id} className="flex items-start gap-3 px-4 py-3">
-              <span className="mt-1 h-4 w-4 shrink-0 rounded border-2 border-line" style={{ background: it.color }} aria-hidden="true" />
+              <span className="mt-0.5 shrink-0 rounded-[8px] p-[3px]" style={{ background: it.color }} aria-hidden="true">
+                <Logo src={it.logo} size={22} className="block" />
+              </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 font-extrabold leading-tight">
                   {it.name}
@@ -116,12 +136,21 @@ export default function CareerTimeline({ work = [], education = [] }) {
                             onPointerEnter={() => setPicked(it.id)}
                             aria-pressed={on}
                             aria-label={`${it.title} at ${it.place}, ${it.dates}`}
-                            className={`flex h-10 w-full origin-left items-center gap-1.5 overflow-hidden rounded-lg border-[2.5px] border-line px-2 text-left text-[12.5px] font-extrabold transition-[box-shadow,transform] duration-150 ${
+                            className={`flex h-10 w-full origin-left items-center gap-1.5 overflow-hidden rounded-lg border-[2.5px] border-line px-1.5 text-left text-[12.5px] font-extrabold transition-[box-shadow,transform] duration-150 ${
                               light ? 'text-[#120d2b]' : 'text-white'
                             } ${on ? '-translate-y-0.5 shadow-[4px_4px_0_var(--shadow-ink)]' : 'shadow-[2px_2px_0_var(--shadow-ink)]'}`}
                             style={{ background: it.color }}
                           >
-                            {it.now && <span className="relative mx-auto flex h-2 w-2 shrink-0"><span className="absolute inset-0 animate-ping rounded-full bg-white opacity-75" /><span className="relative h-2 w-2 rounded-full bg-white" /></span>}
+                            <span className={`relative flex shrink-0 ${narrow ? 'mx-auto' : ''}`}>
+                              <Logo src={it.logo} size={20} />
+                              {/* a live dot on the logo marks the current role */}
+                              {it.now && (
+                                <span className="absolute -right-1 -top-1 flex h-2 w-2">
+                                  <span className="absolute inset-0 animate-ping rounded-full bg-white opacity-75" />
+                                  <span className="relative h-2 w-2 rounded-full border border-[#120d2b] bg-white" />
+                                </span>
+                              )}
+                            </span>
                             {!narrow && <span className="truncate">{it.name}</span>}
                           </button>
                           {narrow && (
@@ -142,7 +171,9 @@ export default function CareerTimeline({ work = [], education = [] }) {
         {cur && (
           <div className="hidden flex-wrap items-center justify-between gap-3 border-t-[2.5px] border-line bg-[color:var(--surface-2)] px-4 py-3 sm:flex sm:px-6" aria-live="polite">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="h-4 w-4 shrink-0 rounded border-2 border-line" style={{ background: cur.color }} aria-hidden="true" />
+              <span className="shrink-0 rounded-[8px] p-[3px]" style={{ background: cur.color }} aria-hidden="true">
+                <Logo src={cur.logo} size={24} className="block" />
+              </span>
               <div className="min-w-0">
                 <div className="truncate font-extrabold">{cur.title}</div>
                 <div className="truncate text-sm text-ink-2">{cur.place} · {cur.dates}</div>

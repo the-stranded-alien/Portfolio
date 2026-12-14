@@ -31,8 +31,42 @@ function Semesters({ subjects }) {
   );
 }
 
+// School years: a compact card, two side by side
+function SchoolCard({ edu, color }) {
+  const gpa = edu.gpa?.match(/[\d.]+/)?.[0];
+  const pct = /%/.test(edu.gpa || '');
+  return (
+    <article className="card flex h-full flex-col overflow-hidden !p-0" data-reveal="up">
+      <div className="flex items-center gap-3 border-b-[2.5px] border-line px-4 py-3 sm:px-5" style={{ background: `color-mix(in srgb, ${color} 85%, transparent)`, color: '#120d2b' }}>
+        {edu.logo && <img src={getAssetPath(edu.logo)} alt={`${edu.institution} logo`} width="44" height="44" loading="lazy" decoding="async" className="h-11 w-11 shrink-0 rounded-xl border-2 border-[#120d2b] bg-white object-contain p-1 shadow-[2px_2px_0_#120d2b]" />}
+        <div className="min-w-0 flex-1">
+          <div className="mono inline-flex items-center gap-1 text-[11px] font-bold"><Calendar size={12} /> {edu.startDate} — {edu.endDate}</div>
+          <h3 className="text-lg font-extrabold leading-tight sm:text-xl">{edu.degree}</h3>
+        </div>
+        {gpa && (
+          <div className="shrink-0 rounded-xl border-2 border-[#120d2b] bg-white px-2.5 py-1 text-center shadow-[2px_2px_0_#120d2b]">
+            <div className="display text-xl leading-none" data-count={gpa} data-suffix={pct ? '%' : undefined}>{gpa}{pct ? '%' : ''}</div>
+            <div className="mono mt-0.5 text-[9px] font-bold">{pct ? 'PERCENT' : 'CGPA / 10'}</div>
+          </div>
+        )}
+      </div>
+      <div className="flex-1 px-4 py-3 sm:px-5">
+        <p className="text-sm font-bold">{edu.field}</p>
+        {edu.website ? (
+          <a href={edu.website} target="_blank" rel="noopener noreferrer" className="link-u mt-0.5 inline-flex items-center gap-1 text-[13px] font-semibold text-ink-2">{edu.institution} <LinkIcon size={12} /></a>
+        ) : (
+          <span className="mt-0.5 inline-block text-[13px] font-semibold text-ink-2">{edu.institution}</span>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function Education({ data }) {
-  const items = data.education || [];
+  const all = data.education || [];
+  // Degrees get the full treatment; Class X and XII sit in one compact row underneath
+  const items = all.filter((e) => !/class/i.test(e.degree));
+  const school = all.filter((e) => /class/i.test(e.degree));
   const root = useAnime(({ root, reduce }) => {
     revealAll(root, reduce);
     root.querySelectorAll('[data-count]').forEach((el) => countUp(el, reduce));
@@ -99,6 +133,15 @@ export default function Education({ data }) {
           );
         })}
       </section>
+
+      {school.length > 0 && (
+        <section className="wrap pb-10" aria-labelledby="school-h">
+          <h2 id="school-h" className="eyebrow mb-4">School</h2>
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+            {school.map((edu, k) => <SchoolCard key={edu.id} edu={edu} color={FACETS[(items.length + k) % FACETS.length]} />)}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

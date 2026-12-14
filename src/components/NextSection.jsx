@@ -5,40 +5,67 @@ import Magnet from './vendor/reactbits/Magnet';
 import { ArrowRight } from './icons';
 import { useAnime, revealAll } from '../lib/motion';
 
-// The end-of-page hand-off: a huge magnetic card that pulls you onward.
+// Dark ink reads well on every section colour except violet, which needs white
+const inkOn = (color) => (color === 'var(--violet)' ? '#fff' : '#120d2b');
+
+// End-of-page hand-off: a quiet "previous" (a quarter) beside a loud "up next" (three quarters).
 export default function NextSection() {
   const { pathname } = useLocation();
   const { visited, count, total } = useTour();
   const i = sectionIndex(pathname);
-  // Prefer the next section you haven't seen yet
+  // Up next prefers the next section you haven't seen yet
   let next = SECTIONS[(i + 1) % SECTIONS.length];
   for (let k = 1; k < SECTIONS.length; k++) {
     const s = SECTIONS[(i + k) % SECTIONS.length];
     if (!visited.has(s.path)) { next = s; break; }
   }
+  // Previous is simply the one before in the running order (none on Home)
+  const prev = i > 0 ? SECTIONS[i - 1] : null;
   const unseen = total - count;
+  const fg = inkOn(next.color);
   const root = useAnime(({ root, reduce }) => revealAll(root, reduce));
 
+  const card = 'group relative flex h-full overflow-hidden rounded-[18px] border-[2.5px] border-line shadow-[5px_5px_0_var(--shadow-ink)] transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_var(--shadow-ink)] sm:rounded-[22px]';
+
   return (
-    <section ref={root} className="wrap pb-24 pt-6 sm:pb-28 sm:pt-10" aria-label="Next section">
-      <div data-reveal="tilt" style={{ perspective: 900 }}>
-        <Magnet padding={60} magnetStrength={10} tilt={4} wrapperClassName="!block" innerClassName="w-full">
+    <section ref={root} className="wrap pb-20 pt-6 sm:pb-24 sm:pt-8" aria-label="Keep exploring">
+      <div className={`grid gap-3 sm:gap-4 ${prev ? 'grid-cols-[1fr_3fr]' : ''}`} data-reveal="up">
+        {prev && (
           <Link
-            to={next.path}
-            className="group relative block overflow-hidden rounded-[22px] border-[3px] border-line p-5 text-[#120d2b] shadow-[7px_7px_0_var(--shadow-ink)] sm:rounded-[28px] sm:p-10 sm:shadow-[10px_10px_0_var(--shadow-ink)] transition-[transform,box-shadow] duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[14px_14px_0_var(--shadow-ink)] "
-            style={{ background: next.color === 'var(--violet)' ? 'var(--amber)' : next.color }}
+            to={prev.path}
+            className={`${card} glass flex-col justify-between p-3 text-ink-1 sm:p-5`}
+            aria-label={`Previous: ${prev.name}`}
           >
-            <div className="mono flex flex-wrap items-center justify-between gap-2 text-sm font-bold uppercase tracking-[0.15em]">
+            {/* a stripe in the previous section's colour ties it to that page */}
+            <span className="absolute inset-y-0 left-0 w-1.5 sm:w-2" style={{ background: prev.color }} aria-hidden="true" />
+            <span className="mono pl-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink-3 sm:pl-2 sm:text-xs">
+              <span className="hidden sm:inline">Previous · </span>{prev.num}
+            </span>
+            <span className="flex items-center gap-2 pl-1.5 sm:pl-2">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-[2.5px] border-line bg-[color:var(--surface)] transition-transform duration-300 group-hover:-translate-x-1 sm:h-10 sm:w-10">
+                <ArrowRight size={18} className="rotate-180" />
+              </span>
+              <span className="display hidden truncate text-xl uppercase leading-none sm:block lg:text-2xl">{prev.name}</span>
+            </span>
+          </Link>
+        )}
+
+        <Magnet padding={40} magnetStrength={14} tilt={2} wrapperClassName="!block" innerClassName="h-full w-full">
+          <Link to={next.path} className={`${card} flex-col p-4 sm:p-6`} style={{ background: next.color, color: fg }}>
+            <div className="mono flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.15em] sm:text-xs">
               <span>Up next · {next.num}</span>
-              <span className="hidden sm:inline">{unseen > 0 ? `${unseen} section${unseen === 1 ? '' : 's'} left to explore` : 'You have seen it all · thanks!'}</span>
+              <span className="hidden opacity-80 md:inline">{unseen > 0 ? `${unseen} section${unseen === 1 ? '' : 's'} left to explore` : 'You have seen it all · thanks!'}</span>
             </div>
-            <div className="mt-4 flex items-end justify-between gap-6">
-              <div>
-                <div className="display break-words text-[10.5vw] uppercase leading-[0.85] sm:text-8xl lg:text-[9rem]">{next.name}</div>
-                <div className="mt-2 text-base font-semibold sm:mt-3 sm:text-lg">{next.blurb}</div>
+            <div className="mt-2 flex items-end justify-between gap-4 sm:mt-3">
+              <div className="min-w-0">
+                <div className="display break-words text-[8vw] uppercase leading-[0.9] sm:text-5xl lg:text-6xl">{next.name}</div>
+                <div className="mt-1 text-sm font-semibold opacity-90 sm:text-base">{next.blurb}</div>
               </div>
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-[3px] border-[#120d2b] bg-white transition-transform duration-500 group-hover:-rotate-45 sm:h-24 sm:w-24">
-                <ArrowRight size={36} />
+              <span
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-[2.5px] transition-transform duration-500 group-hover:-rotate-45 sm:h-14 sm:w-14"
+                style={{ borderColor: fg === '#fff' ? '#fff' : '#120d2b', background: fg === '#fff' ? 'rgba(255,255,255,0.14)' : '#fff', color: fg }}
+              >
+                <ArrowRight size={24} />
               </span>
             </div>
           </Link>
