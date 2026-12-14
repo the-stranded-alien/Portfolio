@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pack, short, toYear } from '../src/lib/timeline';
+import { monthLabel, pack, short, toYear } from '../src/lib/timeline';
 
 describe('toYear', () => {
   it('turns month names into fractional years', () => {
@@ -15,6 +15,16 @@ describe('toYear', () => {
   it('treats Present as today', () => {
     const now = new Date();
     expect(toYear('Present')).toBeCloseTo(now.getFullYear() + now.getMonth() / 12);
+  });
+});
+
+describe('year-month dates', () => {
+  it('reads 2022-12 as December 2022', () => {
+    expect(toYear('2022-12')).toBeCloseTo(2022 + 11 / 12);
+    expect(monthLabel(toYear('2022-12'))).toBe('December 2022');
+  });
+  it('labels a month name round trip', () => {
+    expect(monthLabel(toYear('March 2026'))).toBe('March 2026');
   });
 });
 

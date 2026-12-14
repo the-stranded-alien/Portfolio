@@ -40,12 +40,12 @@ export default function About({ data }) {
       <PageHeader title="About me" lede="Engineer by trade, forward-deployed by choice. I sit with customers, then ship the systems they need." />
 
       <section className="wrap py-10" aria-label="Story">
-        <p ref={statement} className="max-w-5xl text-[21px] font-bold leading-[1.35] tracking-tight sm:text-4xl sm:leading-[1.25]">
+        <p ref={statement} className="max-w-5xl text-[18px] font-bold leading-[1.4] tracking-tight sm:text-[26px] sm:leading-[1.35] lg:text-[28px]">
           {about.description}
         </p>
       </section>
 
-      <CareerTimeline work={data.work} education={data.education} />
+      <CareerTimeline work={data.work} education={data.education} certifications={data.certifications} projects={data.projects} />
 
       <section className="wrap grid gap-6 py-12 sm:py-16 lg:grid-cols-[1fr_380px]">
         <div>

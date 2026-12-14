@@ -2669,6 +2669,7 @@
     {
       "id": 8,
       "name": "Promptuary Markdown",
+      "date": "March 2026",
       "description": "A full Markdown workspace in the browser: write, read and present documents with live preview, slides and on-device AI. Nothing leaves your device.",
       "longDescription": "Built Promptuary Markdown, a browser-based Markdown workspace that lets you write, read and present documents without an account and without uploading anything. It offers live preview in split, editor or reading view, organises work with tabs, folders, wiki links, tasks and deadlines, and presents straight from any heading or bookmark. On-device AI uses the model built into the browser to help write READMEs, guides and references. Documents export to PDF (with cover page and header), Word, HTML and Markdown, can be published as a website with sidebar and search, and the whole workspace works offline after the first visit.",
       "technologies": [
@@ -2696,6 +2697,7 @@
     {
       "id": 9,
       "name": "Promptuary Draw",
+      "date": "May 2026",
       "description": "Architecture diagrams that stay on your device: 6,000+ official cloud icons, 128 templates, text-to-diagram, animation and presenting in the browser.",
       "longDescription": "Built Promptuary Draw, a browser-based architecture diagramming tool with no account and no uploads. It ships 6,000+ icons (AWS, Google Cloud, Azure and tech logos), 137 core shapes and 128 templates from cloud architecture to interview prep. Type a description and it is drawn as a diagram; flows can be animated and presented frame by frame. Boards import and export Mermaid, PlantUML, diagrams.net and infrastructure-as-code formats (Terraform, CloudFormation, ARM, Bicep, Kubernetes YAML), export to 12 formats including GIF and video, and work offline after the first visit.",
       "technologies": [
@@ -2725,6 +2727,7 @@
     {
       "id": 0,
       "name": "Intelligent Voice Agent with Avatar",
+      "date": "January 2026",
       "description": "Full-stack AI voice agent with synchronized visual avatar for natural conversation and appointment-style booking workflows.",
       "longDescription": "Implemented a web-based voice assistant that combines real-time speech recognition, LLM-powered reasoning, and a synchronized visual avatar. The system supports natural multi-turn conversations, scheduling-style flows (such as booking and managing time slots), real-time transcription, and conversation summarization. The backend is built with Python using LiveKit Agents and FastAPI, integrating Deepgram for STT, Cartesia for TTS, Anthropic Claude for LLM reasoning, Tavus for avatar streaming, and Supabase for persistence. The frontend is a React + TypeScript app using Vite, LiveKit Components, and WebRTC to deliver low-latency, bi-directional audio/video and transcripts in the browser.",
       "technologies": [
@@ -2754,6 +2757,7 @@
     {
       "id": 1,
       "name": "Agentic Loan Lifecycle Intelligence Platform",
+      "date": "January 2026",
       "description": "Multi-agent AI platform for intelligent loan lifecycle management, customer nudging, and cross-department coordination in banking.",
       "longDescription": "Designing an agentic, multi-agent system to manage and optimize the end-to-end loan lifecycle in a banking domain, from lead generation to disbursement and post-loan engagement. The platform uses LLM-powered agents to sense loan status, reason over rules and policies, trigger contextual nudges, and collaborate across departments such as sales, underwriting, verification, and operations. Built using a FastAPI backend with LangChain/LangGraph-based agent orchestration, MCP for agent-to-tool communication, vector databases and memory layers for context retention, and integrations with external tools such as email, messaging, and voice systems. The system operates on synthetic data and mock APIs to simulate real-world banking workflows, decision points, and escalations.",
       "technologies": ["FastAPI", "Python", "LangChain", "LangGraph", "Multi-Agent Systems", "LLMs", "Vector Databases", "MCP", "Event-Driven Architecture"],
@@ -2769,6 +2773,7 @@
     {
       "id": 2,
       "name": "Contextual News Retrieval & Trending Intelligence System",
+      "date": "January 2026",
       "description": "LLM-powered backend system for contextual news retrieval, ranking, and location-aware trending insights.",
       "longDescription": "Designing and implementing a contextual news data retrieval platform that leverages LLMs to understand user intent, extract entities, and dynamically select optimal data retrieval strategies. The system ingests structured news data into a database, simulates multiple API behaviors (category, source, search, score, nearby), and enriches results with LLM-generated summaries. Additionally, implementing a location-based trending news feed by simulating user interaction events, computing trending scores using engagement volume, recency, and geographical relevance, and optimizing performance using location-aware caching strategies.",
       "technologies": ["FastAPI", "Python", "LLMs", "OpenAI APIs", "SQL/NoSQL Databases", "Geospatial Queries", "Caching Systems"],
@@ -2784,6 +2789,7 @@
     {
       "id": 3,
       "name": "Voice Agent Platform for Logistics",
+      "date": "January 2026",
       "description": "AI-powered voice agent platform for automating driver check-ins and handling emergency situations in logistics operations.",
       "longDescription": "Built an advanced AI voice agent system using React, TypeScript, FastAPI, and Retell AI to automate logistics dispatch operations. Implemented adaptive multi-turn conversation flows, real-time voice processing, and intelligent emergency detection. Integrated LLM-based natural language understanding using Anthropic APIs and persistent storage using Supabase, enabling real-time monitoring and structured data extraction from live voice calls.",
       "technologies": ["React", "TypeScript", "FastAPI", "Retell AI", "Supabase", "Anthropic APIs"],
@@ -2799,6 +2805,7 @@
     {
       "id": 4,
       "name": "Social Media Content Moderator",
+      "date": "November 2024",
       "description": "AI-assisted content moderation system for automated classification and filtering of social media content.",
       "longDescription": "Developed a modular content moderation pipeline using pretrained and fine-tuned language models to classify social media text into moderation categories (e.g., toxic, abusive, safe). The system includes demonstration notebooks for experimentation with different model backends (OpenAI, Hugging Face) and data preprocessing. Integrated multi-stage classification logic, threshold-based filtering, and explainability insights from model outputs to support human review workflows. Aimed to provide a reusable framework for building scalable moderation systems that can handle large volumes of unstructured social media text.",
       "technologies": ["Python", "Jupyter Notebook", "OpenAI APIs", "Hugging Face", "NLP Classification", "Data Preprocessing"],
@@ -2814,6 +2821,7 @@
     {
       "id": 5,
       "name": "Hotel Booking Microservices Platform",
+      "date": "April 2025",
       "description": "Enterprise-style hotel management system built using a distributed microservices architecture.",
       "longDescription": "Developed a full-scale hotel booking and management platform using Spring Boot microservices, API Gateway, and RabbitMQ for asynchronous communication. Implemented service discovery using Eureka and designed scalable REST APIs backed by MySQL. Containerized services using Docker and deployed them using Kubernetes to enable local distributed system simulation and production-style deployments.",
       "technologies": ["Spring Boot", "Microservices", "API Gateway", "RabbitMQ", "Eureka", "MySQL", "Docker", "Kubernetes", "React"],
@@ -2829,6 +2837,7 @@
     {
       "id": 6,
       "name": "Risk-Based Data Policy Management System",
+      "date": "May 2021",
       "description": "Automated system for detecting and reporting policy-based risks in enterprise user files.",
       "longDescription": "Designed and developed a risk-based data policy management web application using Spring Boot microservices, Redis, and MySQL. Implemented policy evaluation engines to automatically detect compliance risks in user files and generate real-time reports. Reduced manual compliance assessment time by introducing automated policy checks and real-time alerting mechanisms.",
       "technologies": ["Spring Boot", "Microservices", "Redis", "JPA", "Hibernate", "MySQL", "React"],
@@ -2844,6 +2853,7 @@
     {
       "id": 7,
       "name": "Drowsiness Detection System",
+      "date": "September 2019",
       "description": "Real-time driver drowsiness detection system using computer vision and deep learning.",
       "longDescription": "Built a real-time drowsiness detection application using machine learning and deep learning techniques with computer vision. Implemented facial and eye movement tracking to detect driver fatigue and trigger alerts. Optimized the system to perform reliably in low-light conditions while maintaining high accuracy and real-time performance.",
       "technologies": ["Machine Learning", "Deep Learning", "Computer Vision", "Python", "OpenCV"],

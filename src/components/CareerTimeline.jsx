@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { animate, onScroll, stagger } from 'animejs';
-import { useAnime } from '../lib/motion';
-import { Briefcase, Degree } from './icons';
-import { pack, short, toYear } from '../lib/timeline';
+import { useAnime, prefersReduced } from '../lib/motion';
+import { Briefcase, ChevronDown, Degree } from './icons';
+import { monthLabel, pack, short, toYear } from '../lib/timeline';
 import { getAssetPath } from '../utils/paths';
 
 // The company or school logo, on a white tile so every logo reads on any bar colour
@@ -27,7 +27,51 @@ const WORK = ['var(--violet)', 'var(--magenta)', 'var(--coral)', 'var(--amber)',
 const STUDY = ['var(--cyan)', 'var(--teal)', 'var(--amber)'];
 const DARK_FILL = ['var(--violet)', 'var(--magenta)', 'var(--coral)'];
 
-export default function CareerTimeline({ work = [], education = [] }) {
+// Certifications and projects as small lettered bubbles. Each bubble is placed at its month;
+// one too close to the bubble before it steps down a row so nothing overlaps.
+const EXTRA = {
+  Certification: { color: 'var(--amber)', ink: '#120d2b', to_: '/certifications', label: 'Cert' },
+  Project: { color: 'var(--violet)', ink: '#fff', to_: '/projects', label: 'Project' },
+};
+const SKIP = new Set(['a', 'an', 'and', 'the', 'to', 'of', 'in', 'with', 'for', 'using', 'on', '&', '-']);
+const initials = (title) =>
+  title.replace(/[:,()]/g, ' ').split(/\s+/).filter((w) => w && !SKIP.has(w.toLowerCase())).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+
+function extraPoints(certifications, projects) {
+  return [
+    ...certifications.map((c, i) => ({ kind: 'Certification', id: `c${i}`, title: c.title, place: c.institute || 'Certification', date: c.date, logo: c.logo })),
+    ...projects.filter((p) => p.date).map((p, i) => ({ kind: 'Project', id: `p${i}`, title: p.name, place: p.status ? `Project · ${p.status}` : 'Project', date: p.date })),
+  ]
+    .map((it) => ({ ...it, at: toYear(it.date) }))
+    .filter((it) => Number.isFinite(it.at))
+    .sort((x, y) => x.at - y.at || x.kind.localeCompare(y.kind))
+    .map((it) => ({ ...it, ...EXTRA[it.kind], from: it.at, name: it.title, dates: monthLabel(it.at), short: initials(it.title) }));
+}
+
+// Lay bubbles out in rows: each sits at its month, may slide right by up to 1.5 bubbles
+// to make room, and only drops to a new row when that is not enough. `gap` is one bubble in years.
+function layout(points, gap) {
+  const ends = [];
+  return points.map((it) => {
+    let row = ends.findIndex((end) => Math.max(it.at, end + gap) - it.at <= gap * 1.5);
+    if (row === -1) { row = ends.length; ends.push(-Infinity); }
+    const x = Math.max(it.at, ends[row] + gap);
+    ends[row] = x;
+    return { ...it, row, x };
+  });
+}
+
+// A logo when there is one, otherwise the item's initials in a bubble
+function Mark({ it, size }) {
+  if (it.logo) return <Logo src={it.logo} size={size} className="block" />;
+  return (
+    <span className="display grid place-items-center rounded-[5px] border-[1.5px] border-[#120d2b] text-[10px] leading-none" style={{ width: size, height: size, background: it.color, color: it.ink }}>
+      {it.short}
+    </span>
+  );
+}
+
+export default function CareerTimeline({ work = [], education = [], certifications = [], projects = [] }) {
   const lanes = useMemo(() => {
     const w = work.map((x, i) => ({
       id: `w${x.id}`, kind: 'Work', name: short(x.company), title: x.position, place: x.company,
@@ -55,8 +99,38 @@ export default function CareerTimeline({ work = [], education = [] }) {
   const span = end - start;
   const years = Array.from({ length: span + 1 }, (_, i) => start + i);
   const pct = (y) => `${((y - start) / span) * 100}%`;
+  const certs = useMemo(() => extraPoints(certifications, projects), [certifications, projects]);
+  const nCerts = certs.filter((c) => c.kind === 'Certification').length;
+  const nProjects = certs.length - nCerts;
+  const certCount = certs.length;
+  // Bubble spacing depends on how wide the chart is, so measure it
+  const yearsRef = useRef(null);
+  const [laneW, setLaneW] = useState(1000);
+  useEffect(() => {
+    const el = yearsRef.current;
+    if (!el) return undefined;
+    const ro = new ResizeObserver(([e]) => setLaneW(e.contentRect.width || 1000));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const [more, setMore] = useState(false);
   const [picked, setPicked] = useState(() => all.find((i) => i.now)?.id ?? all[0]?.id);
-  const cur = all.find((i) => i.id === picked);
+  const cur = all.find((i) => i.id === picked) || (more && certs.find((c) => c.id === picked));
+  const certLane = useRef(null);
+  const placed = useMemo(() => layout(certs, (25 / laneW) * span), [certs, laneW, span]);
+  const certRows = Math.max(1, ...placed.map((c) => c.row + 1));
+
+  // Collapsing hides the certifications, so fall back to the current role
+  const toggleMore = () => {
+    if (more && /^[cp]/.test(picked || '')) setPicked(all.find((i) => i.now)?.id ?? all[0]?.id);
+    setMore((m) => !m);
+  };
+
+  // Points pop in one after another when the row opens
+  useEffect(() => {
+    if (!more || prefersReduced() || !certLane.current) return;
+    animate(certLane.current.querySelectorAll('[data-cert]'), { scale: [0, 1], opacity: [0, 1], duration: 450, delay: stagger(45), ease: 'outBack(2)' });
+  }, [more]);
 
   const root = useAnime(({ root, reduce }) => {
     if (reduce) return;
@@ -79,19 +153,20 @@ export default function CareerTimeline({ work = [], education = [] }) {
       </div>
 
       <div className="card overflow-hidden p-0" data-reveal="up">
+        <div className="relative">
         <ol className="divide-y-2 divide-dashed divide-[color:var(--text-3)]/30 sm:hidden">
-          {[...all].sort((a, b) => b.from - a.from).map((it) => (
+          {[...all, ...(more ? certs : [])].sort((a, b) => b.from - a.from).map((it) => (
             <li key={it.id} className="flex items-start gap-3 px-4 py-3">
               <span className="mt-0.5 shrink-0 rounded-[8px] p-[3px]" style={{ background: it.color }} aria-hidden="true">
-                <Logo src={it.logo} size={22} className="block" />
+                <Mark it={it} size={22} />
               </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 font-extrabold leading-tight">
                   {it.name}
-                  <span className="mono rounded border-2 border-line px-1 text-[10px] font-bold uppercase text-ink-2">{it.kind}</span>
+                  <span className="mono rounded border-2 border-line px-1 text-[10px] font-bold uppercase text-ink-2">{EXTRA[it.kind]?.label || it.kind}</span>
                   {it.now && <span className="mono rounded bg-magenta px-1 text-[10px] font-bold text-white">NOW</span>}
                 </div>
-                <div className="text-sm text-ink-2">{it.title}</div>
+                <div className="text-sm text-ink-2">{EXTRA[it.kind] ? it.place : it.title}</div>
                 <div className="mono text-xs text-ink-3">{it.dates}</div>
               </div>
             </li>
@@ -100,7 +175,7 @@ export default function CareerTimeline({ work = [], education = [] }) {
         <div className="hidden sm:block">
           <div className="relative px-4 pb-4 pt-3 sm:px-6">
             {/* Year grid */}
-            <div className="relative ml-[88px] h-7" aria-hidden="true">
+            <div ref={yearsRef} className="relative ml-[88px] h-7" aria-hidden="true">
               {years.map((y) => (
                 <span key={y} className="mono absolute top-1 -translate-x-1/2 text-[11px] font-bold text-ink-3" style={{ left: pct(y) }}>
                   {y}
@@ -164,15 +239,63 @@ export default function CareerTimeline({ work = [], education = [] }) {
                   </ul>
                 </div>
               ))}
+
+              {more && (
+                <div id="tl-certs" className="flex border-t-2 border-dashed border-[color:var(--text-3)]/30 py-3">
+                  <div className="mono flex w-[88px] shrink-0 flex-col justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-ink-2">
+                    <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-2 border-line" style={{ background: EXTRA.Certification.color }} /> Certs</span>
+                    <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-2 border-line" style={{ background: EXTRA.Project.color }} /> Projects</span>
+                  </div>
+                  <ul ref={certLane} className="relative flex-1" style={{ height: certRows * 26 + 4 }} aria-label="Certifications and projects">
+                    {placed.map((c) => {
+                      const on = c.id === picked;
+                      return (
+                        <li key={c.id} className="absolute -translate-x-1/2" style={{ left: pct(c.x), top: c.row * 26 + 2 }}>
+                          <button
+                            type="button"
+                            data-cert
+                            onClick={() => setPicked(c.id)}
+                            onPointerEnter={() => setPicked(c.id)}
+                            aria-pressed={on}
+                            aria-label={`${EXTRA[c.kind].label}: ${c.title}, ${c.dates}`}
+                            title={c.title}
+                            className={`display grid h-[22px] w-[22px] place-items-center rounded-full border-2 border-line text-[9px] leading-none transition-transform duration-150 hover:z-10 hover:scale-125 ${on ? 'z-10 scale-125 shadow-[2px_2px_0_var(--shadow-ink)] ring-2 ring-magenta ring-offset-1' : ''}`}
+                            style={{ background: c.color, color: c.ink }}
+                          >
+                            {c.short}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
+        </div>
+
+
+        {certCount > 0 && (
+          <button
+            type="button"
+            onClick={toggleMore}
+            aria-expanded={more}
+            aria-controls="tl-certs"
+            aria-label={more ? 'Hide certifications and projects' : `Show ${nCerts} certifications and ${nProjects} projects`}
+            title={more ? 'Hide certifications and projects' : 'Show certifications and projects'}
+            className="mono absolute bottom-1.5 right-2.5 z-20 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-3 opacity-70 transition-[opacity,color,background-color] hover:bg-[color:var(--surface-2)] hover:text-ink-1 hover:opacity-100 focus-visible:opacity-100 sm:right-4"
+          >
+            {more ? 'Less' : 'More'}
+            <ChevronDown size={11} className={`transition-transform duration-300 ${more ? 'rotate-180' : ''}`} />
+          </button>
+        )}
         </div>
 
         {cur && (
           <div className="hidden flex-wrap items-center justify-between gap-3 border-t-[2.5px] border-line bg-[color:var(--surface-2)] px-4 py-3 sm:flex sm:px-6" aria-live="polite">
             <div className="flex min-w-0 items-center gap-3">
               <span className="shrink-0 rounded-[8px] p-[3px]" style={{ background: cur.color }} aria-hidden="true">
-                <Logo src={cur.logo} size={24} className="block" />
+                <Mark it={cur} size={24} />
               </span>
               <div className="min-w-0">
                 <div className="truncate font-extrabold">{cur.title}</div>
@@ -180,7 +303,7 @@ export default function CareerTimeline({ work = [], education = [] }) {
               </div>
             </div>
             <Link to={cur.to_} className="link-u shrink-0 text-sm font-bold text-accent-ink">
-              More in {cur.kind === 'Work' ? 'Work' : 'Education'} →
+              More in {{ Work: 'Work', Study: 'Education', Certification: 'Certifications', Project: 'Projects' }[cur.kind]} →
             </Link>
           </div>
         )}

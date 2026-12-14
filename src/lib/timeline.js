@@ -1,12 +1,14 @@
 // Date maths for the career timeline, kept free of React so it can be tested.
 export const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
-// "July 2026" → 2026.5; "Present" → today; "2015" → 2015
+// "July 2026" → 2026.5; "2022-12" → 2022.92; "Present" → today; "2015" → 2015
 export function toYear(s, end) {
   if (!s || /present/i.test(s)) {
     const d = new Date();
     return d.getFullYear() + d.getMonth() / 12;
   }
+  const iso = s.trim().match(/^(\d{4})-(\d{1,2})$/);
+  if (iso) return Number(iso[1]) + (Number(iso[2]) - 1) / 12 + (end ? 1 / 12 : 0);
   const [m, y] = s.trim().split(/\s+/);
   if (!y) return Number(m) + (end ? 1 : 0);
   return Number(y) + Math.max(0, MONTHS.indexOf(m.toLowerCase())) / 12 + (end ? 1 / 12 : 0);
@@ -31,3 +33,11 @@ export function pack(items) {
   });
   return Math.max(rows.length, 1);
 }
+
+// 2026.17 → "March 2026"
+export function monthLabel(y) {
+  const total = Math.round(y * 12);
+  const m = MONTHS[((total % 12) + 12) % 12];
+  return `${m[0].toUpperCase()}${m.slice(1)} ${Math.floor(total / 12)}`;
+}
+
