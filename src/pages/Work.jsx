@@ -1,10 +1,39 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { animate, onScroll } from 'animejs';
 import PageHeader from '../components/PageHeader';
 import Expand from '../components/Expand';
 import { useAnime, revealAll } from '../lib/motion';
 import { getAssetPath } from '../utils/paths';
 import { ArrowRight, Calendar, Check, Link as LinkIcon, Pin, Time } from '../components/icons';
+
+// The current role's "Now" badge flips over, like a split-flap sign, to show its number (#05).
+// It flips on its own every few seconds; hovering or tapping holds the number.
+function NowBadge({ number, style }) {
+  const [shown, setShown] = useState(false);
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = setInterval(() => setShown((v) => !v), 2800);
+    return () => clearInterval(id);
+  }, []);
+  const flipped = held || shown;
+  const face = 'sticker !py-1 justify-center [backface-visibility:hidden] [grid-area:1/1]';
+  return (
+    <button
+      type="button"
+      onClick={() => setHeld((h) => !h)}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setHeld(false)}
+      className="inline-grid [perspective:300px]"
+      aria-label={`Current role, number ${number}`}
+    >
+      <span className={`grid transition-transform duration-500 [transform-style:preserve-3d] [transition-timing-function:cubic-bezier(.34,1.4,.5,1)] ${flipped ? '[transform:rotateX(180deg)]' : ''}`}>
+        <span className={face} style={style} aria-hidden="true">Now</span>
+        <span className={`${face} [transform:rotateX(180deg)]`} style={style} aria-hidden="true">{number}</span>
+      </span>
+    </button>
+  );
+}
 
 // "January 2025" + "July 2026" -> "1 Year 7 Months" (months counted inclusively, as LinkedIn does)
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -68,28 +97,32 @@ export default function Work({ data }) {
                 <article className="card p-4 sm:p-8" data-reveal="right">
                   <div className="flex flex-wrap items-start gap-3 sm:gap-5">
                     {job.logo && (
-                      <img src={getAssetPath(job.logo)} alt={`${job.company} logo`} width="48" height="48" loading="lazy" decoding="async" className="h-12 w-12 rounded-xl border-[2.5px] border-line bg-white object-contain p-1 shadow-[3px_3px_0_var(--shadow-ink)] sm:h-20 sm:w-20 sm:rounded-2xl sm:p-1.5" />
+                      <img src={getAssetPath(job.logo)} alt={`${job.company} logo`} width="144" height="144" loading="lazy" decoding="async" className="h-24 w-24 shrink-0 rounded-2xl border-[2.5px] border-line bg-white object-contain p-2 shadow-[3px_3px_0_var(--shadow-ink)] sm:h-36 sm:w-36 sm:p-3 sm:shadow-[4px_4px_0_var(--shadow-ink)]" />
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="sticker !py-1" style={{ background: color, color: color === 'var(--violet)' || color === 'var(--magenta)' ? '#fff' : '#120d2b' }}>
-                          {job.endDate === 'Present' ? 'Now' : `#${String(jobs.length - i).padStart(2, '0')}`}
-                        </span>
-                        <span className="mono inline-flex items-center gap-1.5 text-xs font-semibold text-ink-2 sm:text-sm"><Calendar size={14} /> {job.startDate} — {job.endDate}</span>
+                        {job.endDate === 'Present' ? (
+                          <NowBadge number={`#${String(jobs.length - i).padStart(2, '0')}`} style={{ background: color, color: color === 'var(--violet)' || color === 'var(--magenta)' ? '#fff' : '#120d2b' }} />
+                        ) : (
+                          <span className="sticker !py-1" style={{ background: color, color: color === 'var(--violet)' || color === 'var(--magenta)' ? '#fff' : '#120d2b' }}>
+                            #{String(jobs.length - i).padStart(2, '0')}
+                          </span>
+                        )}
+                        <span className="mono inline-flex items-center gap-1.5 text-xs font-bold text-ink-1 sm:text-sm"><Calendar size={14} /> {job.startDate} — {job.endDate}</span>
                         {duration(job.startDate, job.endDate) && (
-                          <span className="mono inline-flex items-center gap-1 rounded-md border-2 border-line bg-surface px-2 py-0.5 text-xs font-bold shadow-[2px_2px_0_var(--shadow-ink)]"><Time size={13} /> {duration(job.startDate, job.endDate)}</span>
+                          <span className="mono inline-flex items-center gap-1 rounded-md border-2 border-line bg-surface px-2 py-0.5 text-xs font-bold text-ink-1 shadow-[2px_2px_0_var(--shadow-ink)]"><Time size={13} /> {duration(job.startDate, job.endDate)}</span>
                         )}
                       </div>
                       <h2 className="mt-3 basis-full text-[22px] font-extrabold leading-tight tracking-tight sm:basis-auto sm:text-4xl">{job.position}</h2>
                       <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-base sm:text-lg">
                         {job.website ? (
-                          <a href={job.website} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-1.5 font-bold text-accent-ink">
+                          <a href={job.website} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-1.5 text-[17px] font-extrabold text-accent-ink sm:text-xl">
                             {job.company} <LinkIcon size={15} />
                           </a>
                         ) : (
-                          <span className="font-bold text-accent-ink">{job.company}</span>
+                          <span className="text-[17px] font-extrabold text-accent-ink sm:text-xl">{job.company}</span>
                         )}
-                        <span className="inline-flex items-center gap-1.5 text-sm text-ink-3"><Pin size={15} /> {job.location}</span>
+                        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-1 sm:text-[15px]"><Pin size={15} /> {job.location}</span>
                       </div>
                     </div>
                   </div>
@@ -108,15 +141,15 @@ export default function Work({ data }) {
                   )}
 
                   {job.headlines?.length > 0 && (
-                    <dl className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4" data-stagger="pop" data-step="80">
+                    <dl className="mt-5 grid max-w-2xl grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-3" data-stagger="pop" data-step="80">
                       {job.headlines.map((hd, k) => {
                         const bg = [color, 'var(--surface)', 'var(--amber)'][k % 3];
                         const dark = bg === 'var(--violet)' || bg === 'var(--magenta)' || bg === 'var(--coral)';
                         return (
-                          <div key={hd.label} className={`brutal rounded-[16px] p-3.5 sm:p-5 ${k === 2 ? 'col-span-2 sm:col-span-1' : ''}`} style={{ background: bg, color: bg === 'var(--surface)' ? 'var(--text-1)' : dark ? '#fff' : '#120d2b' }}>
+                          <div key={hd.label} className={`brutal rounded-[14px] px-3 py-2.5 sm:px-4 sm:py-3 ${k === 2 ? 'col-span-2 sm:col-span-1' : ''}`} style={{ background: bg, color: bg === 'var(--surface)' ? 'var(--text-1)' : dark ? '#fff' : '#120d2b' }}>
                             <dt className="sr-only">{hd.label}</dt>
-                            <dd className="display text-3xl leading-none sm:text-5xl">{hd.value}</dd>
-                            <dd className="mt-2 text-[13px] font-bold leading-snug sm:text-sm">{hd.label}</dd>
+                            <dd className="display text-2xl leading-none sm:text-[34px]">{hd.value}</dd>
+                            <dd className="mt-1.5 text-[12px] font-bold leading-snug sm:text-[13px]">{hd.label}</dd>
                           </div>
                         );
                       })}

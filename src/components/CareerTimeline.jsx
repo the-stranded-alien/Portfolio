@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { animate, onScroll, stagger } from 'animejs';
 import { useAnime, prefersReduced } from '../lib/motion';
 import { Briefcase, ChevronDown, Degree } from './icons';
-import { monthLabel, pack, short, toYear } from '../lib/timeline';
+import { isUpcoming, monthLabel, pack, short, toYear } from '../lib/timeline';
 import { getAssetPath } from '../utils/paths';
 
 // The company or school logo, on a white tile so every logo reads on any bar colour
@@ -82,7 +82,11 @@ export default function CareerTimeline({ work = [], education = [], certificatio
       .filter((x) => !/class/i.test(x.degree))
       .map((x, i) => ({
         id: `e${x.id}`, kind: 'Study', name: short(x.institution), title: [x.degree, x.field].filter(Boolean).join(', '), place: x.institution,
-        dates: `${x.startDate} – ${x.endDate}`, from: toYear(x.startDate), to: toYear(x.endDate, true),
+        dates: isUpcoming(x.startDate) ? `Starts ${x.startDate} · Ends ${x.endDate}` : `${x.startDate} – ${x.endDate}`,
+        from: toYear(x.startDate),
+        // Not started yet: a short dashed bar marks where it begins
+        to: isUpcoming(x.startDate) ? toYear(x.startDate) + 0.5 : toYear(x.endDate, true),
+        soon: isUpcoming(x.startDate),
         color: STUDY[i % STUDY.length], to_: '/education', logo: x.logo,
       }));
     return [
@@ -212,9 +216,9 @@ export default function CareerTimeline({ work = [], education = [], certificatio
                             aria-pressed={on}
                             aria-label={`${it.title} at ${it.place}, ${it.dates}`}
                             className={`flex h-10 w-full origin-left items-center gap-1.5 overflow-hidden rounded-lg border-[2.5px] border-line px-1.5 text-left text-[12.5px] font-extrabold transition-[box-shadow,transform] duration-150 ${
-                              light ? 'text-[#120d2b]' : 'text-white'
-                            } ${on ? '-translate-y-0.5 shadow-[4px_4px_0_var(--shadow-ink)]' : 'shadow-[2px_2px_0_var(--shadow-ink)]'}`}
-                            style={{ background: it.color }}
+                              light || it.soon ? 'text-[#120d2b]' : 'text-white'
+                            } ${it.soon ? 'border-dashed' : ''} ${on ? '-translate-y-0.5 shadow-[4px_4px_0_var(--shadow-ink)]' : 'shadow-[2px_2px_0_var(--shadow-ink)]'}`}
+                            style={{ background: it.soon ? `repeating-linear-gradient(135deg, color-mix(in srgb, ${it.color} 55%, transparent) 0 6px, color-mix(in srgb, ${it.color} 25%, transparent) 6px 12px)` : it.color }}
                           >
                             <span className={`relative flex shrink-0 ${narrow ? 'mx-auto' : ''}`}>
                               <Logo src={it.logo} size={20} />
@@ -229,7 +233,7 @@ export default function CareerTimeline({ work = [], education = [], certificatio
                             {!narrow && <span className="truncate">{it.name}</span>}
                           </button>
                           {narrow && (
-                            <span className="pointer-events-none absolute left-[calc(100%+8px)] top-1/2 -translate-y-1/2 whitespace-nowrap text-[12.5px] font-extrabold" aria-hidden="true">
+                            <span className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[12.5px] font-extrabold ${end - it.to < 1 ? 'right-[calc(100%+8px)]' : 'left-[calc(100%+8px)]'}`} aria-hidden="true">
                               {it.name}
                             </span>
                           )}

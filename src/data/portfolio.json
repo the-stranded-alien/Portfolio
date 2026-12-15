@@ -145,7 +145,7 @@
       "startDate": "July 2026",
       "endDate": "Present",
       "level": "",
-      "logo": "/img/work/gehealth.webp",
+      "logo": "/img/work/gehealth.svg",
       "website": "https://www.gehealthcare.com/",
       "description": "Senior Forward Deployed AI Engineer working at the intersection of AI and healthcare technology, collaborating directly with enterprise customers to drive adoption and deployment of cutting-edge AI-powered solutions in clinical and operational workflows.",
       "achievements": [
@@ -298,13 +298,91 @@
   ],
   "education": [
     {
+      "id": 6,
+      "institution": "BITS Pilani [BITS Pilani Digital]",
+      "programWebsite": "https://bitspilani-digital.edu.in/",
+      "degree": "Master of Science (M.Sc.)",
+      "field": "Data Science & AI",
+      "startDate": "January 2027",
+      "endDate": "December 2028 (expected)",
+      "logo": "/img/education/bits.svg",
+      "altLogo": "/img/education/bits-digital.svg",
+      "altLogoBg": "#ffffff",
+      "website": "https://www.bits-pilani.ac.in/",
+      "subjects": [
+        [
+          "Statistical Modelling",
+          "Data Pre-processing",
+          "Feature Engineering",
+          "Data Visualisation"
+        ],
+        [
+          "Machine Learning",
+          "Neural Networks",
+          "Data Stories & Pipelines",
+          "Open Elective"
+        ],
+        [
+          "Big Data Analytics",
+          "ML Model Engineering",
+          "Natural Language Processing",
+          "Healthcare elective"
+        ],
+        [
+          "Deep Learning",
+          "Healthcare electives × 3"
+        ],
+        [
+          "Agentic AI electives × 3",
+          "Healthcare electives × 2"
+        ]
+      ],
+      "description": "Master's degree specialising in Healthcare and Agentic AI, built around hands-on industry projects.",
+      "highlights": [
+        "Vertical specialisation: Healthcare",
+        "Horizontal specialisation: Agentic AI",
+        "3 Apex projects and 1 Capstone project"
+      ],
+      "termLabel": "Trimester",
+      "specialisations": [
+        {
+          "name": "Healthcare",
+          "courses": [
+            "Healthcare Data Analytics",
+            "Clinical Decision Support Systems",
+            "AI in Community Health",
+            "Data Annotation & Labelling",
+            "Intelligent Healthcare Practices",
+            "GenAI Applications"
+          ]
+        },
+        {
+          "name": "Agentic AI",
+          "courses": [
+            "RAG & Knowledge Systems",
+            "Multi-Agent Systems & Orchestration",
+            "LLMOps & Production Agents",
+            "Cross-Domain Agentic AI Systems"
+          ]
+        },
+        {
+          "name": "Open Elective",
+          "courses": [
+            "Product Management for AI",
+            "AI Business Models",
+            "Model Optimization for Deployment"
+          ]
+        }
+      ]
+    },
+    {
       "id": 1,
       "institution": "IIT Roorkee",
-      "degree": "Post Graduation Program",
+      "degree": "Post Graduation Program (PGP)",
       "field": "GenAI, Agentic AI and ML Applications for Engineers",
       "startDate": "May 2025",
       "endDate": "April 2026",
-      "logo": "/img/education/iitr.webp",
+      "logo": "/img/education/iitr.svg",
       "website": "https://www.iitr.ac.in/",
       "subjects": [
         [
@@ -341,12 +419,15 @@
     },
     {
       "id": 2,
-      "institution": "BITS Pilani",
-      "degree": "M.Tech",
+      "institution": "BITS Pilani [Work Integrated Learning Programmes]",
+      "programWebsite": "https://bits-pilani-wilp.ac.in/",
+      "degree": "Master of Technology (M.Tech)",
       "field": "Cloud Computing",
       "startDate": "January 2024",
       "endDate": "December 2025",
-      "logo": "/img/education/bits.webp",
+      "logo": "/img/education/bits.svg",
+      "altLogo": "/img/education/bits-wilp.webp",
+      "altLogoBg": "#ffffff",
       "website": "https://www.bits-pilani.ac.in/",
       "gpa": "9.47 / 10 CGPA",
       "subjects": [
@@ -392,7 +473,7 @@
     {
       "id": 3,
       "institution": "Jaypee Institute of Information Technology, Noida",
-      "degree": "B.Tech (Hons.)",
+      "degree": "Bachelor of Technology (B.Tech Hons.)",
       "field": "Computer Science & Engineering",
       "startDate": "July 2017",
       "endDate": "July 2021",
@@ -437,7 +518,7 @@
     {
       "id": 4,
       "institution": "Bal Bharti School, Prayagraj",
-      "degree": "Class XII (CBSE)",
+      "degree": "Senior Secondary (Class XII, CBSE)",
       "field": "Science: Physics, Chemistry & Mathematics (PCM)",
       "startDate": "2015",
       "endDate": "2016",
@@ -456,7 +537,7 @@
     {
       "id": 5,
       "institution": "Bal Bharti School, Prayagraj",
-      "degree": "Class X (CBSE)",
+      "degree": "Secondary (Class X, CBSE)",
       "field": "Secondary Education",
       "startDate": "2013",
       "endDate": "2014",

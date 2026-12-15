@@ -1,9 +1,9 @@
 // Date maths for the career timeline, kept free of React so it can be tested.
 export const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
-// "July 2026" → 2026.5; "2022-12" → 2022.92; "Present" → today; "2015" → 2015
+// "July 2026" → 2026.5; "2022-12" → 2022.92; "Present" / "In progress" → today; "2015" → 2015
 export function toYear(s, end) {
-  if (!s || /present/i.test(s)) {
+  if (!s || /present|in progress/i.test(s)) {
     const d = new Date();
     return d.getFullYear() + d.getMonth() / 12;
   }
@@ -14,7 +14,8 @@ export function toYear(s, end) {
   return Number(y) + Math.max(0, MONTHS.indexOf(m.toLowerCase())) / 12 + (end ? 1 / 12 : 0);
 }
 
-export const short = (name) => name.replace(/Jaypee Institute of Information Technology, Noida/, 'JIIT Noida').replace(/ Technologies| Monitoring/, '');
+// Short display names: drop the bracketed campus or programme, abbreviate long names
+export const short = (name) => name.replace(/\s*(\([^)]*\)|\[[^\]]*\])/g, '').replace(/Jaypee Institute of Information Technology, Noida/, 'JIIT Noida').replace(/ Technologies| Monitoring/, '');
 
 // Greedy rows so overlapping items in one lane stack instead of colliding
 export function pack(items) {
@@ -41,3 +42,6 @@ export function monthLabel(y) {
   return `${m[0].toUpperCase()}${m.slice(1)} ${Math.floor(total / 12)}`;
 }
 
+
+// True when a date is still ahead of us (e.g. a programme that starts next month)
+export const isUpcoming = (s) => toYear(s) > toYear('Present');

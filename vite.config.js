@@ -90,7 +90,7 @@ function staticPages() {
     address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
     url: `${SITE}/`,
     image: `${SITE}/og/home.png`,
-    alumniOf: data.education.slice(0, 3).map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
+    alumniOf: [...new Set(data.education.filter((e) => !/class/i.test(e.degree)).map((e) => e.institution.replace(/\s*(\([^)]*\)|\[[^\]]*\])/g, '')))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
     knowsAbout: ['Agentic AI', 'Generative AI', 'Distributed Systems', 'Cloud-native architecture', 'Backend engineering'],
     sameAs: [p.social.linkedin, p.social.github, 'https://topmate.io/sahil_gupta_1611/', 'https://promptuary.in/'],
   }

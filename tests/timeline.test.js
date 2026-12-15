@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { monthLabel, pack, short, toYear } from '../src/lib/timeline';
+import { isUpcoming, monthLabel, pack, short, toYear } from '../src/lib/timeline';
 
 describe('toYear', () => {
   it('turns month names into fractional years', () => {
@@ -15,6 +15,16 @@ describe('toYear', () => {
   it('treats Present as today', () => {
     const now = new Date();
     expect(toYear('Present')).toBeCloseTo(now.getFullYear() + now.getMonth() / 12);
+  });
+});
+
+describe('ongoing and upcoming', () => {
+  it('treats In progress like Present', () => {
+    expect(toYear('In progress')).toBeCloseTo(toYear('Present'));
+  });
+  it('spots a start date in the future', () => {
+    expect(isUpcoming(`January ${new Date().getFullYear() + 1}`)).toBe(true);
+    expect(isUpcoming('January 2020')).toBe(false);
   });
 });
 
@@ -44,6 +54,14 @@ describe('pack', () => {
     const iitr = role('May 2025', 'April 2026');
     expect(pack([bits, iitr])).toBe(2);
     expect(iitr.row).toBe(1);
+  });
+});
+
+describe('short names', () => {
+  it('drops the bracketed programme', () => {
+    expect(short('BITS Pilani (BITS Pilani Digital)')).toBe('BITS Pilani');
+    expect(short('BITS Pilani (Work Integrated Learning Programmes)')).toBe('BITS Pilani');
+    expect(short('BITS Pilani [BITS Pilani Digital]')).toBe('BITS Pilani');
   });
 });
 
