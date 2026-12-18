@@ -2950,6 +2950,19 @@
   ],
   "certifications": [
     {
+      "id": 14,
+      "title": "AWS Certified Solutions Architect – Associate",
+      "institute": "Amazon Web Services",
+      "logo": "/img/certifications/awssaa.webp",
+      "date": "December 2026",
+      "expires": "December 2029",
+      "score": 851,
+      "scoreMax": 1000,
+      "featured": true,
+      "certificateLink": "https://www.credly.com/badges/dabfe5fb-947b-4911-8693-8eefee3e7d2b",
+      "skills": ["AWS", "Cloud Architecture", "Solutions Design", "High Availability", "Security", "Cost Optimization"]
+    },
+    {
       "id": 7,
       "title": "Databricks Fundamentals",
       "institute": "Databricks",
@@ -3115,15 +3128,6 @@
   ],
   "plannedCertifications": [
     {
-      "id": 1,
-      "title": "AWS Certified Solutions Architect – Associate",
-      "institute": "Amazon Web Services",
-      "expectedDate": "Q4 2026",
-      "logo": "/img/certifications/awssaa.webp",
-      "skills": ["AWS", "Cloud Architecture", "Solutions Design", "Infrastructure"],
-      "registrationLink": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
-    },
-    {
       "id": 2,
       "title": "AWS Certified Machine Learning Engineer – Associate",
       "institute": "Amazon Web Services",
@@ -3140,6 +3144,15 @@
       "logo": "/img/certifications/awsgenaipro.webp",
       "skills": ["AWS", "Generative AI", "Amazon Bedrock", "Foundation Models"],
       "registrationLink": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/"
+    },
+    {
+      "id": 4,
+      "title": "Claude Certified Architect – Foundations",
+      "institute": "Anthropic",
+      "expectedDate": "Q3 2027",
+      "logo": "/img/certifications/claudearchf.webp",
+      "skills": ["Anthropic Claude", "Solution Architecture", "Agentic AI", "Enterprise AI"],
+      "registrationLink": "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification"
     }
   ],
   "books": [

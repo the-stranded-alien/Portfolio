@@ -4,7 +4,7 @@ import CardFlip from '../components/vendor/kokonut/card-flip';
 import TiltedCard from '../components/vendor/reactbits/TiltedCard';
 import { useAnime, revealAll } from '../lib/motion';
 import { getAssetPath } from '../utils/paths';
-import { Calendar, Certificate, Github, Hourglass, Link as LinkIcon, Time } from '../components/icons';
+import { Calendar, Certificate, Check, Github, Hourglass, Link as LinkIcon, Time } from '../components/icons';
 
 const FACETS = ['var(--violet)', 'var(--magenta)', 'var(--amber)', 'var(--teal)', 'var(--cyan)', 'var(--coral)'];
 const onDark = (c) => c === 'var(--violet)' || c === 'var(--magenta)';
@@ -57,14 +57,21 @@ function Badge({ cert }) {
   const [broken, setBroken] = useState(!cert.logo);
   if (broken) {
     const level = /professional/i.test(cert.title) ? 'Professional' : /associate/i.test(cert.title) ? 'Associate' : 'Certified';
-    const name = cert.title.replace(/^AWS Certified\s*/i, '').replace(/\s*[–-]?\s*(Associate|Professional)\s*$/i, '');
+    const claude = /anthropic/i.test(cert.institute || '');
+    const name = cert.title
+      .replace(/^(AWS|Claude) Certified\s*/i, '')
+      .replace(/\s*[–-]?\s*(Associate|Professional)\s*$/i, '');
+    // Issuer colours: AWS squid-ink and orange, Anthropic cream and clay
+    const theme = claude
+      ? { bg: '#f0eee6', fg: '#141413', accent: '#d97757', onAccent: '#fff', kicker: 'CLAUDE CERTIFIED' }
+      : { bg: '#232f3e', fg: '#fff', accent: '#ff9900', onAccent: '#232f3e', kicker: 'AWS CERTIFIED' };
     return (
-      <div className="absolute inset-0 grid place-items-center p-1">
-        <div className="grid aspect-square h-full max-w-full place-items-center rounded-[22px] border-[3px] border-line bg-[#232f3e] p-3 text-center text-white">
+      <div className="absolute inset-0">
+        <div className="grid h-full w-full place-items-center rounded-xl border-2 border-line p-3 text-center" style={{ background: theme.bg, color: theme.fg }}>
           <div>
-            <div className="mono text-xs font-bold tracking-[0.2em] text-[#ff9900]">AWS CERTIFIED</div>
-            <div className="mt-1.5 text-base font-extrabold leading-tight">{name}</div>
-            <div className="mono mt-2 inline-block rounded-md bg-[#ff9900] px-2 py-0.5 text-xs font-bold text-[#232f3e]">{level.toUpperCase()}</div>
+            <div className="mono text-[11px] font-bold tracking-[0.14em]" style={{ color: theme.accent }}>{theme.kicker}</div>
+            <div className="mt-1.5 text-lg font-extrabold leading-tight">{name}</div>
+            <div className="mono mt-2 inline-block rounded-md px-2 py-0.5 text-xs font-bold" style={{ background: theme.accent, color: theme.onAccent }}>{level.toUpperCase()}</div>
           </div>
         </div>
       </div>
@@ -99,10 +106,65 @@ function Back({ cert, color }) {
   );
 }
 
+// A headline certification (a passed exam with a score), shown big above the grid.
+// The badge sits in the top-right corner, beside the title.
+function Featured({ cert }) {
+  return (
+    <article className="card relative overflow-hidden p-5 sm:p-6" data-reveal="up">
+      <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber opacity-25 blur-3xl" aria-hidden="true" />
+      <img
+        src={getAssetPath(cert.logo)}
+        alt={`${cert.title} badge`}
+        width="160"
+        height="160"
+        decoding="async"
+        draggable={false}
+        className="absolute right-4 top-4 h-28 w-28 rounded-2xl border-[2.5px] border-line bg-white object-contain p-1.5 shadow-[4px_4px_0_var(--shadow-ink)] transition-transform duration-500 hover:rotate-[6deg] hover:scale-105 sm:right-5 sm:top-5 sm:h-40 sm:w-40"
+      />
+      <div className="relative min-h-28 pr-32 sm:min-h-40 sm:pr-48">
+        <span className="sticker bg-amber !py-1 text-[#120d2b]"><Check size={14} /> Passed · {cert.date}</span>
+        <h3 className="mt-3 text-[22px] font-extrabold leading-[1.1] tracking-tight sm:text-[28px]">{cert.title}</h3>
+        <p className="mt-1 text-base font-bold text-accent-ink">{cert.institute}</p>
+      </div>
+      <dl className="relative mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t-[2.5px] border-dashed border-line pt-4 text-sm">
+        {cert.score && (
+          <div className="flex items-baseline gap-1.5">
+            <dt className="mono text-[11px] font-bold uppercase tracking-[0.12em] text-ink-2">Score</dt>
+            <dd className="font-extrabold text-accent-ink">{cert.score}/{cert.scoreMax}</dd>
+          </div>
+        )}
+        <div className="flex items-baseline gap-1.5">
+          <dt className="mono text-[11px] font-bold uppercase tracking-[0.12em] text-ink-2">Issued</dt>
+          <dd className="font-bold">{cert.date}</dd>
+        </div>
+        {cert.expires && (
+          <div className="flex items-baseline gap-1.5">
+            <dt className="mono text-[11px] font-bold uppercase tracking-[0.12em] text-ink-2">Valid till</dt>
+            <dd className="font-bold">{cert.expires}</dd>
+          </div>
+        )}
+      </dl>
+      {cert.skills?.length > 0 && (
+        <div className="relative mt-4 flex flex-wrap gap-1.5">
+          {cert.skills.map((sk) => <span key={sk} className="chip">{sk}</span>)}
+        </div>
+      )}
+      {cert.certificateLink && (
+        <a href={cert.certificateLink} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-primary relative mt-5"><LinkIcon size={16} /> Verify on Credly</a>
+      )}
+    </article>
+  );
+}
+
 // "Q4 2026" → the last day of that quarter
 const quarterEnd = (q) => {
   const m = /Q([1-4])\s*(\d{4})/.exec(q || '');
   return m ? new Date(Number(m[2]), Number(m[1]) * 3, 0, 23, 59) : null;
+};
+// "Q1 2027" → the first day of that quarter, where the exam's marker sits on the roadmap
+const quarterStart = (q) => {
+  const m = /Q([1-4])\s*(\d{4})/.exec(q || '');
+  return m ? new Date(Number(m[2]), (Number(m[1]) - 1) * 3, 1) : null;
 };
 const DAY = 864e5;
 function countdown(q, now = new Date()) {
@@ -117,9 +179,9 @@ function countdown(q, now = new Date()) {
 // A track from today to the last target date, one marker per planned exam
 function Roadmap({ certs }) {
   const now = new Date();
-  const ends = certs.map((c) => quarterEnd(c.expectedDate)).filter(Boolean);
-  if (!ends.length) return null;
-  const last = Math.max(...ends.map(Number));
+  const starts = certs.map((c) => quarterStart(c.expectedDate)).filter(Boolean);
+  if (!starts.length) return null;
+  const last = Math.max(...starts.map(Number));
   const span = Math.max(last - now, DAY);
   const at = (d) => `${Math.min(100, Math.max(0, ((d - now) / span) * 100)) * 0.92 + 4}%`;
   return (
@@ -131,11 +193,11 @@ function Roadmap({ certs }) {
       <div className="relative mt-10 h-3 rounded-full border-[2.5px] border-line bg-[color:var(--surface-2)]">
         <span className="absolute -left-1 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border-[2.5px] border-line bg-magenta" aria-hidden="true" />
         {certs.map((c, i) => {
-          const end = quarterEnd(c.expectedDate);
-          if (!end) return null;
+          const start = quarterStart(c.expectedDate);
+          if (!start) return null;
           const cd = countdown(c.expectedDate, now);
           return (
-            <div key={c.id} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: at(end) }}>
+            <div key={c.id} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: at(start) }}>
               <span className="display grid h-8 w-8 place-items-center rounded-lg border-[2.5px] border-line bg-amber text-sm text-[#120d2b] shadow-[3px_3px_0_var(--shadow-ink)]">
                 {String(i + 1).padStart(2, '0')}
               </span>
@@ -154,12 +216,20 @@ function Roadmap({ certs }) {
 }
 
 export default function Certifications({ data }) {
-  const { certifications = [], plannedCertifications = [] } = data;
+  const { certifications: all = [], plannedCertifications = [] } = data;
+  const featured = all.filter((c) => c.featured);
+  const certifications = all.filter((c) => !c.featured);
   const root = useAnime(({ root, reduce }) => revealAll(root, reduce));
 
   return (
     <div ref={root} className="page">
       <PageHeader title="Certifications" lede="Flick a card (drag, click, or press Enter) to see what it covered and where to verify it." />
+
+      {featured.length > 0 && (
+        <section className="wrap pb-12" aria-label="Featured certification">
+          <div className="mx-auto space-y-6" style={{ maxWidth: 552 }}>{featured.map((c) => <Featured key={c.id} cert={c} />)}</div>
+        </section>
+      )}
 
       <section className="wrap pb-16" aria-labelledby="earned-h">
         <h2 id="earned-h" className="sr-only">Earned certifications</h2>
