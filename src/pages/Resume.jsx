@@ -139,7 +139,7 @@ export default function Resume({ data }) {
                 <div className="card p-6">
                   <h3 className="eyebrow">Education</h3>
                   <ul className="mt-4 space-y-4">
-                    {resumeEducation(data).map((e) => (
+                    {resumeEducation(data).filter((e) => !/class/i.test(e.degree)).map((e) => (
                       <li key={e.id} data-row>
                         <div className="font-extrabold leading-tight">{e.degree} · {e.field}</div>
                         <div className="text-sm font-semibold text-accent-ink">{e.institution}</div>
