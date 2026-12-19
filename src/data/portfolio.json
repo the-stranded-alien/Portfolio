@@ -378,6 +378,7 @@
     {
       "id": 1,
       "institution": "IIT Roorkee",
+      "resumeAs": "certification",
       "degree": "Post Graduation Program (PGP)",
       "field": "GenAI, Agentic AI and ML Applications for Engineers",
       "startDate": "May 2025",
@@ -3259,7 +3260,7 @@
   "blogs": [],
   "resume": {
     "pdfUrl": "/Resume.pdf",
-    "lastUpdated": "2026-12-11",
+    "lastUpdated": "2026-12-20",
     "sections": {
       "summary": "Senior Forward Deployed AI Engineer with 5+ years of experience building scalable, secure, and AI-driven enterprise platforms across SaaS, cloud-native, and distributed systems. Proven expertise in Agentic AI, multi-agent architectures, AI observability and evaluation, local inference with small language models, backend and microservices development, and Kubernetes-based infrastructure. Strong background in designing secure authentication and authorization systems (SSO, OAuth, IdP/SP), building high-performance data pipelines, and developing robust third-party integrations. Experienced in forward-deployed engineering, collaborating directly with global customers to drive onboarding, data integrations, security integrations, and production adoption. Adept at delivering reliable, privacy-compliant, and highly scalable systems in fast-paced, multi-tenant environments.",
       "highlights": [

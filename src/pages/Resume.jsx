@@ -139,7 +139,7 @@ export default function Resume({ data }) {
                 <div className="card p-6">
                   <h3 className="eyebrow">Education</h3>
                   <ul className="mt-4 space-y-4">
-                    {data.education?.map((e) => (
+                    {resumeEducation(data).map((e) => (
                       <li key={e.id} data-row>
                         <div className="font-extrabold leading-tight">{e.degree} · {e.field}</div>
                         <div className="text-sm font-semibold text-accent-ink">{e.institution}</div>
@@ -148,6 +148,20 @@ export default function Resume({ data }) {
                     ))}
                   </ul>
                 </div>
+                {resumeCerts(data).length > 0 && (
+                  <div className="card p-6">
+                    <h3 className="eyebrow">Certifications</h3>
+                    <ul className="mt-4 space-y-4">
+                      {resumeCerts(data).map((c) => (
+                        <li key={c.key} data-row>
+                          <div className="font-extrabold leading-tight">{c.title}</div>
+                          <div className="text-sm font-semibold text-accent-ink">{c.by}</div>
+                          <div className="mono text-xs text-ink-3">{c.when}{c.note ? ` · ${c.note}` : ''}</div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -177,11 +191,23 @@ function PrintButtons({ onPick }) {
   );
 }
 
+// On the resume, a certificate programme (the IIT Roorkee PGP) is listed under certifications,
+// next to headline exams such as AWS Solutions Architect
+const resumeEducation = (d) => (d.education || []).filter((e) => e.resumeAs !== 'certification');
+const resumeCerts = (d) => [
+  ...(d.certifications || []).filter((c) => c.featured).map((c) => ({
+    key: `c${c.id}`, title: c.title, by: c.institute, when: c.date, note: c.score ? `Score ${c.score}/${c.scoreMax}` : '',
+  })),
+  ...(d.education || []).filter((e) => e.resumeAs === 'certification').map((e) => ({
+    key: `e${e.id}`, title: [e.degree.replace(/^Post Graduation Program \(PGP\)$/, 'PGP'), e.field].filter(Boolean).join(', '), by: short(e.institution), when: `${e.startDate} – ${e.endDate}`, note: '',
+  })),
+];
+
 // Print-only one-pager: plain black on white, built from the same data as the site.
 // index.css hides everything else when printing.
 function PrintSheet({ data, mode = 'short' }) {
   const full = mode === 'full';
-  const { personal: p, resume, work = [], education = [] } = data;
+  const { personal: p, resume, work = [] } = data;
   const top = (data.skillHighlights || []).slice(0, 15);
   // Full version: each area's everyday skills on one line
   const byArea = Object.entries(data.skills || {})
@@ -212,10 +238,18 @@ function PrintSheet({ data, mode = 'short' }) {
       </section>
       <section>
         <h2>Education</h2>
-        {education.filter((e) => !/class/i.test(e.degree)).map((e) => (
+        {resumeEducation(data).filter((e) => !/class/i.test(e.degree)).map((e) => (
           <div key={e.id} className="row"><span><strong>{e.degree}</strong>{e.field ? `, ${e.field}` : ''} · {short(e.institution)}</span><span>{e.startDate} – {e.endDate}</span></div>
         ))}
       </section>
+      {resumeCerts(data).length > 0 && (
+        <section>
+          <h2>Certifications</h2>
+          {resumeCerts(data).map((c) => (
+            <div key={c.key} className="row"><span><strong>{c.title}</strong> · {c.by}{c.note ? ` · ${c.note}` : ''}</span><span>{c.when}</span></div>
+          ))}
+        </section>
+      )}
       {full ? (
         <section>
           <h2>Skills</h2>
