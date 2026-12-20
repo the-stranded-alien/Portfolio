@@ -3138,6 +3138,15 @@
       "registrationLink": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
     },
     {
+      "id": 5,
+      "title": "Claude Certified Developer – Foundations",
+      "institute": "Anthropic",
+      "expectedDate": "Q1 2027",
+      "logo": "/img/certifications/claudedevf.webp",
+      "skills": ["Anthropic Claude", "Claude API", "Claude Code", "Agentic AI"],
+      "registrationLink": "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification"
+    },
+    {
       "id": 3,
       "title": "AWS Certified Generative AI Developer - Professional",
       "institute": "Amazon Web Services",
@@ -3154,6 +3163,15 @@
       "logo": "/img/certifications/claudearchf.webp",
       "skills": ["Anthropic Claude", "Solution Architecture", "Agentic AI", "Enterprise AI"],
       "registrationLink": "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification"
+    },
+    {
+      "id": 6,
+      "title": "Claude Certified Developer – Professional",
+      "institute": "Anthropic",
+      "expectedDate": "Q4 2027",
+      "logo": "/img/certifications/claudedevp.webp",
+      "skills": ["Anthropic Claude", "Claude API", "Agentic AI", "Production AI Systems"],
+      "registrationLink": "https://anthropic-partners.skilljar.com/claude-certified-developer-professional-certification"
     }
   ],
   "books": [

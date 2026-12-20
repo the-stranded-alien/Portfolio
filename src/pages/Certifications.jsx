@@ -184,6 +184,15 @@ function Roadmap({ certs }) {
   const last = Math.max(...starts.map(Number));
   const span = Math.max(last - now, DAY);
   const at = (d) => `${Math.min(100, Math.max(0, ((d - now) / span) * 100)) * 0.92 + 4}%`;
+  // Exams planned for the same quarter share one marker: "01 · 02"
+  const groups = [];
+  certs.forEach((c, i) => {
+    const start = quarterStart(c.expectedDate);
+    if (!start) return;
+    const g = groups.find((x) => x.quarter === c.expectedDate);
+    if (g) g.numbers.push(i + 1);
+    else groups.push({ quarter: c.expectedDate, start, numbers: [i + 1] });
+  });
   return (
     <div className="card mb-10 px-5 pb-6 pt-5 sm:px-8" data-reveal="up">
       <div className="mono flex justify-between text-[11px] font-bold uppercase tracking-[0.12em] text-ink-3">
@@ -192,19 +201,17 @@ function Roadmap({ certs }) {
       </div>
       <div className="relative mt-10 h-3 rounded-full border-[2.5px] border-line bg-[color:var(--surface-2)]">
         <span className="absolute -left-1 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border-[2.5px] border-line bg-magenta" aria-hidden="true" />
-        {certs.map((c, i) => {
-          const start = quarterStart(c.expectedDate);
-          if (!start) return null;
-          const cd = countdown(c.expectedDate, now);
+        {groups.map((g, k) => {
+          const cd = countdown(g.quarter, now);
           return (
-            <div key={c.id} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: at(start) }}>
-              <span className="display grid h-8 w-8 place-items-center rounded-lg border-[2.5px] border-line bg-amber text-sm text-[#120d2b] shadow-[3px_3px_0_var(--shadow-ink)]">
-                {String(i + 1).padStart(2, '0')}
+            <div key={g.quarter} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: at(g.start) }}>
+              <span className="display flex h-8 min-w-8 items-center justify-center gap-1 rounded-lg border-[2.5px] border-line bg-amber px-1.5 text-sm text-[#120d2b] shadow-[3px_3px_0_var(--shadow-ink)]">
+                {g.numbers.map((n) => String(n).padStart(2, '0')).join(' · ')}
               </span>
-              <span className={`mono absolute w-max whitespace-nowrap text-[11px] font-bold ${i % 2 ? 'top-10' : 'bottom-10'} ${
-                i === 0 ? 'left-0' : i === certs.length - 1 ? 'right-0' : 'left-1/2 -translate-x-1/2'
+              <span className={`mono absolute w-max whitespace-nowrap text-[11px] font-bold ${k % 2 ? 'top-10' : 'bottom-10'} ${
+                k === 0 ? 'left-0' : k === groups.length - 1 ? 'right-0' : 'left-1/2 -translate-x-1/2'
               }`}>
-                {c.expectedDate} · <span className="text-magenta-ink">{cd?.text}</span>
+                {g.quarter} · <span className="text-magenta-ink">{cd?.text}</span>
               </span>
             </div>
           );
@@ -258,12 +265,12 @@ export default function Certifications({ data }) {
             <span className="sticker bg-amber" data-reveal="pop"><Hourglass size={14} /> {plannedCertifications.length} in preparation</span>
           </div>
           <Roadmap certs={plannedCertifications} />
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-stagger="up" data-step="90">
+          <div className="flex flex-wrap justify-center gap-5" data-stagger="up" data-step="90">
             {plannedCertifications.map((c, i) => (
-              <div key={c.id} className="flex flex-col items-center">
+              <div key={c.id} className="flex w-full flex-col items-center sm:w-[calc(50%-0.625rem)] lg:w-[calc(20%-1rem)]">
                 <TiltedCard
-                  containerHeight="290px"
-                  imageHeight="290px"
+                  containerHeight="248px"
+                  imageHeight="248px"
                   imageWidth="100%"
                   rotateAmplitude={14}
                   scaleOnHover={1.06}
@@ -276,24 +283,24 @@ export default function Certifications({ data }) {
                   className="w-full"
                 >
                   <div className="glass absolute inset-0 flex flex-col rounded-[20px] border-[2.5px] border-line">
-                    <div className="mono flex items-center justify-between px-4 pt-4 text-xs font-bold text-ink-2">
+                    <div className="mono flex items-center justify-between px-3 pt-3 text-[11px] font-bold text-ink-2">
                       <span>NEXT · {String(i + 1).padStart(2, '0')}</span>
                       <span className="rounded-md border-2 border-line bg-amber px-1.5 text-[#120d2b]">{c.expectedDate}</span>
                     </div>
                     <div className="relative mx-3 my-2 min-h-0 flex-1 overflow-hidden">
                       <Badge cert={c} />
                     </div>
-                    <div className="px-4 pb-4">
-                      <h3 className="font-extrabold leading-tight">{c.title}</h3>
-                      <p className="text-sm font-semibold text-ink-3">{c.institute}</p>
+                    <div className="px-3 pb-3">
+                      <h3 className="text-[13.5px] font-extrabold leading-tight">{c.title}</h3>
+                      <p className="text-xs font-semibold text-ink-3">{c.institute}</p>
                       {countdown(c.expectedDate) && (
-                        <p className="mono mt-1.5 text-xs font-bold text-magenta-ink">{countdown(c.expectedDate).text}</p>
+                        <p className="mono mt-1 text-[11px] font-bold text-magenta-ink">{countdown(c.expectedDate).text}</p>
                       )}
                     </div>
                   </div>
                 </TiltedCard>
                 {c.registrationLink && (
-                  <a href={c.registrationLink} target="_blank" rel="noopener noreferrer" className="link-u mt-4 inline-flex items-center gap-1.5 text-sm font-bold">
+                  <a href={c.registrationLink} target="_blank" rel="noopener noreferrer" className="link-u mt-3 inline-flex items-center gap-1.5 text-[13px] font-bold">
                     About this exam <LinkIcon size={14} />
                   </a>
                 )}
