@@ -267,10 +267,10 @@ export default function Certifications({ data }) {
           <Roadmap certs={plannedCertifications} />
           <div className="flex flex-wrap justify-center gap-5" data-stagger="up" data-step="90">
             {plannedCertifications.map((c, i) => (
-              <div key={c.id} className="flex w-full flex-col items-center sm:w-[calc(50%-0.625rem)] lg:w-[calc(20%-1rem)]">
+              <div key={c.id} className="flex w-full flex-col items-center sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]">
                 <TiltedCard
-                  containerHeight="248px"
-                  imageHeight="248px"
+                  containerHeight="290px"
+                  imageHeight="290px"
                   imageWidth="100%"
                   rotateAmplitude={14}
                   scaleOnHover={1.06}
@@ -283,24 +283,24 @@ export default function Certifications({ data }) {
                   className="w-full"
                 >
                   <div className="glass absolute inset-0 flex flex-col rounded-[20px] border-[2.5px] border-line">
-                    <div className="mono flex items-center justify-between px-3 pt-3 text-[11px] font-bold text-ink-2">
+                    <div className="mono flex items-center justify-between px-4 pt-4 text-xs font-bold text-ink-2">
                       <span>NEXT · {String(i + 1).padStart(2, '0')}</span>
                       <span className="rounded-md border-2 border-line bg-amber px-1.5 text-[#120d2b]">{c.expectedDate}</span>
                     </div>
                     <div className="relative mx-3 my-2 min-h-0 flex-1 overflow-hidden">
                       <Badge cert={c} />
                     </div>
-                    <div className="px-3 pb-3">
-                      <h3 className="text-[13.5px] font-extrabold leading-tight">{c.title}</h3>
-                      <p className="text-xs font-semibold text-ink-3">{c.institute}</p>
+                    <div className="px-4 pb-4">
+                      <h3 className="font-extrabold leading-tight">{c.title}</h3>
+                      <p className="text-sm font-semibold text-ink-3">{c.institute}</p>
                       {countdown(c.expectedDate) && (
-                        <p className="mono mt-1 text-[11px] font-bold text-magenta-ink">{countdown(c.expectedDate).text}</p>
+                        <p className="mono mt-1.5 text-xs font-bold text-magenta-ink">{countdown(c.expectedDate).text}</p>
                       )}
                     </div>
                   </div>
                 </TiltedCard>
                 {c.registrationLink && (
-                  <a href={c.registrationLink} target="_blank" rel="noopener noreferrer" className="link-u mt-3 inline-flex items-center gap-1.5 text-[13px] font-bold">
+                  <a href={c.registrationLink} target="_blank" rel="noopener noreferrer" className="link-u mt-4 inline-flex items-center gap-1.5 text-sm font-bold">
                     About this exam <LinkIcon size={14} />
                   </a>
                 )}
