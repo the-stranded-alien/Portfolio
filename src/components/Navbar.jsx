@@ -5,40 +5,24 @@ import { useTheme } from '../contexts/ThemeContext';
 import { useTour } from '../contexts/TourContext';
 import { SECTIONS } from '../lib/sections';
 import { prefersReduced } from '../lib/motion';
+import { getAssetPath } from '../utils/paths';
 import { Close, ExitFullScreen, FullScreen, Menu, Moon, Search, Sun, SunDim } from './icons';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
-const THEME_BTNS = [
-  { id: 'light', label: 'Light theme', Icon: Sun },
-  { id: 'dim', label: 'Paper theme', Icon: SunDim },
-  { id: 'dark', label: 'Dark theme', Icon: Moon },
-];
+const THEMES = {
+  light: { label: 'Light theme', Icon: Sun },
+  dim: { label: 'Paper theme', Icon: SunDim },
+  dark: { label: 'Dark theme', Icon: Moon },
+};
 
 function ThemeSwitch() {
-  const { theme, setTheme } = useTheme();
-  const knob = useRef(null);
-  const idx = THEME_BTNS.findIndex((t) => t.id === theme);
-  useLayoutEffect(() => {
-    animate(knob.current, { x: idx * 34, duration: prefersReduced() ? 0 : 520, ease: 'outElastic(1, .7)' });
-  }, [idx]);
+  const { theme, toggleTheme } = useTheme();
+  const { label, Icon } = THEMES[theme] || THEMES.light;
   return (
-    <div className="glass relative flex rounded-xl border-[2.5px] border-line p-[3px] shadow-[3px_3px_0_var(--shadow-ink)]" role="radiogroup" aria-label="Colour theme">
-      <div ref={knob} className="absolute left-[3px] top-[3px] h-[34px] w-[34px] rounded-lg border-2 border-line bg-amber" aria-hidden="true" />
-      {THEME_BTNS.map(({ id, label, Icon }) => (
-        <button
-          key={id}
-          role="radio"
-          aria-checked={theme === id}
-          aria-label={label}
-          title={label}
-          onClick={() => setTheme(id)}
-          className={`relative z-10 grid h-[34px] w-[34px] place-items-center rounded-lg ${theme === id ? 'text-[#120d2b]' : 'text-ink-2'}`}
-        >
-          <Icon size={17} />
-        </button>
-      ))}
-    </div>
+    <button type="button" onClick={toggleTheme} className="icon-btn" aria-label={`Change theme, currently ${label}`} title={`${label} · click to change`}>
+      <Icon size={17} />
+    </button>
   );
 }
 
@@ -168,6 +152,9 @@ export default function Navbar({ personalData }) {
             >
               <Search size={17} />
             </button>
+            <a href="https://promptuary.in/" target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label="Open Promptuary" title="Promptuary">
+              <img src={getAssetPath('/img/promptuary-logo.png')} alt="" width="22" height="22" className="h-[22px] w-[22px] rounded-md object-contain" />
+            </a>
             <ThemeSwitch />
             <button onClick={toggleFull} className="icon-btn hidden sm:inline-grid" aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen' : 'Full screen'}>
               {full ? <ExitFullScreen size={17} /> : <FullScreen size={17} />}
