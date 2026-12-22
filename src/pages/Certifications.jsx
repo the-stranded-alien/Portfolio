@@ -110,7 +110,7 @@ function Back({ cert, color }) {
 // The badge sits in the top-right corner, beside the title.
 function Featured({ cert }) {
   return (
-    <article className="card relative overflow-hidden p-5 sm:p-6" data-reveal="up">
+    <article className="card relative flex h-full flex-col overflow-hidden p-5 sm:p-6" data-reveal="up">
       <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber opacity-25 blur-3xl" aria-hidden="true" />
       <img
         src={getAssetPath(cert.logo)}
@@ -121,8 +121,8 @@ function Featured({ cert }) {
         draggable={false}
         className="absolute right-4 top-4 h-28 w-28 rounded-2xl border-[2.5px] border-line bg-white object-contain p-1.5 shadow-[4px_4px_0_var(--shadow-ink)] transition-transform duration-500 hover:rotate-[6deg] hover:scale-105 sm:right-5 sm:top-5 sm:h-40 sm:w-40"
       />
-      <div className="relative min-h-28 pr-32 sm:min-h-40 sm:pr-48">
-        <span className="sticker bg-amber !py-1 text-[#120d2b]"><Check size={14} /> Passed · {cert.date}</span>
+      <div className="relative h-60 pr-32 sm:pr-48">
+        <span className="sticker bg-amber !py-1 text-[#120d2b]"><Check size={14} /> {cert.score ? 'Passed' : 'Completed'} · {cert.date}</span>
         <h3 className="mt-3 text-[22px] font-extrabold leading-[1.1] tracking-tight sm:text-[28px]">{cert.title}</h3>
         <p className="mt-1 text-base font-bold text-accent-ink">{cert.institute}</p>
       </div>
@@ -150,7 +150,9 @@ function Featured({ cert }) {
         </div>
       )}
       {cert.certificateLink && (
-        <a href={cert.certificateLink} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-primary relative mt-5"><LinkIcon size={16} /> Verify on Credly</a>
+        <div className="relative mt-auto pt-5">
+          <a href={cert.certificateLink} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-primary"><LinkIcon size={16} /> {cert.score ? 'Verify on Credly' : 'View certificate'}</a>
+        </div>
       )}
     </article>
   );
@@ -224,7 +226,7 @@ function Roadmap({ certs }) {
 
 export default function Certifications({ data }) {
   const { certifications: all = [], plannedCertifications = [] } = data;
-  const featured = all.filter((c) => c.featured);
+  const featured = all.filter((c) => c.featured).sort((a, b) => new Date(b.date) - new Date(a.date));
   const certifications = all.filter((c) => !c.featured);
   const root = useAnime(({ root, reduce }) => revealAll(root, reduce));
 
@@ -234,7 +236,7 @@ export default function Certifications({ data }) {
 
       {featured.length > 0 && (
         <section className="wrap pb-12" aria-label="Featured certification">
-          <div className="mx-auto space-y-6" style={{ maxWidth: 552 }}>{featured.map((c) => <Featured key={c.id} cert={c} />)}</div>
+          <div className="mx-auto grid gap-6 lg:grid-cols-2" style={{ maxWidth: 1120 }}>{featured.map((c) => <Featured key={c.id} cert={c} />)}</div>
         </section>
       )}
 

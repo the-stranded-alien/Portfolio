@@ -385,6 +385,7 @@
       "endDate": "April 2026",
       "logo": "/img/education/iitr.svg",
       "website": "https://www.iitr.ac.in/",
+      "certificateLink": "https://cec.iitr.ac.in/CA-77-2024-25/82.jpg",
       "subjects": [
         [
           "Mathematics and Statistics for Data Science",
@@ -2950,6 +2951,16 @@
     }
   ],
   "certifications": [
+    {
+      "id": 15,
+      "title": "Post Graduation Program (PGP) in GenAI, Agentic AI and ML Applications for Engineers",
+      "institute": "IIT Roorkee",
+      "logo": "/img/education/iitr.svg",
+      "date": "April 2026",
+      "featured": true,
+      "certificateLink": "https://cec.iitr.ac.in/CA-77-2024-25/82.jpg",
+      "skills": ["Generative AI", "Agentic AI", "Machine Learning", "LLMs", "RAG", "Multi-Agent Systems"]
+    },
     {
       "id": 14,
       "title": "AWS Certified Solutions Architect – Associate",

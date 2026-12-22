@@ -3,7 +3,7 @@ import PageHeader from '../components/PageHeader';
 import { useAnime, revealAll, countUp } from '../lib/motion';
 import { getAssetPath } from '../utils/paths';
 import { isUpcoming } from '../lib/timeline';
-import { Book, Calendar, Check } from '../components/icons';
+import { Book, Calendar, Certificate, Check } from '../components/icons';
 
 const FACETS = ['var(--amber)', 'var(--teal)', 'var(--magenta)'];
 
@@ -71,10 +71,15 @@ function Institution({ edu }) {
     <a href={href} target="_blank" rel="noopener noreferrer" className="link-u">{text}</a>
   );
   return (
-    <p className="mt-1.5 text-lg font-extrabold leading-tight sm:text-[26px]">
-      {edu.website ? ext(edu.website, main) : main}
-      {program && <> [{edu.programWebsite ? ext(edu.programWebsite, program) : program}]</>}
-    </p>
+    <div className="mt-1.5">
+      <p className="text-lg font-extrabold leading-tight sm:text-[26px]">
+        {edu.website ? ext(edu.website, main) : main}
+        {program && <> [{edu.programWebsite ? ext(edu.programWebsite, program) : program}]</>}
+      </p>
+      {edu.certificateLink && (
+        <a href={edu.certificateLink} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-primary mt-3"><Certificate size={15} /> View certificate</a>
+      )}
+    </div>
   );
 }
 
