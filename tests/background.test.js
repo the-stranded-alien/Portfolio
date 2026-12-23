@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BACKGROUND_DEFAULTS, BUNDLES, LIMITS, layoutShapes, normalizeBackground, shapeCount } from '../src/lib/background';
+import { BACKGROUND_DEFAULTS, BUNDLES, LIMITS, layoutShapes, normalizeBackground, rippleDamping, shapeCount } from '../src/lib/background';
 
 describe('normalizeBackground', () => {
   it('falls back to the defaults for missing or broken settings', () => {
@@ -25,4 +25,14 @@ describe('floating shapes', () => {
     expect(shapes.every((s) => s.x >= 0 && s.x <= 100 && s.y >= 0 && s.y <= 100 && s.size >= 20 && s.size <= 60)).toBe(true);
   });
   it('draws nothing for None', () => expect(layoutShapes({ bundle: 'none', size: [20, 60] }, 10)).toEqual([]));
+});
+
+describe('ripples', () => {
+  it('keeps the original feel by default and always dies out', () => {
+    expect(rippleDamping(BACKGROUND_DEFAULTS.reach)).toBeCloseTo(0.955);
+    expect(rippleDamping(LIMITS.reach.max)).toBeLessThan(0.99);
+  });
+  it('keeps switches that are off, and zero raindrops', () => {
+    expect(normalizeBackground({ trail: false, tap: false, rain: 0, pattern: 'waves' })).toMatchObject({ trail: false, tap: false, rain: 0, pattern: 'waves' });
+  });
 });

@@ -16,10 +16,33 @@ export const MOTIONS = [
   { id: 'still', label: 'Still' },
 ];
 
+export const PATTERNS = [
+  { id: 'dots', label: 'Dots' },
+  { id: 'dashes', label: 'Dashes' },
+  { id: 'crosses', label: 'Crosses' },
+  { id: 'lines', label: 'Lines' },
+  { id: 'grid', label: 'Grid' },
+  { id: 'waves', label: 'Waves' },
+  { id: 'diagonal', label: 'Diagonal' },
+  { id: 'none', label: 'None' },
+];
+
+export const PATTERN_MOTIONS = [
+  { id: 'still', label: 'Still' },
+  { id: 'flow', label: 'Flow' },
+  { id: 'breathe', label: 'Breathe' },
+  { id: 'twinkle', label: 'Twinkle' },
+];
+
 export const LIMITS = {
   count: { min: 0, max: 40, step: 1 },
   size: { min: 12, max: 140, step: 2 },
   speed: { min: 0.5, max: 2, step: 0.25 },
+  gap: { min: 16, max: 72, step: 2 },
+  ink: { min: 0.08, max: 0.6, step: 0.02 },
+  rain: { min: 0, max: 60, step: 3 },
+  strength: { min: 0.25, max: 3, step: 0.25 },
+  reach: { min: 1, max: 10, step: 1 },
 };
 
 export const BACKGROUND_DEFAULTS = {
@@ -28,6 +51,16 @@ export const BACKGROUND_DEFAULTS = {
   size: [16, 90],
   motion: 'float',
   speed: 1,
+  pattern: 'dots',
+  patternMotion: 'still',
+  gap: 28,
+  ink: 0.22,
+  // Ripples: what starts them, how tall they are and how far they travel
+  trail: true,
+  tap: true,
+  rain: 12,
+  strength: 1,
+  reach: 6,
 };
 
 const oneOf = (list, value, fallback) => (list.some((item) => item.id === value) ? value : fallback);
@@ -47,8 +80,20 @@ export const normalizeBackground = (saved) => {
     size: range(s.size, LIMITS.size, d.size),
     motion: oneOf(MOTIONS, s.motion, d.motion),
     speed: number(s.speed, LIMITS.speed, d.speed),
+    pattern: oneOf(PATTERNS, s.pattern, d.pattern),
+    patternMotion: oneOf(PATTERN_MOTIONS, s.patternMotion, d.patternMotion),
+    gap: number(s.gap, LIMITS.gap, d.gap),
+    ink: number(s.ink, LIMITS.ink, d.ink),
+    trail: typeof s.trail === 'boolean' ? s.trail : d.trail,
+    tap: typeof s.tap === 'boolean' ? s.tap : d.tap,
+    rain: number(s.rain, LIMITS.rain, d.rain),
+    strength: number(s.strength, LIMITS.strength, d.strength),
+    reach: number(s.reach, LIMITS.reach, d.reach),
   };
 };
+
+// Energy a ripple keeps per step: 0.92 dies out quickly, 0.985 crosses the screen
+export const rippleDamping = (reach) => 0.91 + reach * 0.0075;
 
 // Fewest shapes on a phone, most on a wide screen
 export const shapeCount = ([min, max], width) => {

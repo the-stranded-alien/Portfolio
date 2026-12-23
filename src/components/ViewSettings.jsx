@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useBackground } from '../contexts/BackgroundContext';
 import { useTheme } from '../contexts/ThemeContext';
-import { BACKGROUND_DEFAULTS, BUNDLES, LIMITS, MOTIONS } from '../lib/background';
+import { BACKGROUND_DEFAULTS, BUNDLES, LIMITS, MOTIONS, PATTERNS, PATTERN_MOTIONS } from '../lib/background';
 import { THEMES as COLOR_THEMES, themeIconColor } from '../lib/themes';
 import { FONTS, SIZE, TYPE_DEFAULTS, WEIGHTS, loadFonts } from '../lib/typography';
 import RangeSlider from './RangeSlider';
@@ -150,20 +150,97 @@ function TextTab() {
   );
 }
 
-const SHAPE_KEYS = ['bundle', 'count', 'size', 'motion', 'speed'];
-const pick = (from, keys) => Object.fromEntries(keys.map((k) => [k, from[k]]));
+// Section title with a reset link that shows once something in it has changed
+function SettingsHeading({ id, title, keys }) {
+  const { background, setBackground } = useBackground();
+  const changed = keys.some((k) => String(background[k]) !== String(BACKGROUND_DEFAULTS[k]));
+  return (
+    <div className="mb-1.5 flex h-6 items-center justify-between">
+      <h3 id={id} className={HEADING}>{title}</h3>
+      {changed && (
+        <button type="button" className={RESET} aria-label={`Reset ${title.toLowerCase()}`} onClick={() => setBackground(Object.fromEntries(keys.map((k) => [k, BACKGROUND_DEFAULTS[k]])))}>
+          Reset
+        </button>
+      )}
+    </div>
+  );
+}
 
-function BackgroundTab() {
+const PATTERN_ART = {
+  dots: <g fill="currentColor" stroke="none">{[6, 18, 30, 42].flatMap((x) => [6, 16, 26].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="1.9" />))}</g>,
+  dashes: <path d="M3 6h7M16 6h7M29 6h7M42 6h4M9 16h7M22 16h7M35 16h7M3 26h7M16 26h7M29 26h7M42 26h4" />,
+  crosses: <path d="M5 9h8M9 5v8M20 9h8M24 5v8M35 9h8M39 5v8M5 23h8M9 19v8M20 23h8M24 19v8M35 23h8M39 19v8" />,
+  lines: <path d="M2 5h44M2 12.3h44M2 19.7h44M2 27h44" />,
+  grid: <path d="M2 6h44M2 16h44M2 26h44M9 1v30M19 1v30M29 1v30M39 1v30" />,
+  waves: <path d="M2 8q5.5-7 11 0t11 0 11 0 11 0M2 17q5.5-7 11 0t11 0 11 0 11 0M2 26q5.5-7 11 0t11 0 11 0 11 0" />,
+  diagonal: <path d="M2 14L14 2M2 28L28 2M12 30L40 2M26 30L46 10M40 30l6-6" />,
+  none: null,
+};
+
+function PatternSettings() {
   const { background: bg, setBackground } = useBackground();
-  const changed = SHAPE_KEYS.some((k) => String(bg[k]) !== String(BACKGROUND_DEFAULTS[k]));
+  const off = bg.pattern === 'none';
+  return (
+    <section aria-labelledby="bg-pattern" className="mt-4 border-t-2 border-line/15 pt-3">
+      <SettingsHeading id="bg-pattern" title="Pattern" keys={['pattern', 'patternMotion', 'gap', 'ink']} />
+      <div className="grid grid-cols-4 gap-1" role="group" aria-label="Pattern">
+        {PATTERNS.map(({ id, label }) => (
+          <button key={id} type="button" onClick={() => setBackground({ pattern: id })} aria-pressed={bg.pattern === id} className={`flex flex-col items-center gap-1.5 px-1 py-2 ${tile(bg.pattern === id)}`}>
+            {PATTERN_ART[id] ? (
+              <svg width="48" height="32" viewBox="0 0 48 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="text-accent-ink" aria-hidden="true">{PATTERN_ART[id]}</svg>
+            ) : <span className="grid h-8 place-items-center" aria-hidden="true"><span className="h-6 w-6 rounded-full border-2 border-dashed border-line opacity-60" /></span>}
+            <span className="text-[12px] font-bold leading-tight">{label}</span>
+          </button>
+        ))}
+      </div>
+      <fieldset disabled={off} className="mt-3 space-y-3 disabled:opacity-40">
+        <Segments label="Pattern motion" options={PATTERN_MOTIONS} value={bg.patternMotion} onChange={(patternMotion) => setBackground({ patternMotion })} />
+        <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          <RangeSlider label="Spacing" value={bg.gap} onChange={(gap) => setBackground({ gap })} {...LIMITS.gap} format={(v) => `${v}px`} />
+          <RangeSlider label="Visibility" value={bg.ink} onChange={(ink) => setBackground({ ink })} {...LIMITS.ink} format={(v) => `${Math.round(v * 100)}%`} />
+        </div>
+      </fieldset>
+    </section>
+  );
+}
+
+function RippleSettings() {
+  const { background: bg, setBackground } = useBackground();
+  const off = bg.pattern === 'none';
+  const dry = !bg.trail && !bg.tap && !bg.rain;
+  return (
+    <section aria-labelledby="bg-ripple" className="mt-4 border-t-2 border-line/15 pt-3">
+      <SettingsHeading id="bg-ripple" title="Ripples" keys={['trail', 'tap', 'rain', 'strength', 'reach']} />
+      {off && <p className="px-1 pb-2 text-[11px] text-ink-3">Ripples move the pattern, so pick one above to use them.</p>}
+      <fieldset disabled={off} className="space-y-3 disabled:opacity-40">
+        <div className="grid grid-cols-2 gap-2">
+          {[['trail', 'Follow the pointer'], ['tap', 'On click or tap']].map(([key, label]) => (
+            <button key={key} type="button" role="switch" aria-checked={bg[key]} onClick={() => setBackground({ [key]: !bg[key] })}
+              className="flex items-center justify-between gap-2 rounded-xl border-2 border-line px-2.5 py-2 text-left text-[12px] font-bold hover:bg-[color:var(--surface-2)]">
+              {label}
+              <span className={`relative h-5 w-9 shrink-0 rounded-full border-2 border-line transition-colors ${bg[key] ? 'bg-violet' : 'bg-[color:var(--surface-3)]'}`} aria-hidden="true">
+                <span className={`absolute top-0.5 h-3 w-3 rounded-full transition-[left] ${bg[key] ? 'left-[18px] bg-white' : 'left-0.5 bg-[color:var(--text-3)]'}`} />
+              </span>
+            </button>
+          ))}
+        </div>
+        <RangeSlider label="Raindrops" value={bg.rain} onChange={(rain) => setBackground({ rain })} {...LIMITS.rain} format={(v) => (v ? `${v} a minute` : 'Off')} />
+        <fieldset disabled={dry} className={`grid gap-x-6 gap-y-3 sm:grid-cols-2 ${dry && !off ? 'opacity-40' : ''}`}>
+          <RangeSlider label="Strength" value={bg.strength} onChange={(strength) => setBackground({ strength })} {...LIMITS.strength} format={(v) => `${v}×`} />
+          <RangeSlider label="Reach" value={bg.reach} onChange={(reach) => setBackground({ reach })} {...LIMITS.reach} />
+        </fieldset>
+      </fieldset>
+    </section>
+  );
+}
+
+function ShapeSettings() {
+  const { background: bg, setBackground } = useBackground();
   const off = bg.bundle === 'none';
   const still = bg.motion === 'still';
   return (
     <section aria-labelledby="bg-shapes">
-      <div className="mb-1.5 flex h-6 items-center justify-between">
-        <h3 id="bg-shapes" className={HEADING}>Floating shapes</h3>
-        {changed && <button type="button" className={RESET} onClick={() => setBackground(pick(BACKGROUND_DEFAULTS, SHAPE_KEYS))}>Reset shapes</button>}
-      </div>
+      <SettingsHeading id="bg-shapes" title="Floating shapes" keys={['bundle', 'count', 'size', 'motion', 'speed']} />
       <div className="grid grid-cols-3 gap-1" role="group" aria-label="Shape bundle">
         {[...BUNDLES, { id: 'none', label: 'None', kinds: [] }].map((b) => (
           <button key={b.id} type="button" onClick={() => setBackground({ bundle: b.id })} aria-pressed={bg.bundle === b.id} className={`flex flex-col items-center gap-1.5 px-1 py-2.5 ${tile(bg.bundle === b.id)}`}>
@@ -248,7 +325,7 @@ export default function ViewSettings({ menu, tab, onTab }) {
           <div role="tabpanel" id="vs-panel" aria-labelledby={`vs-tab-${tab}`}>
             {tab === 'theme' && <ThemeTab onDone={() => setOpen(false)} />}
             {tab === 'text' && <TextTab />}
-            {tab === 'background' && <BackgroundTab />}
+            {tab === 'background' && <><ShapeSettings /><PatternSettings /><RippleSettings /></>}
           </div>
         </div>
       )}
