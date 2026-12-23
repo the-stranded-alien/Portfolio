@@ -362,6 +362,7 @@ export default function Home({ data }) {
   const first = useRef(null);
   const last = useRef(null);
   const [lineA, lineB] = personal.name.toUpperCase().split(' ');
+  const [jobTitle, ...otherTitles] = personal.titleLines || [personal.title];
 
   const root = useAnime(({ root, reduce }) => {
     revealAll(root, reduce);
@@ -402,12 +403,14 @@ export default function Home({ data }) {
             <span ref={first} className="block" style={{ opacity: introDone ? undefined : 0 }}>{lineA}</span>
             <span ref={last} className="block text-magenta dark:text-accent-ink" style={{ opacity: introDone ? undefined : 0 }}>{lineB}</span>
           </h1>
-          <div data-hero className="mt-5 space-y-1 text-lg font-bold leading-snug tracking-tight sm:mt-6 sm:text-2xl">
-            {(personal.titleLines || [personal.title]).map((t, i) => (
-              <div key={t} className={i === 0 ? 'text-ink-1' : 'text-ink-3'}>{t}</div>
-            ))}
+          <div data-hero className="mt-5 sm:mt-6">
+            <p className="text-[clamp(1.2rem,5.6vw,1.6rem)] font-extrabold leading-tight tracking-tight text-ink-1 sm:text-4xl lg:text-[1.75rem] xl:text-[2.15rem]">{jobTitle}</p>
+            {work[0]?.company && <p className="mt-1.5 text-xl font-bold leading-snug text-accent-ink sm:text-[1.7rem]">{work[0].company}</p>}
           </div>
-          <div data-hero className="mt-5 flex flex-wrap items-center gap-3 text-lg">
+          {otherTitles.map((t) => (
+            <p key={t} data-hero className="mt-7 text-xl font-bold leading-snug tracking-tight text-ink-2 sm:mt-9 sm:text-[1.7rem]">{t}</p>
+          ))}
+          <div data-hero className="mt-3 flex flex-wrap items-center gap-3 text-lg">
             <span className="text-ink-2">Building with</span>
             <RotatingWord words={personal.buzzWords || []} />
           </div>
