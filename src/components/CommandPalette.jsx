@@ -22,7 +22,7 @@ function buildItems(data, { setTheme, resetTour, email }) {
   }));
   items.push(
     { group: 'Actions', id: 'a-copy', label: 'Copy email address', sub: email, run: 'copy', Icon: Copy, color: '#ffb000' },
-    { group: 'Actions', id: 'a-cv', label: 'Download resume (PDF)', sub: 'One page', href: '/Resume.pdf', Icon: Download, color: '#00c49a' },
+    { group: 'Actions', id: 'a-cv', label: 'Download resume (PDF)', sub: 'Two pages', href: '/Resume.pdf', Icon: Download, color: '#00c49a' },
     { group: 'Actions', id: 'a-tm', label: 'Book a mock interview', sub: 'Topmate', href: TOPMATE, Icon: Calendar, color: '#ff2d95' },
     { group: 'Actions', id: 'a-li', label: 'LinkedIn', sub: 'Open profile', href: data.personal.social.linkedin, Icon: LinkedIn, color: '#1ec8ff' },
     { group: 'Actions', id: 'a-gh', label: 'GitHub', sub: 'Open profile', href: data.personal.social.github, Icon: Github, color: '#6a1bff' },

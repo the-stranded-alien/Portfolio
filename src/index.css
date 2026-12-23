@@ -932,31 +932,39 @@ html.motion-ok [data-reveal] { opacity: 0; }
   .glass { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--surface) !important; }
 }
 
-/* ── Print: the Resume page prints its one-pager, nothing else ───────── */
+/* ── The styled resume: the same rules on paper and in the preview ───── */
+.sheet {
+  /* --fit scales all text so the page count always comes out right */
+  font: 400 calc(8.8pt * var(--fit, 1))/1.28 var(--sheet-font); letter-spacing: 0;
+  color: #111; text-align: left; font-synthesis: none;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet[data-length='full'] { font-size: calc(9pt * var(--fit, 1)); line-height: 1.36; }
+.sheet h1, .sheet h2 { font-family: inherit; line-height: 1.2; }
+.sheet h1 { font-size: 2.5em; font-weight: 800; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+.sheet .role { font-size: 1.25em; font-weight: 700; margin: 0.18em 0 0; }
+.sheet .contact { font-size: 0.975em; color: #333; margin: 0.35em 0 0; }
+.sheet h2 {
+  font-size: 1.02em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink);
+  border-bottom: 1.2pt solid var(--ink); padding-bottom: 0.2em; margin: 1em 0 0.45em; break-after: avoid;
+}
+.sheet p { margin: 0; }
+.sheet strong { font-weight: 700; }
+.sheet article { margin: 0 0 0.68em; break-inside: avoid; }
+.sheet .row { display: flex; justify-content: space-between; gap: 1.4em; margin-bottom: 0.23em; break-inside: avoid; }
+.sheet .row > span:last-child { white-space: nowrap; color: #333; }
+.sheet ul { margin: 0.23em 0 0 1.4em; padding: 0; list-style: disc; }
+.sheet li { margin: 0 0 0.17em; }
+.sheet li::marker { color: var(--ink); }
+.sheet .skill-row { margin-bottom: 0.23em; }
+.sheet[data-layout='centre'] header { text-align: center; }
+.sheet[data-layout='banner'] header { background: var(--ink); padding: 1.1em 1.4em 1.2em; border-radius: 0.7em; }
+.sheet[data-layout='banner'] header * { color: #fff; }
+
+/* Printing the Resume page prints the sheet, nothing else */
 [data-print] { display: none; }
 @media print {
-  @page { size: A4; margin: 12mm 13mm 11mm; }
   html:has([data-print]), html:has([data-print]) body { background: #fff !important; }
   html:has([data-print]) body > *:not([data-print]) { display: none !important; }
-  html [data-print] {
-    display: block;
-    color: #000; font: 8.8pt/1.28 'Inter Variable', Inter, Arial, sans-serif; letter-spacing: 0;
-  }
-  /* The full version has room to breathe across two pages */
-  html [data-print][data-mode='full'] { font-size: 9pt; line-height: 1.36; }
-  [data-print] .skill-row { margin-bottom: 2pt; }
-  [data-print] h1 { font-size: 22pt; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
-  [data-print] .role { font-size: 11pt; font-weight: 700; margin: 2pt 0 0; }
-  [data-print] .contact { font-size: 8.6pt; color: #333; margin: 3pt 0 0; }
-  [data-print] h2 {
-    font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
-    border-bottom: 1.2pt solid #000; padding-bottom: 2pt; margin: 9pt 0 4pt;
-  }
-  [data-print] p { margin: 0; }
-  [data-print] article { margin: 0 0 6pt; break-inside: avoid; }
-  [data-print] .row { display: flex; justify-content: space-between; gap: 12pt; margin-bottom: 2pt; }
-  [data-print] .row > span:last-child { white-space: nowrap; color: #333; }
-  [data-print] ul { margin: 2pt 0 0 12pt; padding: 0; list-style: disc; }
-  [data-print] li { margin: 0 0 1.5pt; }
-  [data-print] a { color: #000; }
+  html [data-print] { display: block; }
 }
