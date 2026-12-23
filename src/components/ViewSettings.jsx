@@ -38,9 +38,9 @@ function Segments({ label, options, value, onChange }) {
 function ThemeTab({ onDone }) {
   const { theme, setTheme, highContrast, setHighContrast } = useTheme();
   return (
-    <>
+    <div className="flex flex-1 flex-col justify-between gap-2">
       {[['Light', false], ['Dark', true]].map(([heading, dark]) => (
-        <div key={heading} role="group" aria-label={`${heading} themes`} className="mb-2">
+        <div key={heading} role="group" aria-label={`${heading} themes`}>
           <p className="mono mb-1 px-1 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-3" aria-hidden="true">{heading}</p>
           <div className="grid grid-cols-2 gap-1 sm:grid-cols-3">
             {COLOR_THEMES.filter((item) => item.dark === dark).map((item) => {
@@ -76,7 +76,7 @@ function ThemeTab({ onDone }) {
         <span className="flex-1">High contrast</span>
         <span className="mono text-[10px] uppercase tracking-wide text-ink-3">{highContrast ? 'On' : 'Off'}</span>
       </button>
-    </>
+    </div>
   );
 }
 
@@ -87,9 +87,9 @@ function StyleTab() {
   return (
     <>
       <p className={`${HEADING} mb-1.5`}>Interface style</p>
-      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Interface style">
+      <div className="grid flex-1 auto-rows-fr grid-cols-2 gap-2" role="group" aria-label="Interface style">
         {UI_STYLES.map(({ id, label, blurb }) => (
-          <button key={id} type="button" onClick={() => setUiStyle(id)} aria-pressed={uiStyle === id} className={`p-2 text-left ${tile(uiStyle === id)}`}>
+          <button key={id} type="button" onClick={() => setUiStyle(id)} aria-pressed={uiStyle === id} className={`flex flex-col p-2 text-left ${tile(uiStyle === id)}`}>
             <span className="ui-demo" data-demo={id} aria-hidden="true"><b /></span>
             <span className="mt-2 block px-1 text-[13px] font-extrabold leading-tight">{label}</span>
             <span className="mt-0.5 block px-1 text-[11px] leading-snug text-ink-3">{blurb}</span>
@@ -114,7 +114,8 @@ function TextTab() {
   useEffect(() => { loadFonts(); }, []);
 
   return (
-    <>
+    <div className="flex flex-1 flex-col justify-between gap-3">
+      <section>
       <div className="mb-1.5 flex h-6 items-center justify-between px-1">
         <span className="mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink-3">Font</span>
         {customType && (
@@ -139,8 +140,10 @@ function TextTab() {
           );
         })}
       </div>
+      </section>
 
-      <p id="type-weight" className="mono mb-1.5 mt-3 px-1 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-3">Weight</p>
+      <section>
+      <p id="type-weight" className="mono mb-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-3">Weight</p>
       <div className="grid grid-cols-4 overflow-hidden rounded-xl border-2 border-line" role="group" aria-labelledby="type-weight">
         {WEIGHTS.map(({ value, label }, i) => (
           <button key={value} type="button" onClick={() => setFontWeight(value)} aria-pressed={fontWeight === value}
@@ -150,8 +153,10 @@ function TextTab() {
           </button>
         ))}
       </div>
+      </section>
 
-      <div className="mb-1.5 mt-3 flex items-center justify-between px-1">
+      <section>
+      <div className="mb-1.5 flex items-center justify-between px-1">
         <span className="mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink-3">Size</span>
         <span className="mono text-[11px] font-bold" aria-live="polite">{Math.round((fontSize / SIZE.base) * 100)}%</span>
       </div>
@@ -170,7 +175,8 @@ function TextTab() {
         <button type="button" onClick={() => setFontSize(fontSize + 1)} disabled={fontSize >= SIZE.max} aria-label="Larger text"
           className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border-2 border-line text-[19px] font-extrabold hover:bg-[color:var(--surface-3)] disabled:opacity-40">A</button>
       </div>
-    </>
+      </section>
+    </div>
   );
 }
 
@@ -297,7 +303,7 @@ function InstallApp({ forFullScreen }) {
   const [steps, setSteps] = useState(() => (forFullScreen ? installSteps(navigator) : ''));
   if (state === 'installed') return null;
   return (
-    <div className={forFullScreen ? 'mb-3 border-b-2 border-line/15 pb-3' : 'mt-3 border-t-2 border-line/15 pt-3'}>
+    <div className={`shrink-0 border-line/15 ${forFullScreen ? 'border-b-2 py-3' : 'border-t-2 pt-3'}`}>
       <div className="flex items-center justify-between gap-3 px-1">
         <p className="text-[12px] font-bold">
           {forFullScreen ? 'Full screen on iPad needs the app' : 'Use this site as an app'}
@@ -346,9 +352,9 @@ export default function ViewSettings({ menu, tab, onTab, forFullScreen }) {
           id="view-settings"
           role="group"
           aria-label="View settings"
-          className="panel menu-panel scroll-slim absolute right-0 top-full z-[70] mt-2.5 w-full max-w-[640px] overflow-y-auto overscroll-contain rounded-2xl border-[2.5px] border-line bg-[color:var(--surface)] p-3.5 text-ink-1 shadow-[7px_7px_0_var(--shadow-ink)]"
+          className="panel menu-panel absolute right-0 top-full z-[70] mt-2.5 flex w-full max-w-[640px] flex-col overflow-hidden rounded-2xl border-[2.5px] border-line bg-[color:var(--surface)] p-3.5 text-ink-1 shadow-[7px_7px_0_var(--shadow-ink)]"
         >
-          <div className="sticky -top-3.5 z-10 -mt-3.5 mb-3 border-b-2 border-line/15 bg-[color:var(--surface)] pb-2.5 pt-3.5">
+          <div className="shrink-0 border-b-2 border-line/15 pb-2.5">
             <div className="flex items-center justify-between gap-2">
               <div ref={tabs} role="tablist" aria-label="View settings" onKeyDown={onKeyDown} className="flex min-w-0 gap-1">
                 {TABS.map(({ id, label, Icon }) => (
@@ -369,7 +375,9 @@ export default function ViewSettings({ menu, tab, onTab, forFullScreen }) {
             </div>
           </div>
           {forFullScreen && <InstallApp forFullScreen />}
-          <div role="tabpanel" id="vs-panel" aria-labelledby={`vs-tab-${tab}`}>
+          {/* Only this part scrolls. The key starts each tab at its top. Shorter tabs
+              stretch to fill it, so the window looks full on every tab. */}
+          <div key={tab} role="tabpanel" id="vs-panel" aria-labelledby={`vs-tab-${tab}`} className="scroll-slim -mx-3.5 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3.5 py-3">
             {tab === 'theme' && <ThemeTab onDone={() => setOpen(false)} />}
             {tab === 'style' && <StyleTab />}
             {tab === 'text' && <TextTab />}
