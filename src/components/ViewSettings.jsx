@@ -300,6 +300,7 @@ function ShapeSettings() {
 const defaultAppearance = () => ({
   ...TYPE_DEFAULTS,
   theme: resolveTheme(null, window.matchMedia('(prefers-color-scheme: dark)').matches),
+  autoTheme: true,
   uiStyle: DEFAULT_UI,
   highContrast: false,
 });
@@ -318,12 +319,12 @@ function FullScreenHint() {
 // One slim row under every tab: install on the left, reset on the right
 function MenuFooter() {
   const install = useInstallState();
-  const { theme, uiStyle, fontStyle, fontWeight, fontSize, highContrast, applyAppearance } = useTheme();
+  const { theme, autoTheme, uiStyle, fontStyle, fontWeight, fontSize, highContrast, applyAppearance } = useTheme();
   const { background, setBackground } = useBackground();
   const [steps, setSteps] = useState('');
   const [before, setBefore] = useState(null); // what a reset replaced, for Undo
 
-  const appearance = { theme, uiStyle, fontStyle, fontWeight, fontSize, highContrast };
+  const appearance = { theme, autoTheme, uiStyle, fontStyle, fontWeight, fontSize, highContrast };
   const same = (a, b) => Object.keys(b).every((k) => String(a[k]) === String(b[k]));
   const isDefault = same(appearance, defaultAppearance()) && same(background, BACKGROUND_DEFAULTS);
 

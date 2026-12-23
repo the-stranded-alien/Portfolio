@@ -186,36 +186,37 @@
   color-scheme: light;
 }
 
-/* Violet Night: royal purple under a gold moon */
+/* Night: one violet family, from deep grape to pale lilac, with orchid and
+   periwinkle at its two edges. The default on dark systems. */
 :root[data-theme='dark'] {
-  --violet: #7c3aed;
-  --magenta: #b321c8;
-  --coral: #ff8fa3;
-  --amber: #ffd36e;
-  --teal: #8fb4ff;
-  --cyan: #c4a7ff;
-  --violet-ink: #bda2ff;
-  --magenta-ink: #f08cff;
-  --coral-ink: #ffa3b3;
-  --amber-ink: #ffd36e;
-  --teal-ink: #a5c3ff;
-  --bg: #0d0720;
-  --surface: #180f33;
-  --surface-2: #221646;
-  --surface-3: #2f1f5e;
-  --text-1: #f6f1ff;
-  --text-2: #d6c9f5;
-  --text-3: #b3a4e0;
-  --line: #e9ddff;
-  --shadow-ink: #7a3cff;
-  --accent-ink: #bda2ff;
-  --deep: #07030f;
+  --violet: #8447f5;
+  --magenta: #a832d6;
+  --coral: #ff9be0;
+  --amber: #e3c8ff;
+  --teal: #a3a5ff;
+  --cyan: #c79bff;
+  --violet-ink: #c4a8ff;
+  --magenta-ink: #eb9dff;
+  --coral-ink: #ffaee6;
+  --amber-ink: #e3c8ff;
+  --teal-ink: #b9baff;
+  --bg: #150936;
+  --surface: #20104b;
+  --surface-2: #2b1861;
+  --surface-3: #3a2380;
+  --text-1: #f8f4ff;
+  --text-2: #dccff8;
+  --text-3: #bbaae6;
+  --line: #e6dbff;
+  --shadow-ink: #8b4dff;
+  --accent-ink: #c4a8ff;
+  --deep: #0c0422;
   --accent: var(--violet);
   --curtain-1: #2a1266;
-  --curtain-2: #4c1fb0;
-  --curtain-3: #7c3aed;
-  --curtain-4: #b48cff;
-  --curtain-5: #ffd36e;
+  --curtain-2: #5524bd;
+  --curtain-3: #8447f5;
+  --curtain-4: #b98aff;
+  --curtain-5: #ecdcff;
   --glass-fill: color-mix(in srgb, var(--surface-2) 58%, transparent);
   --glass-fill-2: color-mix(in srgb, var(--surface) 32%, transparent);
   --glass-edge: color-mix(in srgb, var(--line) 34%, transparent);

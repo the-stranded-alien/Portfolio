@@ -25,13 +25,19 @@
       // Apply the saved theme before first paint (no flash)
       (function () {
         try {
-          var t = localStorage.getItem('theme');
-          if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var ls = localStorage, dark = matchMedia('(prefers-color-scheme: dark)').matches, saved = ls.getItem('theme');
+          // Follow the system until a theme has been picked (see src/lib/themes.js)
+          var t = saved && ls.getItem('theme-auto') !== '1' ? saved : dark ? 'dark' : 'light';
           if (t === 'dark') document.documentElement.classList.add(t);
-          // Browser and app bars take the theme's background
-          var bar = localStorage.getItem('theme-bar') || (t === 'dark' ? '#0d0720' : '');
-          if (bar) document.querySelector('meta[name="theme-color"]').content = bar;
-          (JSON.parse(localStorage.getItem('theme-splash')) || []).forEach(function (c, i) {
+          // The theme's own colours for the browser bar and loading screen
+          var bar = t === 'dark' ? '#150936' : '#f1ecff';
+          var splash = t === 'dark' ? ['#8447f5', '#a832d6', '#e3c8ff', '#a3a5ff'] : [];
+          if (t === saved && t !== 'dark' && t !== 'light') {
+            bar = ls.getItem('theme-bar') || bar;
+            splash = JSON.parse(ls.getItem('theme-splash')) || splash;
+          }
+          document.querySelector('meta[name="theme-color"]').content = bar;
+          splash.forEach(function (c, i) {
             document.documentElement.style.setProperty('--splash-' + (i + 1), c);
           });
         } catch (e) {}

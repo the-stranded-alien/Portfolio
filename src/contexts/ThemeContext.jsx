@@ -1,7 +1,7 @@
-import { createContext, useCallback, useContext, useLayoutEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { prefersReduced } from '../lib/motion';
-import { THEMES, resolveTheme } from '../lib/themes';
+import { THEMES, resolveTheme, startingTheme } from '../lib/themes';
 import { UI_STYLES, resolveUi } from '../lib/uiStyles';
 import { FONTS, SIZE, TYPE_DEFAULTS, loadFonts, nearestWeight } from '../lib/typography';
 
@@ -24,10 +24,13 @@ const readAppearance = () => {
 
 export const ThemeProvider = ({ children }) => {
   const savedAppearance = readAppearance();
-  const [theme, setTheme] = useState(() => resolveTheme(
-    localStorage.getItem('theme'),
-    window.matchMedia('(prefers-color-scheme: dark)').matches,
-  ));
+  const [start] = useState(() => startingTheme({
+    saved: localStorage.getItem('theme'),
+    auto: localStorage.getItem('theme-auto'),
+    prefersDark: window.matchMedia('(prefers-color-scheme: dark)').matches,
+  }));
+  const [theme, setTheme] = useState(start.theme);
+  const [autoTheme, setAutoTheme] = useState(start.auto); // follows the system until one is picked
   const [fontStyle, setFontStyle] = useState(() => (FONTS.some((f) => f.id === savedAppearance.fontStyle) ? savedAppearance.fontStyle : TYPE_DEFAULTS.fontStyle));
   const [fontWeight, setFontWeight] = useState(() => nearestWeight(savedAppearance.fontWeight));
   const [fontSize, setFontSize] = useState(() => (Number.isInteger(savedAppearance.fontSize) && savedAppearance.fontSize >= SIZE.min && savedAppearance.fontSize <= SIZE.max ? savedAppearance.fontSize : SIZE.base));
@@ -45,6 +48,8 @@ export const ThemeProvider = ({ children }) => {
     localStorage.setItem('theme-bar', bg); // read by index.html, like the splash
     localStorage.setItem('theme-splash', JSON.stringify(colors)); // read by index.html
   }, [theme]);
+
+  useEffect(() => { localStorage.setItem('theme-auto', autoTheme ? '1' : '0'); }, [autoTheme]);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -83,14 +88,25 @@ export const ThemeProvider = ({ children }) => {
     document.startViewTransition(() => flushSync(update));
   }, []);
   const changeTheme = useCallback((next) => {
-    if (next !== theme && THEMES.some((item) => item.id === next)) fade(() => setTheme(next));
+    if (!THEMES.some((item) => item.id === next)) return;
+    setAutoTheme(false);
+    if (next !== theme) fade(() => setTheme(next));
   }, [fade, theme]);
   const setUiStyle = useCallback((next) => {
     if (next !== uiStyle && resolveUi(next) === next) fade(() => setUi(next));
   }, [fade, uiStyle]);
+  // The system switching between light and dark takes an unpicked theme with it
+  useEffect(() => {
+    if (!autoTheme) return undefined;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const follow = () => fade(() => setTheme(resolveTheme(null, system.matches)));
+    system.addEventListener('change', follow);
+    return () => system.removeEventListener('change', follow);
+  }, [autoTheme, fade]);
   // Everything at once, in a single cross-fade: used to reset, and to undo that
   const applyAppearance = useCallback((next) => fade(() => {
     setTheme(next.theme);
+    setAutoTheme(next.autoTheme);
     setUi(next.uiStyle);
     setFontStyle(next.fontStyle);
     setFontWeight(next.fontWeight);
@@ -106,7 +122,7 @@ export const ThemeProvider = ({ children }) => {
     <ThemeContext.Provider value={{
       theme, toggleTheme: cycleTheme, setTheme: changeTheme,
       fontStyle, setFontStyle, fontWeight, setFontWeight, fontSize, setFontSize,
-      highContrast, setHighContrast, uiStyle, setUiStyle, applyAppearance,
+      highContrast, setHighContrast, uiStyle, setUiStyle, autoTheme, applyAppearance,
     }}>{children}</ThemeContext.Provider>
   );
 };
