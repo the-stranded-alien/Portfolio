@@ -15,11 +15,21 @@ const BLOBS = [
   { color: 'var(--cyan)', size: 22, x: 42, y: 40 },
 ];
 
+// Soft discs drawn as gradients with a bell-shaped falloff. No blur filter: it is
+// costly on tablets and leaves the discs with a visible edge there.
+const glow = (color) => `radial-gradient(closest-side, ${[[100, 0], [94, 25], [74, 42], [46, 58], [21, 73], [6, 87], [0, 100]]
+  .map(([alpha, at]) => `color-mix(in srgb, ${color} ${alpha}%, transparent) ${at}%`).join(', ')})`;
+// Same idea for the light beam: a sharp crest shows up as a straight line
+const BEAM = `linear-gradient(90deg, ${[0, 4, 16, 38, 58, 65, 58, 38, 16, 4, 0]
+  .map((alpha, i) => `rgba(255,255,255,${alpha / 100}) ${i * 10}%`).join(', ')})`;
+
 // Phones / touch: fewer, smaller, cheaper layers
 const isLite = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
 
 export default function Backdrop() {
   const lite = useRef(isLite()).current;
+  const phone = useRef(window.innerWidth <= 768).current;
+  const spread = phone ? 2 : 1.35; // gradients fade out well inside their box
   const field = useRef(null);
   const beam = useRef(null);
 
@@ -44,14 +54,15 @@ export default function Backdrop() {
       );
     });
 
-    // Light beam sweeps diagonally across the grid every few seconds
-    const sweep = createTimeline({ loop: true, loopDelay: 2600 });
-    sweep.add(beam.current, { x: ['-60vw', '160vw'], duration: 2600, ease: 'inOutQuad' });
-    cleanups.push(sweep);
-
+    // Touch screens get neither the beam nor the pointer lean
     if (lite) {
       return () => cleanups.forEach((c) => c.revert());
     }
+
+    // Light beam sweeps diagonally across the page every few seconds
+    const sweep = createTimeline({ loop: true, loopDelay: 2600 });
+    sweep.add(beam.current, { x: ['-60vw', '160vw'], duration: 2600, ease: 'inOutQuad' });
+    cleanups.push(sweep);
 
     // Pointer leans the colour field
     const lean = createAnimatable(field.current, { x: 1600, y: 1600, ease: 'outQuint' });
@@ -71,24 +82,29 @@ export default function Backdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       <div ref={field} className="absolute -inset-[10%]">
-        {(lite ? BLOBS.slice(0, 3) : BLOBS).map((b, i) => (
+        {(phone ? BLOBS.slice(0, 3) : BLOBS).map((b, i) => (
           <div
             key={i}
             data-blob
-            className={`absolute rounded-full opacity-60 dark:opacity-45 ${lite ? 'blur-[48px]' : 'blur-[80px]'}`}
-            style={{ background: b.color, width: `${lite ? b.size * 1.6 : b.size}vw`, height: `${lite ? b.size * 1.6 : b.size}vw`, left: `${b.x}%`, top: `${b.y}%` }}
+            className="absolute opacity-60 dark:opacity-45"
+            style={{
+              background: glow(b.color),
+              width: `${b.size * spread}vw`,
+              height: `${b.size * spread}vw`,
+              // Grow from the centre, so the composition stays put
+              left: `calc(${b.x}% - ${(b.size * (spread - 1)) / 2}vw)`,
+              top: `calc(${b.y}% - ${(b.size * (spread - 1)) / 2}vw)`,
+            }}
           />
         ))}
       </div>
       {/* Dot grid that ripples like water */}
       <Ripples />
-      <div className="absolute inset-0 rotate-[18deg] scale-150">
-        <div
-          ref={beam}
-          className="absolute inset-y-0 left-0 w-[22vw] opacity-40 mix-blend-overlay dark:opacity-25"
-          style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent)', transform: 'translateX(-60vw)' }}
-        />
-      </div>
+      {!lite && (
+        <div className="absolute inset-0 rotate-[18deg] scale-150">
+          <div ref={beam} className="absolute inset-y-0 left-0 w-[34vw] opacity-40 dark:opacity-20" style={{ background: BEAM, transform: 'translateX(-60vw)' }} />
+        </div>
+      )}
       <FloatingShapes lite={lite} />
       <div className="grain" />
 

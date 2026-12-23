@@ -874,7 +874,7 @@ html.motion-ok [data-reveal] { opacity: 0; }
 }
 .dark .cursor-ring { border-color: #fff; }
 .cursor-ring.is-hover { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(255, 255, 255, 0.9); border-color: transparent; }
-@media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
+@media (pointer: coarse) { .cursor-dot, .cursor-ring, .grain { display: none; } }
 
 /* Scrollbar */
 /* Branded page scrollbar for mouse users only. On phones a styled scrollbar turns
