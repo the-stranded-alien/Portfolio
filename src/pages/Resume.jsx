@@ -1,25 +1,17 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, stagger } from 'animejs';
 import PageHeader from '../components/PageHeader';
-import { PrintSheet, resumeCerts, resumeEducation } from '../components/ResumeSheet';
-import ResumeDialog from '../components/ResumeDialog';
+import { resumeCerts, resumeEducation } from '../components/ResumeSheet';
+import TakeCopy from '../components/TakeCopy';
 import Magnet from '../components/vendor/reactbits/Magnet';
 import { useAnime, revealAll, prefersReduced } from '../lib/motion';
-import { RESUME_DEFAULTS, normalizeResume } from '../lib/resumePrint';
 import { getAssetPath } from '../utils/paths';
-import { Check, Download, Eye, FullScreen, List } from '../components/icons';
+import { Check, Download, Eye, FullScreen, Layers, List } from '../components/icons';
 
 const VIEWS = [
   { id: 'document', label: 'PDF view', Icon: Eye },
   { id: 'details', label: 'Details', Icon: List },
 ];
-
-const STORE = 'portfolio-resume';
-const savedOptions = () => {
-  let options = RESUME_DEFAULTS;
-  try { options = normalizeResume(JSON.parse(localStorage.getItem(STORE))); } catch { /* use the defaults */ }
-  return new URLSearchParams(window.location.search).get('print') === 'full' ? { ...options, length: 'full' } : options;
-};
 
 export default function Resume({ data }) {
   const { personal, resume } = data;
@@ -36,15 +28,7 @@ export default function Resume({ data }) {
   const pdf = getAssetPath(resume?.pdfUrl || '/Resume.pdf');
 
   const root = useAnime(({ root, reduce }) => revealAll(root, reduce));
-  // How the styled version looks, on screen in the dialog and on paper
-  const [options, setOptions] = useState(savedOptions);
-  const [fit, setTextFit] = useState(100);
-  const [dialog, setDialog] = useState(false);
-  const change = (patch) => {
-    const next = { ...options, ...patch };
-    setOptions(next);
-    try { localStorage.setItem(STORE, JSON.stringify(next)); } catch { /* storage is off */ }
-  };
+  const [copy, setCopy] = useState(null); // the open dialog: 'resume' or 'deck'
 
   useLayoutEffect(() => {
     const btn = tabs.current?.querySelector(`[data-v="${view}"]`);
@@ -71,8 +55,9 @@ export default function Resume({ data }) {
             ))}
           </div>
           <Magnet padding={40} magnetStrength={4}>
-            <button type="button" onClick={() => setDialog(true)} aria-haspopup="dialog" className="btn btn-hot"><Download size={20} /> Download or print</button>
+            <button type="button" onClick={() => setCopy('resume')} aria-haspopup="dialog" className="btn btn-hot"><Download size={20} /> Download or print</button>
           </Magnet>
+          <button type="button" onClick={() => setCopy('deck')} aria-haspopup="dialog" className="btn btn-glass"><Layers size={20} /> Portfolio PDF</button>
         </div>
       </PageHeader>
 
@@ -177,8 +162,7 @@ export default function Resume({ data }) {
         </div>
       </section>
 
-      <PrintSheet data={data} options={options} fit={fit} onFit={setTextFit} />
-      {dialog && <ResumeDialog data={data} pdf={pdf} options={options} onChange={change} fit={fit} onClose={() => setDialog(false)} />}
+      <TakeCopy data={data} open={copy} onClose={() => setCopy(null)} />
     </div>
   );
 }

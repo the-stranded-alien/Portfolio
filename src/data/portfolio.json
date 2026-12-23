@@ -39,7 +39,7 @@
         "Teaching assistant",
         "Workshops"
       ],
-      "why": "Most of what I know came from people who took the time to explain things well: seniors who reviewed my code line by line, and teachers who made hard ideas feel simple. Leading a team of 10+ engineers and interns showed me that teaching is also the fastest way to sharpen my own understanding. Mentoring, instructing or TA-ing lets me pass that on, especially in agentic AI and system design, where clear, practical guidance is still hard to find.",
+      "why": "Most of what I know came from people who took the time to explain things well: seniors who reviewed my code line by line, and teachers who made hard ideas feel simple. Leading 25+ engineers across jobs showed me that teaching is also the fastest way to sharpen my own understanding. Mentoring, instructing or TA-ing lets me pass that on, especially in agentic AI and system design, where clear, practical guidance is still hard to find.",
       "cta": "Email me",
       "link": "mailto",
       "icon": "Mail",
@@ -88,7 +88,7 @@
       "Architected secure authentication services implementing SP & IdP-based SSO, Keycloak integration for multi-tenant SaaS deployments",
       "Designed and optimized data integrations across 25+ enterprise SaaS platforms, reducing sync latency by 30%",
       "Engineered scalable Kubernetes-based systems achieving 40% cost efficiency improvements through intelligent workload management",
-      "Led and managed cross-functional team of 10+ engineers, providing technical mentorship and overseeing project delivery",
+      "Led and managed 25+ engineers across roles, providing technical mentorship and overseeing project delivery",
       "Built privacy-compliant analytics service with cookieless tracking, enabling real-time user behavior monitoring across customer websites",
       "Holds M.Tech in Cloud Computing from BITS Pilani and Post Graduation in GenAI & Agentic AI from IIT Roorkee, complementing 5+ years of hands-on engineering experience at companies like GE HealthCare and RevSure AI"
     ],
@@ -3391,7 +3391,7 @@
         "Architected secure authentication and authorization services implementing SP & IdP-based SSO, Keycloak integration, and API token-based access control for multi-tenant SaaS deployments",
         "Designed and optimized data integrations across 25+ enterprise SaaS platforms, improving data accuracy and reducing sync latency by 30%",
         "Engineered scalable data extraction worker system on Kubernetes with auto-scaling and fault tolerance, achieving 40% cost efficiency improvements",
-        "Led and managed cross-functional team of 10+ engineers at Rugged Monitoring, providing technical mentorship and overseeing project delivery"
+        "Led and managed 25+ engineers across roles, providing technical mentorship and overseeing project delivery"
       ]
     }
   }

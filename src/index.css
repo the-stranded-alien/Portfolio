@@ -672,6 +672,13 @@ html.theme-animating *::after {
   .btn-hot { background: var(--magenta); color: #fff; }
   .btn-amber { background: var(--amber); color: #120d2b; }
   .btn-glass { @apply glass; color: var(--text-1); }
+  /* A main action and an arrow with more, in one button */
+  .btn-split { gap: 0; padding: 0; }
+  .btn-split > * { display: inline-flex; align-items: center; gap: 10px; height: 100%; }
+  .btn-split > a { padding: 0 16px 0 24px; }
+  .btn-split > button { padding: 0 14px 0 12px; border-radius: inherit; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .btn-split > button::before { content: ''; width: 2px; height: 22px; margin-right: 2px; background: var(--line); opacity: 0.3; }
+  .btn-split > :focus-visible { outline-offset: -6px; }
   .btn-sm { height: 40px; padding: 0 16px; font-size: 14px; box-shadow: 4px 4px 0 var(--shadow-ink); }
 
   .icon-btn {

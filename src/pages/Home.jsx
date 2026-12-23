@@ -4,15 +4,17 @@ import { animate, createTimeline, stagger, utils } from 'animejs';
 import { useAnime, revealAll, countUp, scrambleTo, splitIn, prefersReduced } from '../lib/motion';
 import { useTour } from '../contexts/TourContext';
 import { SECTIONS } from '../lib/sections';
+import { STATS } from '../lib/stats';
 import Magnet from '../components/vendor/reactbits/Magnet';
 import SpotlightCard from '../components/vendor/reactbits/SpotlightCard';
 import Marquee from '../components/Marquee';
+import ResumeButton from '../components/ResumeButton';
 import { PromptuaryAppsModal } from '../components/PromptuaryApps';
 import { getAssetPath } from '../utils/paths';
 
 const TopmateBooking = lazy(() => import('../components/TopmateBooking'));
 import {
-  ArrowRight, Book, Briefcase, Calendar, Certificate, Code, Degree, Download, Mail, Pdf, Pin, Refresh, Rocket, Sparkles, Terminal, User, Check,
+  ArrowRight, Book, Briefcase, Calendar, Certificate, Code, Degree, Mail, Pdf, Pin, Refresh, Rocket, Sparkles, Terminal, User, Check,
 } from '../components/icons';
 
 function RotatingWord({ words }) {
@@ -383,13 +385,6 @@ export default function Home({ data }) {
     animate(root.querySelectorAll('[data-sticker-in]'), { scale: [0, 1], rotate: [-40, 0], duration: 1100, delay: stagger(120, { start: 1200 }), ease: 'outElastic(1, .55)' });
   }, [introDone]);
 
-  const stats = [
-    { n: '5', suffix: '+', label: 'Years shipping enterprise software and AI solutions', bg: 'var(--violet)', fg: '#fff' },
-    { n: '15', suffix: '+', label: 'Certifications from AWS, IIT Roorkee, Anthropic, Coding Blocks and more', bg: 'var(--amber)', fg: '#120d2b' },
-    { n: '10', suffix: '+', label: 'Skill areas, including AI, backend, cloud, data and security', bg: 'var(--teal)', fg: '#120d2b' },
-    { n: '25', suffix: '+', label: 'Engineers led and mentored', bg: 'var(--magenta)', fg: '#fff' },
-  ];
-
   return (
     <div ref={root} className="page">
       {/* ── Hero ── */}
@@ -415,17 +410,13 @@ export default function Home({ data }) {
             <RotatingWord words={personal.buzzWords || []} />
           </div>
           <p data-hero className="mt-5 max-w-xl text-base leading-relaxed text-ink-2 sm:mt-6 sm:text-lg">{personal.tagline}.</p>
-          <div data-hero className="mt-8 flex flex-wrap gap-4">
+          <div data-hero className="relative z-30 mt-8 flex flex-wrap gap-4">
             <Magnet padding={50} magnetStrength={4}>
               <Link to="/about" className="btn btn-primary">
                 <Rocket size={20} /> Take the tour <ArrowRight size={18} />
               </Link>
             </Magnet>
-            <Magnet padding={50} magnetStrength={4}>
-              <a href={getAssetPath(data.resume?.pdfUrl || '/Resume.pdf')} download className="btn btn-glass">
-                <Download size={20} /> Résumé
-              </a>
-            </Magnet>
+            <ResumeButton data={data} />
           </div>
         </div>
 
@@ -476,8 +467,8 @@ export default function Home({ data }) {
         <section className="flex flex-col" aria-labelledby="numbers-h">
           <h2 id="numbers-h" className="eyebrow mb-6 !tracking-[0.12em]" data-reveal="up">By the numbers</h2>
           <div className="grid flex-1 auto-rows-fr grid-cols-2 gap-4 lg:aspect-square lg:gap-5" data-stagger="pop" data-step="90">
-            {stats.map((s) => (
-              <div key={s.label} className="brutal brutal-hover flex flex-col justify-between gap-3 rounded-[18px] p-4 sm:rounded-[22px] sm:p-6" style={{ background: s.bg, color: s.fg }}>
+            {STATS.map((s) => (
+              <div key={s.label} className="brutal brutal-hover flex flex-col justify-between gap-3 rounded-[18px] p-4 sm:rounded-[22px] sm:p-6" style={{ background: `var(--${s.fill})`, color: /violet|magenta/.test(s.fill) ? '#fff' : '#120d2b' }}>
                 <div className="display text-5xl sm:text-7xl" data-count={s.n} data-suffix={s.suffix}>{s.n}{s.suffix}</div>
                 <div className="text-[13px] font-bold leading-snug sm:text-[17px]">{s.label}</div>
               </div>
