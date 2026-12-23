@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <meta
@@ -17,7 +18,9 @@
     />
 
     <meta name="author" content="Sahil Gupta" />
-    <meta name="theme-color" content="#6a1bff" />
+    <meta name="theme-color" content="#f1ecff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Sahil Gupta" />
     <script>
       // Apply the saved theme before first paint (no flash)
       (function () {
@@ -25,6 +28,9 @@
           var t = localStorage.getItem('theme');
           if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           if (t === 'dark') document.documentElement.classList.add(t);
+          // Browser and app bars take the theme's background
+          var bar = localStorage.getItem('theme-bar') || (t === 'dark' ? '#0d0720' : '');
+          if (bar) document.querySelector('meta[name="theme-color"]').content = bar;
           (JSON.parse(localStorage.getItem('theme-splash')) || []).forEach(function (c, i) {
             document.documentElement.style.setProperty('--splash-' + (i + 1), c);
           });

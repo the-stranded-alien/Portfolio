@@ -34,11 +34,13 @@ export const ThemeProvider = ({ children }) => {
 
   useLayoutEffect(() => {
     const root = document.documentElement;
-    const { dark, colors } = THEMES.find((item) => item.id === theme);
+    const { dark, colors, bg } = THEMES.find((item) => item.id === theme);
     // `dark` is shared by every dark theme: it drives the dark: utilities
     root.classList.toggle('dark', dark);
     root.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
     localStorage.setItem('theme', theme);
+    localStorage.setItem('theme-bar', bg); // read by index.html, like the splash
     localStorage.setItem('theme-splash', JSON.stringify(colors)); // read by index.html
   }, [theme]);
 

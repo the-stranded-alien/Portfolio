@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { SECTIONS } from './src/lib/sections.js'
 
@@ -145,9 +146,30 @@ function staticPages() {
   }
 }
 
+// Writes /sw.js, listing what the installed app needs to open offline: every
+// page, all code and styles, and the two fonts used by default
+function offline() {
+  return {
+    name: 'offline',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const built = Object.keys(bundle).filter((f) =>
+        /^assets\/.*\.(js|css)$/.test(f) || /(inter-latin-opsz-normal|jetbrains-mono-latin-wght-normal)-[^/]+\.woff2$/.test(f))
+      const files = [...SECTIONS.map((s) => s.path), ...built.map((f) => `/${f}`), '/favicon.svg', '/manifest.webmanifest', '/icons/192.png']
+      const html = Object.values(bundle).filter((f) => f.fileName.endsWith('.html')).map((f) => f.source).join('')
+      const version = createHash('sha256').update(files.join() + html).digest('hex').slice(0, 12)
+      const source = readFileSync(resolve('src/sw.js'), 'utf8')
+        .replace('__VERSION__', version)
+        .replace('__FILES__', JSON.stringify(files))
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source })
+    },
+  }
+}
+
 export default defineConfig({
   base: '/',
-  plugins: [react(), firstLoad(), analytics(), staticPages()],
+  plugins: [react(), firstLoad(), analytics(), staticPages(), offline()],
   server: {
     port: 3000,
   },

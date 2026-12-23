@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Sahil Gupta Portfolio",
+  "short_name": "Sahil Gupta",
+  "description": "Work, projects, skills and resume of Sahil Gupta, Senior Forward Deployed AI Engineer.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#f1ecff",
+  "background_color": "#6a1bff",
+  "icons": [
+    { "src": "/icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Resume", "url": "/resume", "icons": [{ "src": "/icons/192.png", "sizes": "192x192" }] },
+    { "name": "Projects", "url": "/projects", "icons": [{ "src": "/icons/192.png", "sizes": "192x192" }] }
+  ]
+}

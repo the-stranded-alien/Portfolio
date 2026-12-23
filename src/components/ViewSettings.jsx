@@ -1,12 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useBackground } from '../contexts/BackgroundContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { BACKGROUND_DEFAULTS, BUNDLES, LIMITS, MOTIONS, PATTERNS, PATTERN_MOTIONS } from '../lib/background';
 import { THEMES as COLOR_THEMES, themeIconColor } from '../lib/themes';
+import { installSteps, promptInstall, useInstallState } from '../lib/install';
 import { FONTS, SIZE, TYPE_DEFAULTS, WEIGHTS, loadFonts } from '../lib/typography';
 import RangeSlider from './RangeSlider';
 import Shape from './Shape';
-import { Close, Eye, Font, Palette, Sliders, Sparkles, THEME_ICONS } from './icons';
+import { Close, Download, Eye, Font, Palette, Sliders, Sparkles, THEME_ICONS } from './icons';
 
 const TABS = [
   { id: 'theme', label: 'Theme', Icon: Palette },
@@ -267,6 +268,25 @@ function ShapeSettings() {
   );
 }
 
+// Shown under every tab, unless the site is already running as an app
+function InstallApp() {
+  const state = useInstallState();
+  const [steps, setSteps] = useState('');
+  if (state === 'installed') return null;
+  return (
+    <div className="mt-3 border-t-2 border-line/15 pt-3">
+      <div className="flex items-center justify-between gap-3 px-1">
+        <p className="text-[12px] font-bold">Use this site as an app<span className="block text-[11px] font-normal text-ink-3">Opens in its own window, and works offline</span></p>
+        <button type="button" onClick={() => (state === 'ready' ? promptInstall() : setSteps(installSteps(navigator)))}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-line bg-amber px-3 py-2 text-[12px] font-bold text-[#120d2b] shadow-[2px_2px_0_var(--shadow-ink)]">
+          <Download size={15} /> Install app
+        </button>
+      </div>
+      <p role="status" className={steps && state !== 'ready' ? 'mt-2 rounded-xl bg-[color:var(--surface-2)] px-3 py-2 text-[12px] font-bold' : 'sr-only'}>{state === 'ready' ? '' : steps}</p>
+    </div>
+  );
+}
+
 export default function ViewSettings({ menu, tab, onTab }) {
   const { open, setOpen, toggle, close, anchorRef, panelRef } = menu;
   const tabs = useRef(null);
@@ -327,6 +347,7 @@ export default function ViewSettings({ menu, tab, onTab }) {
             {tab === 'text' && <TextTab />}
             {tab === 'background' && <><ShapeSettings /><PatternSettings /><RippleSettings /></>}
           </div>
+          <InstallApp />
         </div>
       )}
     </div>

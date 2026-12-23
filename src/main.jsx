@@ -2,6 +2,9 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
+import { setUpApp } from './lib/install'
+
+setUpApp()
 
 // One URL per page: /skills/ and /skills.html both become /skills
 {
