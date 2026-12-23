@@ -384,9 +384,9 @@ export default function Home({ data }) {
 
   const stats = [
     { n: '5', suffix: '+', label: 'Years shipping production software', bg: 'var(--violet)', fg: '#fff' },
-    { n: '25', suffix: '+', label: 'Enterprise SaaS integrations', bg: 'var(--amber)', fg: '#120d2b' },
-    { n: String((data.certifications || []).filter((c) => c.institute === 'Anthropic').length), suffix: '', label: 'Claude certifications from Anthropic', bg: 'var(--teal)', fg: '#120d2b' },
-    { n: '10', suffix: '+', label: 'Engineers led & mentored', bg: 'var(--magenta)', fg: '#fff' },
+    { n: '40', suffix: '%', label: 'Lower data extraction cost on Kubernetes', bg: 'var(--amber)', fg: '#120d2b' },
+    { n: '30', suffix: '%', label: 'Lower sync latency across 25+ SaaS platforms', bg: 'var(--teal)', fg: '#120d2b' },
+    { n: String((data.promptuaryApps || []).length), suffix: '', label: 'Promptuary apps, tools and courses live', bg: 'var(--magenta)', fg: '#fff' },
   ];
 
   return (
