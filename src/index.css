@@ -744,6 +744,52 @@ html.theme-animating *::after {
 /* Elements hidden until anime.js reveals them (never hidden w/o JS motion) */
 html.motion-ok [data-reveal] { opacity: 0; }
 
+/* Range slider (components/RangeSlider.jsx): one or two inputs share a track */
+.range { position: relative; height: 26px; }
+.range::before {
+  content: '';
+  position: absolute;
+  inset: 8px 0;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent var(--from), var(--violet) var(--from) var(--to), transparent var(--to)), var(--surface-3);
+}
+.range input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  pointer-events: none;
+}
+.range input:only-child { pointer-events: auto; cursor: pointer; }
+.range input:focus-visible { outline: none; }
+.range input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--amber);
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+  pointer-events: auto;
+  cursor: grab;
+}
+.range input::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border: 2.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--amber);
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+  pointer-events: auto;
+  cursor: grab;
+}
+.range input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+.range input:focus-visible::-moz-range-thumb { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+
 /* Tooltip (components/Tooltip.jsx) */
 .tooltip {
   position: fixed;
@@ -790,6 +836,7 @@ html.motion-ok [data-reveal] { opacity: 0; }
   backdrop-filter: blur(10px);
   animation: scrim-in 180ms ease-out;
 }
+.menu-scrim[data-clear] { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 @keyframes scrim-in { from { opacity: 0; } }
 
 /* Marquee */

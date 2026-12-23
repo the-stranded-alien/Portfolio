@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
+import { BackgroundProvider } from './contexts/BackgroundContext';
 import { TourProvider, useTour } from './contexts/TourContext';
 import Backdrop from './components/Backdrop';
 import Navbar from './components/Navbar';
@@ -207,11 +208,13 @@ function Shell() {
 export default function App() {
   return (
     <ThemeProvider>
-      <TourProvider>
-        <Router>
-          <Shell />
-        </Router>
-      </TourProvider>
+      <BackgroundProvider>
+        <TourProvider>
+          <Router>
+            <Shell />
+          </Router>
+        </TourProvider>
+      </BackgroundProvider>
     </ThemeProvider>
   );
 }

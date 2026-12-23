@@ -19,6 +19,7 @@ import {
   Download as IpDownload,
   Earth as IpGlobe,
   FilePdf as IpPdf,
+  FontSize as IpFont,
   FullScreen as IpFullScreen,
   Github as IpGithub,
   GoldMedal as IpMedal,
@@ -114,6 +115,7 @@ export const Degree = wrap(IpDegree);
 export const Download = wrap(IpDownload);
 export const Globe = wrap(IpGlobe);
 export const Pdf = wrap(IpPdf);
+export const Font = wrap(IpFont);
 export const FullScreen = wrap(IpFullScreen);
 export const ExitFullScreen = wrap(IpExitFullScreen);
 export const Github = wrap(IpGithub);
