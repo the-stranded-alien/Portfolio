@@ -88,6 +88,15 @@ export const ThemeProvider = ({ children }) => {
   const setUiStyle = useCallback((next) => {
     if (next !== uiStyle && resolveUi(next) === next) fade(() => setUi(next));
   }, [fade, uiStyle]);
+  // Everything at once, in a single cross-fade: used to reset, and to undo that
+  const applyAppearance = useCallback((next) => fade(() => {
+    setTheme(next.theme);
+    setUi(next.uiStyle);
+    setFontStyle(next.fontStyle);
+    setFontWeight(next.fontWeight);
+    setFontSize(next.fontSize);
+    setHighContrast(next.highContrast);
+  }), [fade]);
   const cycleTheme = useCallback(() => {
     const index = THEMES.findIndex((item) => item.id === theme);
     changeTheme(THEMES[(index + 1) % THEMES.length].id);
@@ -97,7 +106,7 @@ export const ThemeProvider = ({ children }) => {
     <ThemeContext.Provider value={{
       theme, toggleTheme: cycleTheme, setTheme: changeTheme,
       fontStyle, setFontStyle, fontWeight, setFontWeight, fontSize, setFontSize,
-      highContrast, setHighContrast, uiStyle, setUiStyle,
+      highContrast, setHighContrast, uiStyle, setUiStyle, applyAppearance,
     }}>{children}</ThemeContext.Provider>
   );
 };

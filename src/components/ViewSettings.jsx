@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { useBackground } from '../contexts/BackgroundContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { BACKGROUND_DEFAULTS, BUNDLES, LIMITS, MOTIONS, PATTERNS, PATTERN_MOTIONS } from '../lib/background';
-import { THEMES as COLOR_THEMES, themeIconColor } from '../lib/themes';
+import { THEMES as COLOR_THEMES, resolveTheme, themeIconColor } from '../lib/themes';
 import { installSteps, promptInstall, useInstallState } from '../lib/install';
 import { FONTS, SIZE, TYPE_DEFAULTS, WEIGHTS, loadFonts } from '../lib/typography';
-import { UI_STYLES } from '../lib/uiStyles';
+import { DEFAULT_UI, UI_STYLES } from '../lib/uiStyles';
 import RangeSlider from './RangeSlider';
 import Shape from './Shape';
-import { Close, Download, Eye, Font, Layers, Palette, Sliders, Sparkles, THEME_ICONS } from './icons';
+import { Close, Download, Eye, Font, Layers, Palette, Refresh, Sliders, Sparkles, THEME_ICONS } from './icons';
 
 const TABS = [
   { id: 'theme', label: 'Theme', Icon: Palette },
@@ -297,24 +297,68 @@ function ShapeSettings() {
   );
 }
 
-// Shown under every tab, unless the site is already running as an app
-function InstallApp({ forFullScreen }) {
-  const state = useInstallState();
-  const [steps, setSteps] = useState(() => (forFullScreen ? installSteps(navigator) : ''));
-  if (state === 'installed') return null;
+const defaultAppearance = () => ({
+  ...TYPE_DEFAULTS,
+  theme: resolveTheme(null, window.matchMedia('(prefers-color-scheme: dark)').matches),
+  uiStyle: DEFAULT_UI,
+  highContrast: false,
+});
+
+// Why the full screen button on an iPad opened this menu
+function FullScreenHint() {
   return (
-    <div className={`shrink-0 border-line/15 ${forFullScreen ? 'border-b-2 py-3' : 'border-t-2 pt-3'}`}>
-      <div className="flex items-center justify-between gap-3 px-1">
-        <p className="text-[12px] font-bold">
-          {forFullScreen ? 'Full screen on iPad needs the app' : 'Use this site as an app'}
-          <span className="block text-[11px] font-normal text-ink-3">{forFullScreen ? 'In the browser, iPadOS closes full screen as soon as you swipe down' : 'Opens in its own window, and works offline'}</span>
+    <div className="shrink-0 border-b-2 border-line/15 px-1 py-3 text-[12px]">
+      <p className="font-bold">Full screen on iPad needs the app</p>
+      <p className="text-[11px] text-ink-3">In the browser, iPadOS closes full screen as soon as you swipe down.</p>
+      <p className="mt-1.5 font-bold">{installSteps(navigator)}</p>
+    </div>
+  );
+}
+
+// One slim row under every tab: install on the left, reset on the right
+function MenuFooter() {
+  const install = useInstallState();
+  const { theme, uiStyle, fontStyle, fontWeight, fontSize, highContrast, applyAppearance } = useTheme();
+  const { background, setBackground } = useBackground();
+  const [steps, setSteps] = useState('');
+  const [before, setBefore] = useState(null); // what a reset replaced, for Undo
+
+  const appearance = { theme, uiStyle, fontStyle, fontWeight, fontSize, highContrast };
+  const same = (a, b) => Object.keys(b).every((k) => String(a[k]) === String(b[k]));
+  const isDefault = same(appearance, defaultAppearance()) && same(background, BACKGROUND_DEFAULTS);
+
+  const reset = () => {
+    setSteps('');
+    setBefore({ appearance, background });
+    applyAppearance(defaultAppearance());
+    setBackground(BACKGROUND_DEFAULTS);
+  };
+  const undo = () => {
+    applyAppearance(before.appearance);
+    setBackground(before.background);
+    setBefore(null);
+  };
+  const canUndo = before && isDefault;
+
+  return (
+    <div className="shrink-0 border-t-2 border-line/15 pt-2.5">
+      {steps && install === 'manual' && <p role="status" className="mb-2 px-1 text-[12px] font-bold">{steps}</p>}
+      <div className="flex h-8 items-center gap-3">
+        {install !== 'installed' && (
+          <button type="button" onClick={() => (install === 'ready' ? promptInstall() : setSteps(steps ? '' : installSteps(navigator)))}
+            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border-2 border-line bg-amber px-2.5 text-[11.5px] font-bold text-[#120d2b]">
+            <Download size={13} /> Install app
+          </button>
+        )}
+        <p role="status" className="min-w-0 flex-1 truncate text-[11px] text-ink-3">
+          {canUndo ? <>Settings reset. <button type="button" onClick={undo} className={RESET}>Undo</button></> : install !== 'installed' && 'Works offline'}
         </p>
-        <button type="button" onClick={() => (state === 'ready' ? promptInstall() : setSteps(installSteps(navigator)))}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-line bg-amber px-3 py-2 text-[12px] font-bold text-[#120d2b] shadow-[2px_2px_0_var(--shadow-ink)]">
-          <Download size={15} /> Install app
+        <span className="h-5 w-0.5 shrink-0 bg-[color:var(--line)] opacity-20" aria-hidden="true" />
+        <button type="button" onClick={reset} disabled={isDefault} aria-label="Reset all view settings" title="Reset all view settings"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border-2 border-line bg-[color:var(--surface-2)] hover:bg-[color:var(--surface-3)] disabled:opacity-40">
+          <Refresh size={14} />
         </button>
       </div>
-      <p role="status" className={steps && state !== 'ready' ? 'mt-2 rounded-xl bg-[color:var(--surface-2)] px-3 py-2 text-[12px] font-bold' : 'sr-only'}>{state === 'ready' ? '' : steps}</p>
     </div>
   );
 }
@@ -374,7 +418,7 @@ export default function ViewSettings({ menu, tab, onTab, forFullScreen }) {
               </button>
             </div>
           </div>
-          {forFullScreen && <InstallApp forFullScreen />}
+          {forFullScreen && <FullScreenHint />}
           {/* Only this part scrolls. The key starts each tab at its top. Shorter tabs
               stretch to fill it, so the window looks full on every tab. */}
           <div key={tab} role="tabpanel" id="vs-panel" aria-labelledby={`vs-tab-${tab}`} className="scroll-slim -mx-3.5 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3.5 py-3">
@@ -383,7 +427,7 @@ export default function ViewSettings({ menu, tab, onTab, forFullScreen }) {
             {tab === 'text' && <TextTab />}
             {tab === 'background' && <><ShapeSettings /><PatternSettings /><RippleSettings /></>}
           </div>
-          {!forFullScreen && <InstallApp />}
+          <MenuFooter />
         </div>
       )}
     </div>
