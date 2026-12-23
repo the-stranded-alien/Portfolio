@@ -60,6 +60,13 @@ import {
   Copy as IpCopy,
   Command as IpCommand,
   Printer as IpPrinter,
+  Platte as IpPalette,
+  ListCheckbox as IpChecklist,
+  Timer as IpTimer,
+  SafeRetrieval as IpVault,
+  Notebook as IpNotebook,
+  School as IpSchool,
+  Connection as IpConnection,
 } from '@icon-park/react';
 
 const wrap = (Cmp, defaults = {}) => {
@@ -137,6 +144,13 @@ export const Printer = wrap(IpPrinter);
 export const Pen = wrap(IpPen);
 export const Team = wrap(IpTeam);
 export const Plug = wrap(IpPlug);
+export const Palette = wrap(IpPalette);
+export const Checklist = wrap(IpChecklist);
+export const Timer = wrap(IpTimer);
+export const Vault = wrap(IpVault);
+export const Notebook = wrap(IpNotebook);
+export const School = wrap(IpSchool);
+export const Connection = wrap(IpConnection);
 
 // Brand marks IconPark doesn't carry (logos, not a second icon set).
 export const LinkedIn = ({ size = 20, className = '' }) => (

@@ -68,11 +68,10 @@
       "title": "Promptuary",
       "text": "One home for AI skills, knowledge and dev tools, all running in your browser. Private by default, free, and no account needed.",
       "tags": [
-        "Markdown · live",
-        "Draw · live",
-        "AI Vault · soon",
-        "Lessons · soon",
-        "Newsletter · soon"
+        "Apps & tools",
+        "Blog & newsletter",
+        "3 free courses",
+        "No account"
       ],
       "why": "Most everyday tools now want an account, a subscription and a copy of your data. I wanted the opposite: fast, private tools that run entirely in the browser and get out of the way. Promptuary is where I build them in the open, together with the AI skills, lessons and notes I wish I had when I started. It is also my playground for ideas like on-device AI before they reach my day job.",
       "cta": "Try promptuary.in",
@@ -3258,8 +3257,127 @@
       ]
     }
   ],
+  "promptuaryApps": [
+    {
+      "name": "Markdown",
+      "desc": "Write, read and present Markdown",
+      "url": "https://markdown.promptuary.in",
+      "icon": "Pen",
+      "color": "violet",
+      "category": "Apps"
+    },
+    {
+      "name": "Draw",
+      "desc": "Diagrams, sketches and whiteboards",
+      "url": "https://draw.promptuary.in",
+      "icon": "Palette",
+      "color": "magenta",
+      "category": "Apps"
+    },
+    {
+      "name": "Todos",
+      "desc": "Plan your day and get it done",
+      "url": "https://todos.promptuary.in",
+      "icon": "Checklist",
+      "color": "teal",
+      "category": "Apps"
+    },
+    {
+      "name": "Tasks",
+      "desc": "A focus timer with a task list",
+      "url": "https://tasks.promptuary.in",
+      "icon": "Timer",
+      "color": "coral",
+      "category": "Apps"
+    },
+    {
+      "name": "PDF",
+      "desc": "Merge, compress, sign and lock files",
+      "url": "https://pdf.promptuary.in",
+      "icon": "Pdf",
+      "color": "teal",
+      "category": "Tools"
+    },
+    {
+      "name": "Dev",
+      "desc": "JSON, tokens, regex and more",
+      "url": "https://dev.promptuary.in",
+      "icon": "Terminal",
+      "color": "teal",
+      "category": "Tools"
+    },
+    {
+      "name": "AI Vault",
+      "desc": "Prompts, skills and commands to reuse",
+      "url": "https://vault.promptuary.in",
+      "icon": "Vault",
+      "color": "violet",
+      "category": "Tools"
+    },
+    {
+      "name": "Notes",
+      "desc": "Quick notes that stay on your device",
+      "url": "https://notes.promptuary.in",
+      "icon": "Notebook",
+      "color": "amber",
+      "category": "Tools"
+    },
+    {
+      "name": "Blog",
+      "desc": "Technical deep dives with sources",
+      "url": "https://blogs.promptuary.in",
+      "icon": "Book",
+      "color": "amber",
+      "category": "Reading"
+    },
+    {
+      "name": "Newsletter",
+      "desc": "Engineering and AI reading, every day",
+      "url": "https://news.promptuary.in",
+      "icon": "Mail",
+      "color": "amber",
+      "category": "Reading"
+    },
+    {
+      "name": "AI",
+      "desc": "A free course, from Python to agents",
+      "url": "https://ai.promptuary.in",
+      "icon": "Brain",
+      "color": "violet",
+      "category": "Courses"
+    },
+    {
+      "name": "Learn",
+      "desc": "A free course on software engineering",
+      "url": "https://learn.promptuary.in",
+      "icon": "School",
+      "color": "amber",
+      "category": "Courses"
+    },
+    {
+      "name": "AI Frameworks",
+      "desc": "Agents with four Python frameworks",
+      "url": "https://ai-frameworks.promptuary.in",
+      "icon": "Connection",
+      "color": "amber",
+      "category": "Courses"
+    }
+  ],
+  "blogs": {
+    "title": "Blogs",
+    "description": "Technical deep dives with sources.",
+    "cta": "Read blogs",
+    "link": "https://blogs.promptuary.in/",
+    "rss": "https://blogs.promptuary.in/rss.xml"
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "description": "Engineering and AI reading, every day.",
+    "cta": "Read newsletter",
+    "link": "https://news.promptuary.in/",
+    "rss": "https://news.promptuary.in/rss.xml"
+  },
   "papers": [],
-  "blogs": [],
   "resume": {
     "pdfUrl": "/Resume.pdf",
     "lastUpdated": "2026-12-20",

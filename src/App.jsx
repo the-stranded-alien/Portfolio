@@ -172,7 +172,7 @@ function Shell() {
       <Cursor />
       <Backdrop />
       <div className="relative flex min-h-screen flex-col">
-        <Navbar personalData={data.personal} />
+        <Navbar personalData={data.personal} promptuaryApps={data.promptuaryApps} />
         <main id="main" className="relative z-10 flex-1" key={shown.pathname}>
           <Suspense fallback={<div className="min-h-screen" />}>
           <Routes location={shown}>

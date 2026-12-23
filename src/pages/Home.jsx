@@ -7,6 +7,7 @@ import { SECTIONS } from '../lib/sections';
 import Magnet from '../components/vendor/reactbits/Magnet';
 import SpotlightCard from '../components/vendor/reactbits/SpotlightCard';
 import Marquee from '../components/Marquee';
+import { PromptuaryAppsModal } from '../components/PromptuaryApps';
 import { getAssetPath } from '../utils/paths';
 
 const TopmateBooking = lazy(() => import('../components/TopmateBooking'));
@@ -128,10 +129,11 @@ function EmailChooser({ email, subject, label, className }) {
 
 // Teaching, Topmate sessions and Promptuary, in one row under the hero buttons.
 // They flip up after the intro, their icons idle-bob, and each card tilts toward the pointer with a shine sweep.
-function HomeCards({ cards, email, introDone }) {
+function HomeCards({ cards, email, introDone, promptuaryApps }) {
   const root = useRef(null);
   const reduce = prefersReduced();
   const [flipped, setFlipped] = useState({});
+  const [showPromptuary, setShowPromptuary] = useState(false);
 
   // Turn a card over to show the story behind it
   const flip = (id) => {
@@ -237,6 +239,16 @@ function HomeCards({ cards, email, introDone }) {
             {text}
           </span>
         );
+        const isPromptuary = c.id === 'promptuary' && promptuaryApps?.length > 0;
+        const knowMoreBtn = isPromptuary && (
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setShowPromptuary(true); }}
+            className="inline-flex items-center gap-1.5 rounded-xl border-[2.5px] border-line bg-white px-3.5 py-2.5 text-sm font-extrabold text-[#120d2b] shadow-[3px_3px_0_var(--shadow-ink)] transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            Know more
+          </button>
+        );
         return (
           <div
             key={c.id}
@@ -285,9 +297,16 @@ function HomeCards({ cards, email, introDone }) {
                     ))}
                   </ul>
                 )}
-                <div className="relative mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
-                  {cta}
-                  {c.why && <span className="mono inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.1em] opacity-80">Why I do this <Refresh size={13} /></span>}
+                <div className="relative mt-auto pt-6">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {cta}
+                    {knowMoreBtn}
+                  </div>
+                  {c.why && (
+                    <span className="mono mt-3 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.1em] opacity-80">
+                      Why I do this <Refresh size={13} />
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -306,12 +325,15 @@ function HomeCards({ cards, email, introDone }) {
                     {badge('Why I do this')}
                   </div>
                   <p className="relative mt-5 text-[15px] font-medium leading-relaxed text-ink-1">{c.why}</p>
-                  <div className="relative mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
-                    {cta}
+                  <div className="relative mt-auto pt-6">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {cta}
+                      {knowMoreBtn}
+                    </div>
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); flip(c.id); }}
-                      className="mono inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-2"
+                      className="mono mt-3 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-2"
                     >
                       <Refresh size={13} /> Flip back
                     </button>
@@ -322,6 +344,12 @@ function HomeCards({ cards, email, introDone }) {
           </div>
         );
       })}
+      {showPromptuary && promptuaryApps?.length > 0 && (
+        <PromptuaryAppsModal
+          apps={promptuaryApps}
+          onClose={() => setShowPromptuary(false)}
+        />
+      )}
     </div>
   );
 }
@@ -413,7 +441,7 @@ export default function Home({ data }) {
           </div>
         </div>
         <div className="lg:col-span-2">
-          <HomeCards cards={data.homeCards} email={personal.email} introDone={introDone} />
+          <HomeCards cards={data.homeCards} email={personal.email} introDone={introDone} promptuaryApps={data.promptuaryApps} />
         </div>
       </section>
 

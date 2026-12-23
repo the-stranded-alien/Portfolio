@@ -6,6 +6,7 @@ import { useTour } from '../contexts/TourContext';
 import { SECTIONS } from '../lib/sections';
 import { prefersReduced } from '../lib/motion';
 import { getAssetPath } from '../utils/paths';
+import { PromptuaryAppsPopover, usePromptuaryHover } from './PromptuaryApps';
 import { Close, ExitFullScreen, FullScreen, Menu, Moon, Search, Sun, SunDim } from './icons';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -26,7 +27,7 @@ function ThemeSwitch() {
   );
 }
 
-export default function Navbar({ personalData }) {
+export default function Navbar({ personalData, promptuaryApps }) {
   const location = useLocation();
   const { visited } = useTour();
   const [open, setOpen] = useState(false);
@@ -36,6 +37,7 @@ export default function Navbar({ personalData }) {
   const links = useRef(null);
   const pill = useRef(null);
   const sheet = useRef(null);
+  const promptuaryMenu = usePromptuaryHover();
 
   // Entrance
   useEffect(() => {
@@ -152,9 +154,28 @@ export default function Navbar({ personalData }) {
             >
               <Search size={17} />
             </button>
-            <a href="https://promptuary.in/" target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label="Open Promptuary" title="Promptuary">
-              <img src={getAssetPath('/img/promptuary-logo.png')} alt="" width="22" height="22" className="h-[22px] w-[22px] rounded-md object-contain" />
-            </a>
+            <div ref={promptuaryMenu.anchorRef} {...promptuaryMenu.triggerProps} className="relative">
+              <a
+                href="https://promptuary.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="icon-btn"
+                aria-label="Open Promptuary"
+                aria-expanded={promptuaryMenu.open}
+              >
+                <img src={getAssetPath('/img/promptuary-logo.png')} alt="" width="22" height="22" className="h-[22px] w-[22px] rounded-md object-contain" />
+              </a>
+              <PromptuaryAppsPopover
+                open={promptuaryMenu.open}
+                anchorRef={promptuaryMenu.anchorRef}
+                panelRef={promptuaryMenu.panelRef}
+                panelProps={promptuaryMenu.panelProps}
+                apps={promptuaryApps}
+                align="right"
+                prefer="bottom"
+                onClose={promptuaryMenu.hide}
+              />
+            </div>
             <ThemeSwitch />
             <button onClick={toggleFull} className="icon-btn hidden sm:inline-grid" aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen' : 'Full screen'}>
               {full ? <ExitFullScreen size={17} /> : <FullScreen size={17} />}
