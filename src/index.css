@@ -187,7 +187,7 @@
 }
 
 /* Night: one violet family, from deep grape to pale lilac, with orchid and
-   periwinkle at its two edges. The default on dark systems. */
+   periwinkle at its two edges. */
 :root[data-theme='dark'] {
   --violet: #8447f5;
   --magenta: #a832d6;

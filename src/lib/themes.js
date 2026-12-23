@@ -23,17 +23,18 @@ const RETIRED = { dim: 'ink' };
 export const resolveTheme = (saved, prefersDark = false) => {
   const id = RETIRED[saved] || saved;
   if (THEMES.some((t) => t.id === id)) return id;
-  return prefersDark ? 'dark' : 'light';
+  return prefersDark ? 'monokai' : 'light';
 };
 
 // Which theme to open with. `auto` means it follows the system setting (Daylight
-// or Night) until the visitor picks one. Older visits saved a theme without
-// saying which it was: one that matches the system counts as never picked.
+// or Monokai) until the visitor picks one. Older visits saved a theme without
+// saying which it was: the default of that time (Daylight or Night, matching the
+// system) counts as never picked. index.html repeats this before first paint.
 export const startingTheme = ({ saved, auto, prefersDark }) => {
   const system = resolveTheme(null, prefersDark);
   if (!saved || auto === '1') return { theme: system, auto: true };
-  const theme = resolveTheme(saved, prefersDark);
-  return { theme, auto: auto !== '0' && theme === system };
+  if (auto !== '0' && saved === (prefersDark ? 'dark' : 'light')) return { theme: system, auto: true };
+  return { theme: resolveTheme(saved, prefersDark), auto: false };
 };
 
 // Colour used for a theme's icon on its own background

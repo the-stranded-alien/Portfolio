@@ -54,7 +54,7 @@ describe('resolveTheme', () => {
   it('keeps valid themes, moves retired ones and falls back to the system setting', () => {
     expect(resolveTheme('aurora')).toBe('aurora');
     expect(resolveTheme('dim', true)).toBe('ink');
-    expect(resolveTheme(null, true)).toBe('dark');
+    expect(resolveTheme(null, true)).toBe('monokai');
     expect(resolveTheme('nope')).toBe('light');
   });
 });
@@ -63,20 +63,21 @@ describe('startingTheme', () => {
   const start = (saved, auto, prefersDark) => startingTheme({ saved, auto, prefersDark });
   it('follows the system until a theme is picked', () => {
     expect(start(null, null, false)).toEqual({ theme: 'light', auto: true });
-    expect(start(null, null, true)).toEqual({ theme: 'dark', auto: true });
-    expect(start('light', '1', true)).toEqual({ theme: 'dark', auto: true });
+    expect(start(null, null, true)).toEqual({ theme: 'monokai', auto: true });
+    expect(start('light', '1', true)).toEqual({ theme: 'monokai', auto: true });
   });
   it('keeps a picked theme, even one that matches the system', () => {
     expect(start('light', '0', false)).toEqual({ theme: 'light', auto: false });
     expect(start('light', '0', true)).toEqual({ theme: 'light', auto: false });
+    expect(start('dark', '0', true)).toEqual({ theme: 'dark', auto: false });
   });
   it('reads visits from before this was recorded', () => {
-    expect(start('dark', null, true)).toEqual({ theme: 'dark', auto: true });
+    expect(start('dark', null, true)).toEqual({ theme: 'monokai', auto: true });
     expect(start('neon', null, true)).toEqual({ theme: 'neon', auto: false });
   });
   it('matches the colours index.html paints before the app loads', () => {
     const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-    const [light, dark] = ['light', 'dark'].map((id) => THEMES.find((t) => t.id === id));
+    const [light, dark] = ['light', 'monokai'].map((id) => THEMES.find((t) => t.id === id));
     expect(html).toContain(`'${dark.bg}' : '${light.bg}'`);
     expect(html).toContain(dark.colors.map((c) => `'${c}'`).join(', '));
   });
