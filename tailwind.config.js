@@ -25,12 +25,12 @@ export default {
         teal: { DEFAULT: 'var(--teal)', ink: 'var(--teal-ink)' },
         cyan: { DEFAULT: 'var(--cyan)' },
       },
+      // Shift with the text weight setting (0 at Regular)
+      fontWeight: Object.fromEntries(
+        Object.entries({ light: 300, normal: 400, medium: 500, semibold: 600, bold: 700, extrabold: 800 })
+          .map(([name, weight]) => [name, `calc(${weight} + var(--type-shift, 0))`]),
+      ),
       borderRadius: { card: 'var(--radius-lg)' },
     },
   },
-  plugins: [
-    function ({ addVariant }) {
-      addVariant('dim', '.dim &');
-    },
-  ],
 };

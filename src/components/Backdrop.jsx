@@ -153,7 +153,7 @@ export default function Backdrop() {
           <div
             key={i}
             data-blob
-            className={`absolute rounded-full opacity-60 dark:opacity-45 dim:opacity-30 ${lite ? 'blur-[48px]' : 'blur-[80px]'}`}
+            className={`absolute rounded-full opacity-60 dark:opacity-45 ${lite ? 'blur-[48px]' : 'blur-[80px]'}`}
             style={{ background: b.color, width: `${lite ? b.size * 1.6 : b.size}vw`, height: `${lite ? b.size * 1.6 : b.size}vw`, left: `${b.x}%`, top: `${b.y}%` }}
           />
         ))}
@@ -173,7 +173,7 @@ export default function Backdrop() {
             key={i}
             data-shape
             data-depth={sh.d}
-            className={`absolute ${lite ? 'opacity-40 dark:opacity-35' : 'opacity-70 dark:opacity-55'} dim:opacity-35`}
+            className={`absolute ${lite ? 'opacity-40 dark:opacity-35' : 'opacity-70 dark:opacity-55'}`}
             style={{ left: `${sh.x}%`, top: `${sh.y}%`, width: lite ? sh.s * 0.6 : sh.s, height: lite ? sh.s * 0.6 : sh.s }}
           >
             <div className="flex h-full w-full items-center justify-center">

@@ -6,14 +6,14 @@ import { prefersReduced } from '../lib/motion';
 import { rankResults } from '../lib/search';
 import { SECTIONS } from '../lib/sections';
 import { useTheme } from '../contexts/ThemeContext';
+import { THEMES as COLOR_THEMES, themeIconColor } from '../lib/themes';
 import { useTour } from '../contexts/TourContext';
 import {
-  ArrowRight, Book, Calendar, Certificate, Code, Copy, Cube, Download, Github, Home, LinkedIn, Moon, Refresh, Search, Sparkles, Sun, SunDim,
+  ArrowRight, Book, Calendar, Certificate, Code, Copy, Cube, Download, Github, Home, LinkedIn, Refresh, Search, Sparkles, THEME_ICONS,
 } from './icons';
 
 const TOPMATE = 'https://topmate.io/sahil_gupta_1611/';
 const PROMPTUARY = 'https://promptuary.in/';
-
 function buildItems(data, { setTheme, resetTour, email }) {
   const items = [];
   SECTIONS.forEach((s) => items.push({
@@ -28,9 +28,10 @@ function buildItems(data, { setTheme, resetTour, email }) {
     { group: 'Actions', id: 'a-gh', label: 'GitHub', sub: 'Open profile', href: data.personal.social.github, Icon: Github, color: '#6a1bff' },
     { group: 'Actions', id: 'a-pr', label: 'Promptuary', sub: 'What I am building', href: PROMPTUARY, Icon: Sparkles, color: '#ff4d4f' },
     { group: 'Actions', id: 'a-tour', label: 'Restart tour', sub: 'Reset explored sections', run: () => resetTour(), note: 'Tour reset', Icon: Refresh, color: '#00c49a', keep: true },
-    { group: 'Actions', id: 't-light', label: 'Theme: Light', sub: 'Switch colours', run: () => setTheme('light'), Icon: Sun, color: '#ffb000', keep: true },
-    { group: 'Actions', id: 't-dim', label: 'Theme: Paper', sub: 'Switch colours', run: () => setTheme('dim'), Icon: SunDim, color: '#ffb000', keep: true },
-    { group: 'Actions', id: 't-dark', label: 'Theme: Dark', sub: 'Switch colours', run: () => setTheme('dark'), Icon: Moon, color: '#6a1bff', keep: true },
+    ...COLOR_THEMES.map((t) => ({
+      group: 'Actions', id: `t-${t.id}`, label: `Theme: ${t.label}`, sub: t.dark ? 'Dark theme' : 'Light theme',
+      run: () => setTheme(t.id), Icon: THEME_ICONS[t.id], color: t.bg, iconColor: themeIconColor(t), keep: true,
+    })),
   );
   (data.projects || []).forEach((p) => items.push({
     group: 'Projects', id: `pr${p.id}`, label: p.name, sub: p.technologies?.slice(0, 3).join(' · '),
@@ -182,7 +183,7 @@ export default function CommandPalette({ data, initial, onReady, onClose }) {
                   onClick={() => choose(item)}
                   className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2 ${on ? 'border-line bg-amber text-[#120d2b]' : 'border-transparent'}`}
                 >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-line text-[#120d2b]" style={{ background: item.color }}>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-line text-[#120d2b]" style={{ background: item.color, color: item.iconColor }}>
                     <item.Icon size={16} className={['#6a1bff', '#ff2d95', '#ff4d4f'].includes(item.color) ? 'text-white' : ''} />
                   </span>
                   <span className="min-w-0 flex-1">

@@ -400,7 +400,7 @@ export default function Home({ data }) {
           </div>
           <h1 className="display text-[17vw] uppercase leading-[0.85] sm:text-[6.5rem] lg:text-[7rem] xl:text-[8rem]">
             <span ref={first} className="block" style={{ opacity: introDone ? undefined : 0 }}>{lineA}</span>
-            <span ref={last} className="block text-magenta" style={{ opacity: introDone ? undefined : 0 }}>{lineB}</span>
+            <span ref={last} className="block text-magenta dark:text-accent-ink" style={{ opacity: introDone ? undefined : 0 }}>{lineB}</span>
           </h1>
           <div data-hero className="mt-5 space-y-1 text-lg font-bold leading-snug tracking-tight sm:mt-6 sm:text-2xl">
             {(personal.titleLines || [personal.title]).map((t, i) => (

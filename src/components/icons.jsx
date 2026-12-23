@@ -30,6 +30,7 @@ import {
   Lightning as IpBolt,
   LinkCloud as IpCloud,
   LinkOne as IpLink,
+  Leaf as IpLeaf,
   ListView as IpList,
   LocalPin as IpPin,
   Magic as IpSparkles,
@@ -42,6 +43,7 @@ import {
   Robot as IpRobot,
   Rocket as IpRocket,
   Server as IpServer,
+  SettingConfig as IpSliders,
   SettingTwo as IpSettings,
   Star as IpStar,
   SunOne as IpSun,
@@ -67,6 +69,15 @@ import {
   Notebook as IpNotebook,
   School as IpSchool,
   Connection as IpConnection,
+  CodeBrackets as IpCodeBrackets,
+  Contrast as IpContrast,
+  Moon as IpCrescent,
+  Pencil as IpPencil,
+  Snowflake as IpSnowflake,
+  Sunrise as IpSunrise,
+  Tea as IpTea,
+  Sailboat as IpSailboat,
+  WritingFluently as IpInkPen,
 } from '@icon-park/react';
 
 const wrap = (Cmp, defaults = {}) => {
@@ -117,6 +128,7 @@ export const ChevronDown = wrap(IpDown);
 export const Bolt = wrap(IpBolt);
 export const Cloud = wrap(IpCloud);
 export const Link = wrap(IpLink);
+export const Leaf = wrap(IpLeaf);
 export const List = wrap(IpList);
 export const Pin = wrap(IpPin);
 export const Sparkles = wrap(IpSparkles);
@@ -128,6 +140,7 @@ export const Robot = wrap(IpRobot);
 export const Rocket = wrap(IpRocket);
 export const Server = wrap(IpServer);
 export const Settings = wrap(IpSettings);
+export const Sliders = wrap(IpSliders);
 export const Star = wrap(IpStar);
 export const Sun = wrap(IpSun);
 export const SunDim = wrap(IpSunDim);
@@ -151,6 +164,22 @@ export const Vault = wrap(IpVault);
 export const Notebook = wrap(IpNotebook);
 export const School = wrap(IpSchool);
 export const Connection = wrap(IpConnection);
+
+// One icon per theme id (src/lib/themes.js)
+export const THEME_ICONS = {
+  light: Sun,
+  ink: wrap(IpInkPen),
+  graphite: wrap(IpPencil),
+  ocean: wrap(IpSailboat),
+  forest: Leaf,
+  sunset: wrap(IpSunrise),
+  dark: wrap(IpCrescent),
+  aurora: wrap(IpSnowflake),
+  neon: Bolt,
+  monokai: wrap(IpCodeBrackets),
+  espresso: wrap(IpTea),
+  'pitch-black': wrap(IpContrast),
+};
 
 // Brand marks IconPark doesn't carry (logos, not a second icon set).
 export const LinkedIn = ({ size = 20, className = '' }) => (

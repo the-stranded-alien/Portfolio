@@ -24,7 +24,10 @@
         try {
           var t = localStorage.getItem('theme');
           if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          if (t === 'dark' || t === 'dim') document.documentElement.classList.add(t);
+          if (t === 'dark') document.documentElement.classList.add(t);
+          (JSON.parse(localStorage.getItem('theme-splash')) || []).forEach(function (c, i) {
+            document.documentElement.style.setProperty('--splash-' + (i + 1), c);
+          });
         } catch (e) {}
       })();
     </script>
@@ -47,7 +50,7 @@
   </head>
   <body>
     <div id="splash" aria-hidden="true">
-      <i style="background:#6a1bff"></i><i style="background:#ff2d95"></i><i style="background:#ffb000"></i><i style="background:#00c49a"></i>
+      <i style="background:var(--splash-1,#6a1bff)"></i><i style="background:var(--splash-2,#ff2d95)"></i><i style="background:var(--splash-3,#ffb000)"></i><i style="background:var(--splash-4,#00c49a)"></i>
       <div><b></b><p><span>BOOTING PORTFOLIO</span><span>000%</span></p></div>
     </div>
     <div id="root"></div>

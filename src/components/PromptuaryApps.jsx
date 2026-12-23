@@ -49,71 +49,6 @@ function groupApps(apps = []) {
   return known;
 }
 
-export function usePromptuaryHover({ disabled = false } = {}) {
-  const [open, setOpen] = useState(false);
-  const anchorRef = useRef(null);
-  const panelRef = useRef(null);
-  const closeTimer = useRef(null);
-
-  const cancelClose = useCallback(() => {
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-    }
-  }, []);
-
-  const show = useCallback(() => {
-    if (disabled) return;
-    cancelClose();
-    setOpen(true);
-  }, [cancelClose, disabled]);
-
-  const hideSoon = useCallback(() => {
-    cancelClose();
-    closeTimer.current = setTimeout(() => setOpen(false), 180);
-  }, [cancelClose]);
-
-  const hide = useCallback(() => {
-    cancelClose();
-    setOpen(false);
-  }, [cancelClose]);
-
-  useEffect(() => {
-    if (disabled) hide();
-  }, [disabled, hide]);
-
-  useEffect(() => cancelClose, [cancelClose]);
-
-  const onPointerEnter = useCallback((e) => {
-    if (e.pointerType === 'touch') return;
-    show();
-  }, [show]);
-
-  const onPointerLeave = useCallback((e) => {
-    if (e.pointerType === 'touch') return;
-    hideSoon();
-  }, [hideSoon]);
-
-  const onFocus = useCallback((e) => {
-    if (e.target.matches?.(':focus-visible')) show();
-  }, [show]);
-
-  const onBlur = useCallback((e) => {
-    const next = e.relatedTarget;
-    if (anchorRef.current?.contains(next) || panelRef.current?.contains(next)) return;
-    hide();
-  }, [hide]);
-
-  return {
-    open,
-    anchorRef,
-    panelRef,
-    hide,
-    triggerProps: { onPointerEnter, onPointerLeave, onFocus, onBlur },
-    panelProps: { onPointerEnter, onPointerLeave, onBlur },
-  };
-}
-
 function CompactAppRow({ app }) {
   const Icon = APP_ICONS[app.icon] || Sparkles;
   const badge = BADGE_COLORS[app.color] || BADGE_COLORS.violet;
@@ -142,13 +77,13 @@ export function PromptuaryAppsPopover({
   open,
   anchorRef,
   panelRef,
-  panelProps,
   apps = [],
   align = 'right',
   prefer = 'bottom',
   onClose,
 }) {
   const [pos, setPos] = useState(null);
+  const closeRef = useRef(null);
   const groups = useMemo(() => groupApps(apps), [apps]);
 
   const measure = useCallback(() => {
@@ -187,24 +122,25 @@ export function PromptuaryAppsPopover({
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(measure);
     };
-    const onKey = (e) => { if (e.key === 'Escape') onClose?.(); };
     window.addEventListener('scroll', onMove, { passive: true });
     window.addEventListener('resize', onMove, { passive: true });
-    window.addEventListener('keydown', onKey);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onMove);
       window.removeEventListener('resize', onMove);
-      window.removeEventListener('keydown', onKey);
     };
-  }, [open, measure, onClose]);
+  }, [open, measure]);
+
+  // The panel is portaled to the end of <body>, so move focus into it
+  useEffect(() => {
+    if (open) closeRef.current?.focus({ preventScroll: true });
+  }, [open]);
 
   if (!open || !apps.length || typeof document === 'undefined') return null;
 
   return createPortal(
     <div
       ref={panelRef}
-      {...panelProps}
       role="region"
       aria-label="Promptuary apps, tools and courses"
       style={pos ? {
@@ -216,7 +152,7 @@ export function PromptuaryAppsPopover({
       } : { opacity: 0, pointerEvents: 'none' }}
       className="scroll-slim fixed z-[70] overflow-y-auto rounded-2xl border-[2.5px] border-line bg-[color:var(--surface)] p-3.5 text-ink-1 shadow-[7px_7px_0_var(--shadow-ink)]"
     >
-      <div className="mb-3 flex items-center justify-between gap-3 border-b-2 border-line/15 px-1 pb-2.5">
+      <div className="sticky -top-3.5 z-10 -mt-3.5 mb-3 flex items-center justify-between gap-3 border-b-2 border-line/15 bg-[color:var(--surface)] px-1 pb-2.5 pt-3.5">
         <div className="flex items-center gap-2.5">
           <img
             src={getAssetPath('/img/promptuary-logo.png')}
@@ -232,14 +168,25 @@ export function PromptuaryAppsPopover({
             </p>
           </div>
         </div>
-        <a
-          href="https://promptuary.in/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-lg border-2 border-line bg-violet px-2.5 py-1 text-[11.5px] font-extrabold text-white shadow-[2px_2px_0_var(--shadow-ink)] transition-transform hover:-translate-y-0.5"
-        >
-          Visit site <ArrowRight size={12} />
-        </a>
+        <div className="flex shrink-0 items-center gap-2">
+          <a
+            href="https://promptuary.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-lg border-2 border-line bg-violet px-2.5 py-1 text-[11.5px] font-extrabold text-white shadow-[2px_2px_0_var(--shadow-ink)] transition-transform hover:-translate-y-0.5"
+          >
+            Visit site <ArrowRight size={12} />
+          </a>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            className="grid h-7 w-7 place-items-center rounded-lg border-2 border-line bg-[color:var(--surface-2)] shadow-[2px_2px_0_var(--shadow-ink)] transition-transform hover:-translate-y-0.5"
+            aria-label="Close Promptuary menu"
+          >
+            <Close size={14} />
+          </button>
+        </div>
       </div>
 
       <div className="space-y-3">
@@ -271,12 +218,16 @@ export function PromptuaryAppsModal({ apps = [], onClose }) {
   const backRef = useRef(null);
   const sheetRef = useRef(null);
   const closeRef = useRef(null);
+  const onCloseRef = useRef(onClose);
   const groups = useMemo(() => groupApps(apps), [apps]);
   const visibleGroups = useMemo(
     () => (filter === 'All' ? groups : groups.filter((g) => g.key === filter)),
     [filter, groups],
   );
 
+  useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
+
+  // Mount only: re-running this on a parent re-render would replay the entrance
   useEffect(() => {
     const prev = document.activeElement;
     closeRef.current?.focus();
@@ -285,14 +236,14 @@ export function PromptuaryAppsModal({ apps = [], onClose }) {
       animate(backRef.current, { opacity: [0, 1], duration: 220, ease: 'outQuad' });
       animate(sheetRef.current, { y: [32, 0], scale: [0.96, 1], opacity: [0, 1], duration: 380, ease: 'outBack(1.3)' });
     }
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    const onKey = (e) => { if (e.key === 'Escape') onCloseRef.current(); };
     window.addEventListener('keydown', onKey);
     return () => {
       document.documentElement.style.overflow = '';
       window.removeEventListener('keydown', onKey);
       prev?.focus?.();
     };
-  }, [onClose]);
+  }, []);
 
   if (typeof document === 'undefined') return null;
 

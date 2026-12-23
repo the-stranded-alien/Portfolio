@@ -1,17 +1,19 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ThemeProvider } from './contexts/ThemeContext';
+import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 import { TourProvider, useTour } from './contexts/TourContext';
 import Backdrop from './components/Backdrop';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Cursor from './components/Cursor';
+import Tooltip from './components/Tooltip';
 import ScrollProgress from './components/ScrollProgress';
 import Preloader from './components/Preloader';
 import Curtain from './components/Curtain';
 import ExploreTracker from './components/ExploreTracker';
 import NextSection from './components/NextSection';
 import ClickSpark from './components/vendor/reactbits/ClickSpark';
+import { THEMES } from './lib/themes';
 import { SECTIONS, sectionIndex, isSection, pageTitle } from './lib/sections';
 import { prefersReduced, useGlassPointer } from './lib/motion';
 import Home from './pages/Home';
@@ -89,6 +91,7 @@ function PaletteHost() {
 import data from './data/portfolio.json';
 
 function Shell() {
+  const { theme } = useTheme();
   const location = useLocation();
   const [shown, setShown] = useState(location);
   const curtain = useRef(null);
@@ -161,8 +164,10 @@ function Shell() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', s.desc);
   }, [shown.pathname, known, markVisited]);
 
+  // bg-bg: this root is an isolated layer, and without its own background the blur
+  // behind menus would let the sharp page show through
   return (
-    <ClickSpark sparkColor={['#6a1bff', '#ff2d95', '#ffb000', '#00c49a']} sparkCount={10} sparkRadius={34} sparkSize={12} shape="line" className="min-h-screen">
+    <ClickSpark sparkColor={THEMES.find((t) => t.id === theme).colors} sparkCount={10} sparkRadius={34} sparkSize={12} shape="line" className="min-h-screen bg-bg">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-amber focus:px-4 focus:py-2 focus:font-bold focus:text-[#120d2b]">
         Skip to content
       </a>
@@ -170,6 +175,7 @@ function Shell() {
       <Curtain ref={curtain} />
       <ScrollProgress />
       <Cursor />
+      <Tooltip />
       <Backdrop />
       <div className="relative flex min-h-screen flex-col">
         <Navbar personalData={data.personal} promptuaryApps={data.promptuaryApps} />

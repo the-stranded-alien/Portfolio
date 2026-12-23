@@ -3,7 +3,7 @@ import { createTimeline, stagger, utils } from 'animejs';
 
 // Route change wipe: five facet bars sweep up, the next section's number and
 // name punch in, then the bars leave through the top.
-const BARS = ['var(--violet)', 'var(--magenta)', 'var(--coral)', 'var(--amber)', 'var(--teal)'];
+const BARS = ['var(--curtain-1)', 'var(--curtain-2)', 'var(--curtain-3)', 'var(--curtain-4)', 'var(--curtain-5)'];
 
 const Curtain = forwardRef(function Curtain(_, ref) {
   const root = useRef(null);
@@ -34,11 +34,11 @@ const Curtain = forwardRef(function Curtain(_, ref) {
     <div ref={root} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[90] overflow-hidden" style={{ visibility: 'hidden' }}>
       <div className="absolute inset-0 flex">
         {BARS.map((c, i) => (
-          <div key={i} data-bar className="h-full flex-1 border-x-[1.5px] border-[#120d2b]" style={{ background: c, transform: 'translateY(100%)' }} />
+          <div key={i} data-bar className="h-full flex-1 border-x-[1.5px] border-line" style={{ background: c, transform: 'translateY(100%)' }} />
         ))}
       </div>
       <div data-title className="absolute inset-0 flex items-center justify-center opacity-0">
-        <div className="rounded-2xl border-[3px] border-[#120d2b] bg-white px-8 py-5 text-[#120d2b] shadow-[10px_10px_0_#120d2b]">
+        <div className="rounded-2xl border-[3px] border-line bg-surface px-8 py-5 text-ink-1 shadow-[10px_10px_0_var(--shadow-ink)]">
           <div className="mono text-sm font-bold tracking-[0.2em]">SECTION <span ref={num} /></div>
           <div ref={label} className="display text-5xl uppercase md:text-7xl" />
         </div>

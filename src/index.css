@@ -43,6 +43,13 @@
   --accent: var(--violet);
   --accent-ink: var(--violet-ink);
   --on-accent: #ffffff;
+  --deep: #120d2b;          /* footer: darkest tone of the theme */
+
+  --curtain-1: #6a1bff;
+  --curtain-2: #b026e8;
+  --curtain-3: #ff2d95;
+  --curtain-4: #ff6a4d;
+  --curtain-5: #ffb000;
 
   /* Glass */
   --glass-fill: rgba(255, 255, 255, 0.52);
@@ -64,43 +71,467 @@
   color-scheme: light;
 }
 
-.dark {
-  --bg: #0a0619;
-  --surface: #150f2e;
-  --surface-2: #1c1540;
-  --surface-3: #261d52;
-  --text-1: #f5f2ff;
-  --text-2: #d0c9f2;
-  --text-3: #aaa2d6;
-  --line: #efeaff;
-  --shadow-ink: #6a1bff;
-  --accent: #7b3bff;
-  --accent-ink: #b197ff;
-  --violet-ink: #b197ff;
-  --magenta-ink: #ff7ab9;
-  --coral-ink: #ff8a8c;
-  --amber-ink: #ffc23d;
-  --teal-ink: #3ee0b8;
-  --glass-fill: rgba(40, 28, 92, 0.42);
-  --glass-fill-2: rgba(20, 14, 48, 0.2);
-  --glass-edge: rgba(200, 185, 255, 0.35);
+/* ── Themes ───────────────────────────────────────────────────────────────
+   Daylight is the :root default above. Rules every palette follows:
+   violet + magenta carry white text; coral, amber, teal + cyan carry #120d2b;
+   the -ink tones are readable text on the theme's surfaces.
+   --curtain-1..5 is the page-change wipe, ordered as one smooth ramp.
+   Names, icons and picker swatches live in src/lib/themes.js. */
+
+/* Tidal: deep sea blue on shallow water, coral reef accents */
+:root[data-theme='ocean'] {
+  --violet: #0a5fb4;
+  --magenta: #c9305a;
+  --coral: #ff8a75;
+  --amber: #ffc857;
+  --teal: #12c2b5;
+  --cyan: #5ad1f0;
+  --violet-ink: #084c92;
+  --magenta-ink: #a82349;
+  --coral-ink: #a83a26;
+  --amber-ink: #7a5200;
+  --teal-ink: #04696a;
+  --bg: #cbedf2;
+  --surface: #f7feff;
+  --surface-2: #e6f8fa;
+  --surface-3: #bfe3ea;
+  --text-1: #06283d;
+  --text-2: #1d475f;
+  --text-3: #3a6076;
+  --line: #06283d;
+  --shadow-ink: #0b7fa6;
+  --accent-ink: #084c92;
+  --deep: #06283d;
+  --accent: var(--violet);
+  --curtain-1: #0a3a6b;
+  --curtain-2: #0a5fb4;
+  --curtain-3: #0e9cc4;
+  --curtain-4: #3fd0cb;
+  --curtain-5: #c4f3ea;
+  --glass-fill: color-mix(in srgb, var(--surface) 60%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 28%, transparent);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  color-scheme: light;
+}
+
+/* Canopy: leaf green and moss, with berries and marigold */
+:root[data-theme='forest'] {
+  --violet: #1a7340;
+  --magenta: #a63a5e;
+  --coral: #ef7a4a;
+  --amber: #f2b632;
+  --teal: #7cc25a;
+  --cyan: #9fd3c0;
+  --violet-ink: #145c33;
+  --magenta-ink: #8a2c4c;
+  --coral-ink: #a03f16;
+  --amber-ink: #6f5000;
+  --teal-ink: #2f6a1c;
+  --bg: #dbe8c9;
+  --surface: #fafdf3;
+  --surface-2: #eef5e1;
+  --surface-3: #cfdfb9;
+  --text-1: #14291a;
+  --text-2: #2f4a34;
+  --text-3: #48634a;
+  --line: #14291a;
+  --shadow-ink: #3f7d3a;
+  --accent-ink: #145c33;
+  --deep: #14291a;
+  --accent: var(--violet);
+  --curtain-1: #143f26;
+  --curtain-2: #1a7340;
+  --curtain-3: #55a04a;
+  --curtain-4: #a9cf5c;
+  --curtain-5: #f2b632;
+  --glass-fill: color-mix(in srgb, var(--surface) 60%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 28%, transparent);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  color-scheme: light;
+}
+
+/* Afterglow: crimson sun, purple dusk, peach sky */
+:root[data-theme='sunset'] {
+  --violet: #cf2f45;
+  --magenta: #8a2f8f;
+  --coral: #ff7a4a;
+  --amber: #ffb52e;
+  --teal: #f79ab8;
+  --cyan: #ffd98a;
+  --violet-ink: #ad2036;
+  --magenta-ink: #74247a;
+  --coral-ink: #a83c10;
+  --amber-ink: #7f4e00;
+  --teal-ink: #a02a5c;
+  --bg: #ffdcc4;
+  --surface: #fff8f0;
+  --surface-2: #ffeedd;
+  --surface-3: #ffd0b0;
+  --text-1: #3b1230;
+  --text-2: #5f2b4a;
+  --text-3: #7a4762;
+  --line: #3b1230;
+  --shadow-ink: #d9506a;
+  --accent-ink: #ad2036;
+  --deep: #3b1230;
+  --accent: var(--violet);
+  --curtain-1: #5a1e6e;
+  --curtain-2: #a02a7a;
+  --curtain-3: #dd3f5c;
+  --curtain-4: #ff7a3d;
+  --curtain-5: #ffb52e;
+  --glass-fill: color-mix(in srgb, var(--surface) 60%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 28%, transparent);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  color-scheme: light;
+}
+
+/* Violet Night: royal purple under a gold moon */
+:root[data-theme='dark'] {
+  --violet: #7c3aed;
+  --magenta: #b321c8;
+  --coral: #ff8fa3;
+  --amber: #ffd36e;
+  --teal: #8fb4ff;
+  --cyan: #c4a7ff;
+  --violet-ink: #bda2ff;
+  --magenta-ink: #f08cff;
+  --coral-ink: #ffa3b3;
+  --amber-ink: #ffd36e;
+  --teal-ink: #a5c3ff;
+  --bg: #0d0720;
+  --surface: #180f33;
+  --surface-2: #221646;
+  --surface-3: #2f1f5e;
+  --text-1: #f6f1ff;
+  --text-2: #d6c9f5;
+  --text-3: #b3a4e0;
+  --line: #e9ddff;
+  --shadow-ink: #7a3cff;
+  --accent-ink: #bda2ff;
+  --deep: #07030f;
+  --accent: var(--violet);
+  --curtain-1: #2a1266;
+  --curtain-2: #4c1fb0;
+  --curtain-3: #7c3aed;
+  --curtain-4: #b48cff;
+  --curtain-5: #ffd36e;
+  --glass-fill: color-mix(in srgb, var(--surface-2) 58%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 32%, transparent);
+  --glass-edge: color-mix(in srgb, var(--line) 34%, transparent);
   color-scheme: dark;
 }
 
-/* Dim: warm paper reading mode */
-.dim {
-  --bg: #f6eddc;
-  --surface: #fffaf0;
-  --surface-2: #fbf3e4;
-  --surface-3: #efe3cc;
-  --text-1: #24160b;
-  --text-2: #4a3420;
-  --text-3: #6b5034;
-  --line: #24160b;
-  --shadow-ink: #24160b;
-  --glass-fill: rgba(255, 249, 236, 0.55);
-  --glass-fill-2: rgba(255, 245, 225, 0.25);
-  --glass-edge: rgba(255, 255, 255, 0.8);
+/* Aurora: green light over an arctic night, violet at the edges */
+:root[data-theme='aurora'] {
+  --violet: #0b7f62;
+  --magenta: #8748d6;
+  --coral: #ff9ec7;
+  --amber: #c6ff8a;
+  --teal: #2ff0b0;
+  --cyan: #6ad7ff;
+  --violet-ink: #4df5bd;
+  --magenta-ink: #c9a8ff;
+  --coral-ink: #ffadd0;
+  --amber-ink: #c6ff8a;
+  --teal-ink: #2ff0b0;
+  --bg: #03161c;
+  --surface: #08242b;
+  --surface-2: #0d313a;
+  --surface-3: #14434d;
+  --text-1: #ecfff8;
+  --text-2: #bfe6da;
+  --text-3: #8dbdb1;
+  --line: #c9fff0;
+  --shadow-ink: #00b886;
+  --accent-ink: #4df5bd;
+  --deep: #010b0f;
+  --accent: var(--violet);
+  --curtain-1: #06404a;
+  --curtain-2: #0b8a73;
+  --curtain-3: #2ff0b0;
+  --curtain-4: #5aa9f0;
+  --curtain-5: #8748d6;
+  --glass-fill: color-mix(in srgb, var(--surface-2) 58%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 32%, transparent);
+  --glass-edge: color-mix(in srgb, var(--line) 34%, transparent);
+  color-scheme: dark;
+}
+
+/* Neon: hot pink and cyan signs on a midnight street */
+:root[data-theme='neon'] {
+  --violet: #dc0078;
+  --magenta: #6a35ff;
+  --coral: #ff7a90;
+  --amber: #f9f002;
+  --teal: #00f0ff;
+  --cyan: #39ff88;
+  --violet-ink: #ff73bd;
+  --magenta-ink: #ad92ff;
+  --coral-ink: #ff8aa0;
+  --amber-ink: #f9f002;
+  --teal-ink: #00f0ff;
+  --bg: #050510;
+  --surface: #0f0f24;
+  --surface-2: #181838;
+  --surface-3: #242452;
+  --text-1: #f7f7ff;
+  --text-2: #cfd0f5;
+  --text-3: #a3a4da;
+  --line: #00f0ff;
+  --shadow-ink: #dc0078;
+  --accent-ink: #00f0ff;
+  --deep: #020208;
+  --accent: var(--violet);
+  --curtain-1: #1b0a52;
+  --curtain-2: #6a35ff;
+  --curtain-3: #dc0078;
+  --curtain-4: #ff5cb0;
+  --curtain-5: #00f0ff;
+  --glass-fill: color-mix(in srgb, var(--surface-2) 58%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 32%, transparent);
+  --glass-edge: color-mix(in srgb, var(--line) 34%, transparent);
+  color-scheme: dark;
+}
+
+/* Monokai: the editor classic, olive slate with candy syntax */
+:root[data-theme='monokai'] {
+  --violet: #d61c62;
+  --magenta: #7a5cd6;
+  --coral: #fd971f;
+  --amber: #e6db74;
+  --teal: #a6e22e;
+  --cyan: #66d9ef;
+  --violet-ink: #ff78a6;
+  --magenta-ink: #c8a8ff;
+  --coral-ink: #ffb45f;
+  --amber-ink: #e6db74;
+  --teal-ink: #a6e22e;
+  --bg: #1d1e19;
+  --surface: #272822;
+  --surface-2: #31322a;
+  --surface-3: #414339;
+  --text-1: #f8f8f2;
+  --text-2: #d8d8ca;
+  --text-3: #b0af9f;
+  --line: #f8f8f2;
+  --shadow-ink: #a6e22e;
+  --accent-ink: #a6e22e;
+  --deep: #12130f;
+  --accent: var(--violet);
+  --curtain-1: #414339;
+  --curtain-2: #7a5cd6;
+  --curtain-3: #d61c62;
+  --curtain-4: #fd971f;
+  --curtain-5: #e6db74;
+  --glass-fill: color-mix(in srgb, var(--surface-2) 58%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 32%, transparent);
+  --glass-edge: color-mix(in srgb, var(--line) 34%, transparent);
+  color-scheme: dark;
+}
+
+/* Pitch Black: pure black and white with one red signal */
+:root[data-theme='pitch-black'] {
+  --violet: #d92d1c;
+  --magenta: #666666;
+  --coral: #ff7a66;
+  --amber: #ffffff;
+  --teal: #bdbdbd;
+  --cyan: #8f8f8f;
+  --violet-ink: #ff7a66;
+  --magenta-ink: #d0d0d0;
+  --coral-ink: #ff8d7c;
+  --amber-ink: #ffffff;
+  --teal-ink: #d6d6d6;
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-2: #141414;
+  --surface-3: #202020;
+  --text-1: #ffffff;
+  --text-2: #c9c9c9;
+  --text-3: #999999;
+  --line: #f2f2f2;
+  --shadow-ink: #d92d1c;
+  --accent-ink: #ff7a66;
+  --deep: #000000;
+  --accent: var(--violet);
+  --curtain-1: #1c1c1c;
+  --curtain-2: #4a4a4a;
+  --curtain-3: #9a9a9a;
+  --curtain-4: #f2f2f2;
+  --curtain-5: #d92d1c;
+  --glass-fill: color-mix(in srgb, var(--surface-2) 58%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 32%, transparent);
+  --glass-edge: color-mix(in srgb, var(--line) 34%, transparent);
+  color-scheme: dark;
+}
+
+/* Espresso: dark roast, caramel and milk foam */
+:root[data-theme='espresso'] {
+  --violet: #ad5218;
+  --magenta: #a8453c;
+  --coral: #f0906a;
+  --amber: #f3b75b;
+  --teal: #dcc59d;
+  --cyan: #a9c29a;
+  --violet-ink: #f0a868;
+  --magenta-ink: #f5a495;
+  --coral-ink: #f7a684;
+  --amber-ink: #f3b75b;
+  --teal-ink: #e0cba6;
+  --bg: #1f120b;
+  --surface: #2e1c12;
+  --surface-2: #3b2618;
+  --surface-3: #4d3322;
+  --text-1: #fff3e0;
+  --text-2: #e6cdb0;
+  --text-3: #c6a88a;
+  --line: #f6dfc0;
+  --shadow-ink: #a8642a;
+  --accent-ink: #f0a868;
+  --deep: #120904;
+  --accent: var(--violet);
+  --curtain-1: #3b2114;
+  --curtain-2: #7a4020;
+  --curtain-3: #b8622a;
+  --curtain-4: #e0a05a;
+  --curtain-5: #f6dfc0;
+  --glass-fill: color-mix(in srgb, var(--surface-2) 58%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 32%, transparent);
+  --glass-edge: color-mix(in srgb, var(--line) 34%, transparent);
+  color-scheme: dark;
+}
+
+/* Ink: fountain pen on cream stock */
+:root[data-theme='ink'] {
+  --violet: #334b80;
+  --magenta: #a63d4b;
+  --coral: #c6543f;
+  --amber: #d49c35;
+  --teal: #427d70;
+  --cyan: #638da4;
+  --violet-ink: #263e70;
+  --magenta-ink: #8c2d3b;
+  --coral-ink: #a83b2b;
+  --amber-ink: #785200;
+  --teal-ink: #2d6559;
+  --bg: #eeeae1;
+  --surface: #faf8f2;
+  --surface-2: #f3f0e8;
+  --surface-3: #ded9ce;
+  --text-1: #242523;
+  --text-2: #41413c;
+  --text-3: #696960;
+  --line: #242523;
+  --shadow-ink: #343a42;
+  --accent: #334b80;
+  --accent-ink: #263e70;
+  --glass-fill: rgba(252, 250, 244, 0.66);
+  --glass-fill-2: rgba(236, 233, 223, 0.3);
+  --glass-edge: rgba(255, 255, 255, 0.86);
+  --curtain-1: #242c42;
+  --curtain-2: #334b80;
+  --curtain-3: #a63d4b;
+  --curtain-4: #c6543f;
+  --curtain-5: #d49c35;
+  color-scheme: light;
+}
+
+/* Graphite: pencil greys */
+:root[data-theme='graphite'] {
+  --violet: #38434e;
+  --magenta: #58636d;
+  --coral: #737e87;
+  --amber: #aeb6bd;
+  --teal: #89939c;
+  --cyan: #c8ced3;
+  --violet-ink: #25303a;
+  --magenta-ink: #3b4650;
+  --coral-ink: #505c66;
+  --amber-ink: #4d5962;
+  --teal-ink: #3b4852;
+  --bg: #e9ecef;
+  --surface: #f9fafb;
+  --surface-2: #f0f2f4;
+  --surface-3: #dfe3e6;
+  --text-1: #1d252c;
+  --text-2: #36414a;
+  --text-3: #59646d;
+  --line: #1d252c;
+  --shadow-ink: #77818a;
+  --accent: #38434e;
+  --accent-ink: #25303a;
+  --glass-fill: rgba(250, 251, 252, 0.64);
+  --glass-fill-2: rgba(231, 235, 239, 0.32);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --curtain-1: #25303a;
+  --curtain-2: #38434e;
+  --curtain-3: #6b7680;
+  --curtain-4: #aeb6bd;
+  --curtain-5: #dfe3e6;
+  color-scheme: light;
+}
+
+/* High contrast: pure text and outlines, but surfaces keep a trace of the
+   theme's hue so the themes still look like themselves. */
+:root[data-contrast='high']:not(.dark) {
+  --bg: color-mix(in srgb, var(--violet) 9%, #fff);
+  --surface: #fff;
+  --surface-2: color-mix(in srgb, var(--violet) 6%, #fff);
+  --surface-3: color-mix(in srgb, var(--violet) 14%, #fff);
+  --text-1: #000;
+  --text-2: #111;
+  --text-3: #292929;
+  --line: #000;
+  --shadow-ink: #000;
+  --accent-ink: color-mix(in srgb, var(--violet) 45%, #000);
+  --violet-ink: color-mix(in srgb, var(--violet) 45%, #000);
+  --magenta-ink: color-mix(in srgb, var(--magenta) 45%, #000);
+  --coral-ink: color-mix(in srgb, var(--coral) 40%, #000);
+  --amber-ink: color-mix(in srgb, var(--amber) 35%, #000);
+  --teal-ink: color-mix(in srgb, var(--teal) 35%, #000);
+  --glass-fill: rgba(255, 255, 255, 0.94);
+  --glass-fill-2: rgba(255, 255, 255, 0.82);
+  --glass-edge: #fff;
+}
+
+:root.dark[data-contrast='high'] {
+  --bg: color-mix(in srgb, var(--violet) 9%, #000);
+  --surface: color-mix(in srgb, var(--violet) 13%, #000);
+  --surface-2: color-mix(in srgb, var(--violet) 20%, #000);
+  --surface-3: color-mix(in srgb, var(--violet) 28%, #000);
+  --text-1: #fff;
+  --text-2: #f1f1f1;
+  --text-3: #d4d4d4;
+  --line: #fff;
+  --glass-fill: color-mix(in srgb, var(--surface) 96%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 88%, transparent);
+  --glass-edge: #fff;
+}
+
+:root.dark[data-contrast='high'][data-theme='pitch-black'] {
+  --bg: #000;
+  --surface: #000;
+  --surface-2: #101010;
+  --surface-3: #1c1c1c;
+}
+
+::view-transition-group(root) { animation-duration: 460ms; }
+::view-transition-old(root) { animation: theme-fade-out 460ms ease both; }
+::view-transition-new(root) { animation: theme-fade-in 460ms ease both; }
+@keyframes theme-fade-out { to { opacity: 0; } }
+@keyframes theme-fade-in { from { opacity: 0; } }
+html.theme-animating *,
+html.theme-animating *::before,
+html.theme-animating *::after {
+  transition: background-color 460ms var(--ease-out), color 460ms var(--ease-out),
+    border-color 460ms var(--ease-out), box-shadow 460ms var(--ease-out), fill 460ms var(--ease-out),
+    stroke 460ms var(--ease-out) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 1ms; }
 }
 
 @media (prefers-contrast: more) {
@@ -110,11 +541,12 @@
 /* ── Base ─────────────────────────────────────────────────────────────── */
 @layer base {
   /* clip (not hidden): stray decoration can never make the page pan sideways on phones */
-  html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  html { font-size: var(--type-size, 16px); scroll-behavior: auto; -webkit-text-size-adjust: 100%; overflow-x: clip; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text-1);
+    font-weight: var(--type-weight, 450);
     font-family: var(--font-sans);
     font-feature-settings: 'cv11', 'ss01', 'ss03';
     -webkit-font-smoothing: antialiased;
@@ -131,7 +563,7 @@
 /* ── Primitives ───────────────────────────────────────────────────────── */
 @layer components {
   .display {
-    font-weight: 850;
+    font-weight: calc(850 + var(--type-shift, 0));
     font-variation-settings: 'opsz' 32;
     letter-spacing: -0.045em;
     line-height: 0.92;
@@ -139,7 +571,7 @@
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: calc(600 + var(--type-shift, 0));
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--text-2);
@@ -223,7 +655,7 @@
     gap: 10px;
     height: 52px;
     padding: 0 24px;
-    font-weight: 750;
+    font-weight: calc(750 + var(--type-shift, 0));
     font-size: 15px;
     letter-spacing: -0.01em;
     border: var(--bw) solid var(--line);
@@ -263,7 +695,7 @@
     gap: 6px;
     padding: 6px 12px;
     font-size: 13px;
-    font-weight: 650;
+    font-weight: calc(650 + var(--type-shift, 0));
     border: 2px solid var(--line);
     border-radius: 999px;
     background: var(--surface);
@@ -311,6 +743,54 @@
 
 /* Elements hidden until anime.js reveals them (never hidden w/o JS motion) */
 html.motion-ok [data-reveal] { opacity: 0; }
+
+/* Tooltip (components/Tooltip.jsx) */
+.tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
+  background: var(--violet);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px) scale(0.96);
+  transition: opacity 130ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s 130ms;
+}
+.tooltip[data-side='top'] { transform: translateY(5px) scale(0.96); }
+.tooltip[data-open] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.tooltip > i {
+  position: absolute;
+  top: -7px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  background: inherit;
+  border: solid var(--line);
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 3px;
+  transform: rotate(45deg);
+}
+.tooltip[data-side='top'] > i { top: auto; bottom: -7px; transform: rotate(225deg); }
+
+/* Page blur behind an open header menu */
+.menu-scrim {
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: scrim-in 180ms ease-out;
+}
+@keyframes scrim-in { from { opacity: 0; } }
 
 /* Marquee */
 .marquee { display: flex; overflow: hidden; user-select: none; }
@@ -392,7 +872,7 @@ html.motion-ok [data-reveal] { opacity: 0; }
 /* Touch screens: frosted blur is the most expensive thing to paint on a phone.
    Swap it for a denser tinted fill that reads the same at a glance. */
 @media (pointer: coarse) {
-  :root, .dark, .dim {
+  :root[data-theme] {
     --glass-fill: color-mix(in srgb, var(--surface) 88%, transparent);
     --glass-fill-2: color-mix(in srgb, var(--surface) 74%, transparent);
   }
