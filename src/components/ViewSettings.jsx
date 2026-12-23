@@ -269,14 +269,17 @@ function ShapeSettings() {
 }
 
 // Shown under every tab, unless the site is already running as an app
-function InstallApp() {
+function InstallApp({ forFullScreen }) {
   const state = useInstallState();
-  const [steps, setSteps] = useState('');
+  const [steps, setSteps] = useState(() => (forFullScreen ? installSteps(navigator) : ''));
   if (state === 'installed') return null;
   return (
-    <div className="mt-3 border-t-2 border-line/15 pt-3">
+    <div className={forFullScreen ? 'mb-3 border-b-2 border-line/15 pb-3' : 'mt-3 border-t-2 border-line/15 pt-3'}>
       <div className="flex items-center justify-between gap-3 px-1">
-        <p className="text-[12px] font-bold">Use this site as an app<span className="block text-[11px] font-normal text-ink-3">Opens in its own window, and works offline</span></p>
+        <p className="text-[12px] font-bold">
+          {forFullScreen ? 'Full screen on iPad needs the app' : 'Use this site as an app'}
+          <span className="block text-[11px] font-normal text-ink-3">{forFullScreen ? 'In the browser, iPadOS closes full screen as soon as you swipe down' : 'Opens in its own window, and works offline'}</span>
+        </p>
         <button type="button" onClick={() => (state === 'ready' ? promptInstall() : setSteps(installSteps(navigator)))}
           className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-line bg-amber px-3 py-2 text-[12px] font-bold text-[#120d2b] shadow-[2px_2px_0_var(--shadow-ink)]">
           <Download size={15} /> Install app
@@ -287,7 +290,7 @@ function InstallApp() {
   );
 }
 
-export default function ViewSettings({ menu, tab, onTab }) {
+export default function ViewSettings({ menu, tab, onTab, forFullScreen }) {
   const { open, setOpen, toggle, close, anchorRef, panelRef } = menu;
   const tabs = useRef(null);
   const onKeyDown = (e) => {
@@ -342,12 +345,13 @@ export default function ViewSettings({ menu, tab, onTab }) {
               </button>
             </div>
           </div>
+          {forFullScreen && <InstallApp forFullScreen />}
           <div role="tabpanel" id="vs-panel" aria-labelledby={`vs-tab-${tab}`}>
             {tab === 'theme' && <ThemeTab onDone={() => setOpen(false)} />}
             {tab === 'text' && <TextTab />}
             {tab === 'background' && <><ShapeSettings /><PatternSettings /><RippleSettings /></>}
           </div>
-          <InstallApp />
+          {!forFullScreen && <InstallApp />}
         </div>
       )}
     </div>

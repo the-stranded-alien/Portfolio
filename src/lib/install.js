@@ -9,11 +9,14 @@ const tell = () => listeners.forEach((listener) => listener());
 
 const standalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
+// iPads introduce themselves as Macs, but only iPads have a touch screen.
+// Every iPad browser runs on Safari's engine, whose full screen mode closes on
+// any downward swipe and gives pages no way to stop it (WebKit bug 227387).
+export const isAppleTouch = ({ userAgent = '', maxTouchPoints = 0 }) => /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
+
 // Which steps to show when there is no prompt
 export const installSteps = ({ userAgent = '', maxTouchPoints = 0 }) => {
-  // iPads introduce themselves as Macs, but only iPads have a touch screen
-  const ios = /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
-  if (ios) return 'Tap the Share button, then “Add to Home Screen”.';
+  if (isAppleTouch({ userAgent, maxTouchPoints })) return 'Tap the Share button, then “Add to Home Screen”.';
   if (/Android/.test(userAgent)) return 'Open the browser menu, then choose “Install app” or “Add to Home screen”.';
   if (/Macintosh/.test(userAgent) && /Safari/.test(userAgent) && !/Chrom|Edg|Firefox/.test(userAgent)) return 'In the menu bar, choose File, then “Add to Dock”.';
   if (/Firefox/.test(userAgent)) return 'Firefox can’t install sites as apps. Open this page in Chrome, Edge or Safari.';

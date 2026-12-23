@@ -8,6 +8,7 @@ import { getAssetPath } from '../utils/paths';
 import { usePopover } from '../lib/usePopover';
 import { PromptuaryAppsPopover } from './PromptuaryApps';
 import ViewSettings from './ViewSettings';
+import { isAppleTouch, useInstallState } from '../lib/install';
 import { Close, ExitFullScreen, FullScreen, Menu, Search } from './icons';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -94,7 +95,18 @@ export default function Navbar({ personalData, promptuaryApps }) {
     };
   }, [open]);
 
-  const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
+  // On an iPad only the installed app stays full screen, so the button leads there
+  const isApp = useInstallState() === 'installed';
+  const appleTouch = isAppleTouch(navigator);
+  const [appHint, setAppHint] = useState(false);
+  useEffect(() => { if (!themeMenu.open) setAppHint(false); }, [themeMenu.open]);
+  const toggleFull = () => {
+    if (appleTouch) {
+      setAppHint(true);
+      themeMenu.setOpen(true);
+    } else if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  };
   const initials = (personalData?.name || 'S G').split(' ').map((p) => p[0]).join('');
 
   return (
@@ -185,10 +197,10 @@ export default function Navbar({ personalData, promptuaryApps }) {
                 onClose={promptuaryMenu.close}
               />
             </div>
-            <ViewSettings menu={themeMenu} tab={settingsTab} onTab={setSettingsTab} />
-            <button onClick={toggleFull} className="icon-btn hidden sm:inline-grid" aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen' : 'Full screen'}>
+            <ViewSettings menu={themeMenu} tab={settingsTab} onTab={setSettingsTab} forFullScreen={appHint} />
+            {!(appleTouch && isApp) && <button onClick={toggleFull} className="icon-btn hidden sm:inline-grid" aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen' : 'Full screen'}>
               {full ? <ExitFullScreen size={17} /> : <FullScreen size={17} />}
-            </button>
+            </button>}
             <button onClick={() => setOpen((o) => !o)} className="icon-btn xl:hidden" aria-label={open ? 'Close menu' : 'Open menu'} title={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
               {open ? <Close size={18} /> : <Menu size={18} />}
             </button>
