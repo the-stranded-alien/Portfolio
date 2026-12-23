@@ -86,14 +86,71 @@
 :root[data-ui='film'][data-font-style='sans'] .display { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; }
 
 /* Blurred shadows in solid black would smother high contrast */
-:root:is([data-ui='glass'], [data-ui='retro'], [data-ui='film'])[data-contrast='high'] { --shadow-ink: rgb(0 0 0 / 0.3); --shadow-fixed: rgb(0 0 0 / 0.3); }
+:root:is([data-ui='glass'], [data-ui='retro'], [data-ui='film'], [data-ui='cyber'])[data-contrast='high'] { --shadow-ink: rgb(0 0 0 / 0.3); --shadow-fixed: rgb(0 0 0 / 0.3); }
+
+/* ── Gen Z chaos: everything at once, still readable ── */
+:root[data-ui='chaos'] { --edge: 1.15; --round: 1.2; --sx: 1.1; --sy: 1.1; }
+:root[data-ui='chaos'][data-contrast='normal'] { --shadow-ink: var(--magenta); --shadow-fixed: var(--magenta); }
+/* No two neighbours match: shadow, corners and tilt take turns */
+:root[data-ui='chaos'] .card:nth-child(3n + 2), :root[data-ui='chaos'] .card-solid:nth-child(3n + 2) { --radius-lg: 40px 12px; rotate: 0.6deg; }
+:root[data-ui='chaos'] .card:nth-child(3n), :root[data-ui='chaos'] .card-solid:nth-child(3n) { --radius-lg: 12px 40px 40px; rotate: -0.7deg; }
+:root[data-ui='chaos'][data-contrast='normal'] :is(.card, .card-solid):nth-child(3n + 2) { --shadow-ink: var(--teal); }
+:root[data-ui='chaos'][data-contrast='normal'] :is(.card, .card-solid):nth-child(3n) { --shadow-ink: var(--amber); }
+:root[data-ui='chaos'] .btn { border-radius: 26px 14px 28px 12px; }
+:root[data-ui='chaos'] .btn:hover { rotate: -2deg; }
+:root[data-ui='chaos'] .icon-btn { border-radius: 50% 42% 50% 38%; }
+:root[data-ui='chaos'] .sticker { rotate: -3deg; border-radius: 14px 5px; }
+:root[data-ui='chaos'][data-contrast='normal'] .chip:nth-child(4n + 2):not([class*='!bg']) { background: var(--amber); color: #120d2b; }
+:root[data-ui='chaos'][data-contrast='normal'] .chip:nth-child(4n):not([class*='!bg']) { background: var(--teal); color: #120d2b; }
+:root[data-ui='chaos'] .chip:nth-child(even) { rotate: 1.5deg; }
+:root[data-ui='chaos'] .display:not(.outline-text) { text-shadow: 0.03em 0.03em 0 var(--bg), 0.06em 0.06em 0 var(--amber), 0.1em 0.1em 0 var(--teal); }
+:root[data-ui='chaos'][data-font-style='sans'] .display { font-family: 'Shantell Sans Variable', var(--font-sans); font-weight: 800; letter-spacing: -0.035em; }
+
+/* ── Cyberpunk: cut corners, heads-up brackets, split-colour titles ── */
+:root[data-ui='cyber'] {
+  --edge: 0.6; --round: 0; --sx: 0; --sy: 0; --sb: 2.2; --radius-sm: 0px; --radius-md: 0px; --radius-lg: 0px;
+  --cut: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+}
+:root[data-ui='cyber'][data-contrast='normal'] {
+  --line: color-mix(in srgb, var(--teal-ink) 72%, transparent);
+  --shadow-ink: color-mix(in srgb, var(--teal) 34%, transparent);
+  --shadow-fixed: color-mix(in srgb, var(--teal) 34%, transparent);
+  --glass-fill: color-mix(in srgb, var(--surface) 88%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+:root[data-ui='cyber'] :is(.btn, .sticker) { border-radius: 0; clip-path: var(--cut); }
+:root[data-ui='cyber'] .btn { font-family: var(--font-mono); text-transform: uppercase; font-size: 0.84rem; letter-spacing: 0.02em; }
+/* Clipping would hide the focus outline, so it moves inside */
+:root[data-ui='cyber'] .btn:focus-visible { outline: 3px solid currentColor; outline-offset: -7px; }
+:root[data-ui='cyber'] :is(.icon-btn, .chip) { border-radius: 0; }
+:root[data-ui='cyber'] .glass::before { opacity: 0.2; }
+/* Brackets on two opposite corners */
+:root[data-ui='cyber'] .card::after {
+  inset: -2px; box-shadow: none;
+  background:
+    linear-gradient(var(--amber), var(--amber)) 0 0 / 30px 3px, linear-gradient(var(--amber), var(--amber)) 0 0 / 3px 30px,
+    linear-gradient(var(--magenta), var(--magenta)) 100% 100% / 30px 3px, linear-gradient(var(--magenta), var(--magenta)) 100% 100% / 3px 30px;
+  background-repeat: no-repeat;
+}
+:root[data-ui='cyber'] .display:not(.outline-text) { text-shadow: -0.03em 0 0 color-mix(in srgb, var(--cyan) 75%, transparent), 0.03em 0 0 color-mix(in srgb, var(--magenta) 75%, transparent); }
+:root[data-ui='cyber'][data-font-style='sans'] .display { font-family: var(--font-mono); font-weight: 800; letter-spacing: -0.07em; }
+:root[data-ui='cyber'] h1.display { animation: glitch 6s steps(1) infinite; }
+@keyframes glitch {
+  0%, 93%, 100% { translate: 0; }
+  94% { translate: -4px 1px; clip-path: inset(18% -9% 42%); }
+  95.5% { translate: 5px -1px; clip-path: inset(56% -9% 8%); }
+  97% { translate: -2px 0; clip-path: none; }
+}
+
+/* Gradient words are see-through, so a title's shadow would cover them */
+.display .prism-text { text-shadow: none; }
 
 /* Soft shadows have no edge to press into, so buttons lift and settle instead */
-:root:is([data-ui='glass'], [data-ui='retro'], [data-ui='film']) :is(.btn, .icon-btn, .brutal-hover):hover { transform: translateY(-2px); }
-:root:is([data-ui='glass'], [data-ui='retro'], [data-ui='film']) :is(.btn, .icon-btn, .brutal-hover):active { transform: scale(0.97); }
+:root:is([data-ui='glass'], [data-ui='retro'], [data-ui='film'], [data-ui='cyber']) :is(.btn, .icon-btn, .brutal-hover):hover { transform: translateY(-2px); }
+:root:is([data-ui='glass'], [data-ui='retro'], [data-ui='film'], [data-ui='cyber']) :is(.btn, .icon-btn, .brutal-hover):active { transform: scale(0.97); }
 
 /* ── Scenery (components/StyleScene.jsx), always behind the content ── */
-.scene-retro, .scene-film { position: absolute; inset: 0; overflow: hidden; }
+.scene-retro, .scene-film, .scene-chaos, .scene-cyber { position: absolute; inset: 0; overflow: hidden; }
 .scene-sun {
   position: absolute; left: 50%; bottom: 24%; width: min(46vw, 420px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; opacity: 0.4;
   background: linear-gradient(var(--amber), var(--magenta) 70%);
@@ -136,8 +193,41 @@
 .scene-strip-right { left: auto; right: 0; }
 @media (min-width: 1400px) { .scene-strip { display: block; } }
 
+
+.scene-burst {
+  position: absolute; left: 72%; top: 38%; width: 190vmax; aspect-ratio: 1; translate: -50% -50%; opacity: 0.13; border-radius: 50%;
+  background: repeating-conic-gradient(var(--magenta) 0 9deg, transparent 9deg 18deg, var(--amber) 18deg 27deg, transparent 27deg 36deg);
+  animation: scene-spin 140s linear infinite;
+}
+@keyframes scene-spin { to { rotate: 360deg; } }
+.scene-checks {
+  position: absolute; right: -40px; top: 70px; width: 300px; height: 210px; rotate: 12deg; opacity: 0.3;
+  background: repeating-conic-gradient(var(--violet) 0 25%, transparent 0 50%) 0 0 / 42px 42px;
+}
+.scene-checks-low { right: auto; left: -70px; top: auto; bottom: -50px; rotate: -14deg; background: repeating-conic-gradient(var(--teal) 0 25%, transparent 0 50%) 0 0 / 42px 42px; }
+.scene-smiley { position: absolute; right: 3%; bottom: 15%; width: clamp(90px, 13vw, 180px); overflow: visible; opacity: 0.75; animation: scene-wobble 7s ease-in-out infinite alternate; }
+.scene-squiggle { position: absolute; left: 40%; top: 13%; width: clamp(110px, 16vw, 230px); opacity: 0.5; animation: scene-wobble 9s ease-in-out infinite alternate-reverse; }
+@keyframes scene-wobble { from { rotate: -9deg; } to { rotate: 11deg; } }
+
+.scene-rain {
+  position: absolute; inset: -240px 0 0; opacity: 0.4; animation: scene-rain 5s linear infinite;
+  background:
+    linear-gradient(transparent, var(--cyan)) 7% 0 / 1.5px 90px, linear-gradient(transparent, var(--teal)) 23% 60px / 1.5px 130px,
+    linear-gradient(transparent, var(--magenta)) 41% 20px / 1.5px 70px, linear-gradient(transparent, var(--cyan)) 58% 110px / 1.5px 120px,
+    linear-gradient(transparent, var(--teal)) 76% 40px / 1.5px 80px, linear-gradient(transparent, var(--magenta)) 93% 90px / 1.5px 110px;
+  background-repeat: repeat-y; background-size: 1.5px 240px;
+}
+@keyframes scene-rain { to { transform: translateY(240px); } }
+/* Skyline with lit windows */
+.scene-city {
+  position: absolute; inset: auto 0 0; height: 30vh; opacity: 0.5;
+  background: radial-gradient(circle, var(--amber) 1.6px, transparent 2px) 0 0 / 19px 15px, linear-gradient(color-mix(in srgb, var(--violet) 60%, var(--deep)), var(--deep));
+  clip-path: polygon(0 100%, 0 52%, 6% 52%, 6% 30%, 12% 30%, 12% 62%, 18% 62%, 18% 18%, 20% 18%, 20% 6%, 21% 6%, 21% 18%, 25% 18%, 25% 55%, 33% 55%, 33% 38%, 40% 38%, 40% 68%, 47% 68%, 47% 24%, 54% 24%, 54% 48%, 60% 48%, 60% 72%, 67% 72%, 67% 34%, 70% 34%, 70% 12%, 71% 12%, 71% 34%, 75% 34%, 75% 58%, 83% 58%, 83% 26%, 90% 26%, 90% 50%, 96% 50%, 96% 66%, 100% 66%, 100% 100%);
+}
+.scene-city-far { height: 42vh; opacity: 0.2; transform: scaleX(-1); }
+
 /* ── Style picker: a small card drawn in each style ── */
-.ui-demo { position: relative; display: block; flex: 1 0 104px; overflow: hidden; border-radius: 10px; background: var(--bg); }
+.ui-demo { position: relative; display: block; flex: 1 0 84px; overflow: hidden; border-radius: 10px; background: var(--bg); }
 .ui-demo > b { position: absolute; left: 50%; top: 50%; width: 118px; height: 62px; transform: translate(-50%, -50%); background: var(--surface); }
 .ui-demo > b::before { content: 'Aa'; position: absolute; left: 11px; top: 6px; font-size: 20px; line-height: 1.3; font-weight: 800; color: var(--text-1); }
 .ui-demo > b::after { content: ''; position: absolute; left: 11px; bottom: 10px; width: 46px; height: 13px; background: var(--violet); }
@@ -154,6 +244,15 @@
 .ui-demo[data-demo='film']::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 18px; background: repeating-linear-gradient(transparent 0 5px, #efe3cd 5px 15px, transparent 15px 20px) 5px 0 / 8px 100% no-repeat, #17120d; }
 .ui-demo[data-demo='film'] > b { border: 1px solid color-mix(in srgb, var(--text-1) 45%, transparent); border-radius: 2px; box-shadow: 0 4px 14px rgb(0 0 0 / 0.3); }
 .ui-demo[data-demo='film'] > b::before { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; }
+.ui-demo[data-demo='chaos'] { background: repeating-conic-gradient(from 8deg at 60% 45%, color-mix(in srgb, var(--magenta) 32%, transparent) 0 12deg, transparent 12deg 24deg, color-mix(in srgb, var(--amber) 42%, transparent) 24deg 36deg, transparent 36deg 48deg), var(--bg); }
+.ui-demo[data-demo='chaos'] > b { border: 3px solid var(--text-1); border-radius: 22px 8px; box-shadow: 4px 4px 0 var(--teal), 8px 8px 0 var(--magenta); rotate: -4deg; }
+.ui-demo[data-demo='chaos'] > b::before { font-family: 'Shantell Sans Variable', sans-serif; text-shadow: 1.5px 1.5px 0 var(--amber); }
+.ui-demo[data-demo='chaos'] > b::after { background: var(--amber); border: 2px solid var(--text-1); border-radius: 9px 4px; }
+.ui-demo[data-demo='cyber'] { background: linear-gradient(transparent 50%, color-mix(in srgb, var(--teal) 12%, transparent) 50%) 0 0 / 100% 4px, linear-gradient(120deg, color-mix(in srgb, var(--teal) 30%, transparent), transparent 45%, color-mix(in srgb, var(--magenta) 30%, transparent)), var(--bg); }
+.ui-demo[data-demo='cyber'] > b { background: linear-gradient(var(--amber), var(--amber)) 0 0 / 18px 3px no-repeat, linear-gradient(var(--amber), var(--amber)) 0 0 / 3px 18px no-repeat, linear-gradient(var(--magenta), var(--magenta)) 100% 100% / 18px 3px no-repeat, linear-gradient(var(--magenta), var(--magenta)) 100% 100% / 3px 18px no-repeat, var(--surface); box-shadow: 0 0 14px color-mix(in srgb, var(--teal) 60%, transparent); }
+.ui-demo[data-demo='cyber'] > b::before { font-family: var(--font-mono); letter-spacing: -0.06em; text-shadow: -1.5px 0 0 var(--cyan), 1.5px 0 0 var(--magenta); }
+.ui-demo[data-demo='cyber'] > b::after { clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%); }
+@media (max-width: 639px) { .ui-demo { flex-basis: 74px; } .ui-demo > b { scale: 0.85; } }
 
 /* Tablets: whoever picks glass gets real blur; phones keep the lighter fill */
 @media (pointer: coarse) and (min-width: 700px) {

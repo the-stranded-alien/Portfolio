@@ -87,12 +87,12 @@ function StyleTab() {
   return (
     <>
       <p className={`${HEADING} mb-1.5`}>Interface style</p>
-      <div className="grid flex-1 auto-rows-fr grid-cols-2 gap-2" role="group" aria-label="Interface style">
+      <div className="grid flex-1 auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="Interface style">
         {UI_STYLES.map(({ id, label, blurb }) => (
           <button key={id} type="button" onClick={() => setUiStyle(id)} aria-pressed={uiStyle === id} className={`flex flex-col p-2 text-left ${tile(uiStyle === id)}`}>
             <span className="ui-demo" data-demo={id} aria-hidden="true"><b /></span>
             <span className="mt-2 block px-1 text-[13px] font-extrabold leading-tight">{label}</span>
-            <span className="mt-0.5 block px-1 text-[11px] leading-snug text-ink-3">{blurb}</span>
+            <span className="mt-0.5 hidden px-1 text-[11px] leading-snug text-ink-3 sm:block">{blurb}</span>
           </button>
         ))}
       </div>

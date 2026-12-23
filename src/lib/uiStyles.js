@@ -6,6 +6,8 @@ export const UI_STYLES = [
   { id: 'glass', label: 'Liquid glass', blurb: 'Frosted layers, soft light' },
   { id: 'retro', label: 'Retrofuturism', blurb: 'Neon grid, glowing edges', headline: 'grotesk' },
   { id: 'film', label: 'Retro film', blurb: 'Grain, light leaks, serif titles', headline: 'serif' },
+  { id: 'chaos', label: 'Gen Z chaos', blurb: 'Maximal colour, tilts, stickers', headline: 'hand' },
+  { id: 'cyber', label: 'Cyberpunk', blurb: 'Glitch titles, cut corners', headline: 'mono' },
 ];
 export const DEFAULT_UI = 'brutal';
 export const resolveUi = (id) => (UI_STYLES.some((s) => s.id === id) ? id : DEFAULT_UI);
