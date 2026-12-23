@@ -383,10 +383,10 @@ export default function Home({ data }) {
   }, [introDone]);
 
   const stats = [
-    { n: '5', suffix: '+', label: 'Years shipping production software', bg: 'var(--violet)', fg: '#fff' },
-    { n: '40', suffix: '%', label: 'Lower data extraction cost on Kubernetes', bg: 'var(--amber)', fg: '#120d2b' },
-    { n: '30', suffix: '%', label: 'Lower sync latency across 25+ SaaS platforms', bg: 'var(--teal)', fg: '#120d2b' },
-    { n: String((data.promptuaryApps || []).length), suffix: '', label: 'Promptuary apps, tools and courses live', bg: 'var(--magenta)', fg: '#fff' },
+    { n: '5', suffix: '+', label: 'Years shipping enterprise software and AI solutions', bg: 'var(--violet)', fg: '#fff' },
+    { n: '15', suffix: '+', label: 'Certifications from AWS, IIT Roorkee, Anthropic, Coding Blocks and more', bg: 'var(--amber)', fg: '#120d2b' },
+    { n: '10', suffix: '+', label: 'Skill areas, including AI, backend, cloud, data and security', bg: 'var(--teal)', fg: '#120d2b' },
+    { n: '25', suffix: '+', label: 'Engineers led and mentored', bg: 'var(--magenta)', fg: '#fff' },
   ];
 
   return (
@@ -451,18 +451,37 @@ export default function Home({ data }) {
         <Marquee items={['Forward deployed', 'Multi-agent systems', 'SSO · OAuth · SAML', 'Data pipelines', 'Kubernetes', 'MCP servers']} reverse rotate={1.5} className="-mt-3" />
       </div>
 
-      {/* ── Numbers ── */}
-      <section className="wrap py-12 sm:py-16" aria-label="By the numbers">
-        <p className="eyebrow mb-6" data-reveal="up">By the numbers</p>
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" data-stagger="pop" data-step="90">
-          {stats.map((s) => (
-            <div key={s.label} className="brutal brutal-hover rounded-[18px] p-4 sm:rounded-[22px] sm:p-7" style={{ background: s.bg, color: s.fg }}>
-              <div className="display text-5xl sm:text-7xl" data-count={s.n} data-suffix={s.suffix}>{s.n}{s.suffix}</div>
-              <div className="mt-2 text-[13px] font-bold leading-snug sm:mt-3 sm:text-base">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* ── Right now + numbers: two squares side by side ── */}
+      <div className="wrap grid gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-6">
+        <section className="flex flex-col" aria-labelledby="now-h">
+          <h2 id="now-h" className="eyebrow mb-6 !tracking-[0.12em]" data-reveal="up">Right now</h2>
+          <div className="card flex flex-1 flex-col justify-between gap-6 p-5 sm:p-9 lg:aspect-square lg:p-7 xl:p-9" data-reveal="up">
+            {work[0] && (
+              <div className="flex items-center gap-4 sm:gap-5">
+                {work[0].logo && (
+                  <img src={getAssetPath(work[0].logo)} alt="" width="96" height="96" loading="lazy" decoding="async" className="h-16 w-16 shrink-0 rounded-2xl border-[2.5px] border-line bg-white object-contain p-2 shadow-[4px_4px_0_var(--shadow-ink)] sm:h-24 sm:w-24" />
+                )}
+                <div>
+                  <p className="text-lg font-extrabold leading-tight sm:text-2xl">{work[0].position}</p>
+                  <p className="mt-1 font-bold text-accent-ink sm:text-lg">{work[0].company}</p>
+                </div>
+              </div>
+            )}
+            <p className="text-[17px] font-semibold leading-relaxed sm:text-[22px] lg:text-[17px] xl:text-[22px]">{personal.bio}</p>
+          </div>
+        </section>
+        <section className="flex flex-col" aria-labelledby="numbers-h">
+          <h2 id="numbers-h" className="eyebrow mb-6 !tracking-[0.12em]" data-reveal="up">By the numbers</h2>
+          <div className="grid flex-1 auto-rows-fr grid-cols-2 gap-4 lg:aspect-square lg:gap-5" data-stagger="pop" data-step="90">
+            {stats.map((s) => (
+              <div key={s.label} className="brutal brutal-hover flex flex-col justify-between gap-3 rounded-[18px] p-4 sm:rounded-[22px] sm:p-6" style={{ background: s.bg, color: s.fg }}>
+                <div className="display text-5xl sm:text-7xl" data-count={s.n} data-suffix={s.suffix}>{s.n}{s.suffix}</div>
+                <div className="text-[13px] font-bold leading-snug sm:text-[17px]">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
 
       {/* ── The tour (bento) ── */}
       <section className="wrap py-12 sm:py-16" aria-labelledby="tour-h">
@@ -514,19 +533,6 @@ export default function Home({ data }) {
               </Link>
             );
           })}
-        </div>
-      </section>
-
-      {/* ── Bio ── */}
-      <section className="wrap py-16">
-        <div className="card grid gap-5 p-5 sm:gap-8 sm:p-10 lg:grid-cols-[auto_1fr] lg:items-center" data-reveal="up">
-          {work[0]?.logo && (
-            <img src={getAssetPath(work[0].logo)} alt={`${work[0].company} logo`} width="96" height="96" loading="lazy" decoding="async" className="h-16 w-16 rounded-2xl border-[2.5px] sm:h-24 sm:w-24 border-line bg-white object-contain p-2 shadow-[4px_4px_0_var(--shadow-ink)]" />
-          )}
-          <div>
-            <p className="eyebrow">Right now</p>
-            <p className="mt-2 text-[17px] font-semibold leading-relaxed sm:text-2xl">{personal.bio}</p>
-          </div>
         </div>
       </section>
     </div>
