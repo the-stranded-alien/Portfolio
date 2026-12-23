@@ -6,6 +6,12 @@ export const BUNDLES = [
   { id: 'code', label: 'Code', kinds: ['braces', 'prompt', 'tag', 'cursor', 'hash'] },
   { id: 'botanical', label: 'Botanical', kinds: ['leaf', 'flower', 'mushroom', 'sprout', 'raindrop'] },
   { id: 'arcade', label: 'Arcade', kinds: ['tetT', 'heart', 'ghost', 'tetS', 'chomper', 'pad'] },
+  { id: 'music', label: 'Music', kinds: ['note', 'vinyl', 'headphones', 'cassette', 'speaker'] },
+  { id: 'weather', label: 'Weather', kinds: ['sun', 'cloud', 'umbrella', 'bolt', 'snowflake'] },
+  { id: 'sea', label: 'Undersea', kinds: ['fish', 'anchor', 'starfish', 'shell', 'jellyfish'] },
+  { id: 'cafe', label: 'Café', kinds: ['mug', 'donut', 'cupcake', 'bean', 'cookie'] },
+  { id: 'travel', label: 'Travel', kinds: ['balloon', 'pin', 'mountains', 'compass', 'suitcase'] },
+  { id: 'study', label: 'Study', kinds: ['pencil', 'book', 'bulb', 'paperplane', 'flask'] },
 ];
 
 export const MOTIONS = [
