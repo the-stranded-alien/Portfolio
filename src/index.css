@@ -581,7 +581,7 @@ html.theme-animating *::after {
   /* Brutal outline + hard shadow */
   .brutal {
     border: var(--bw) solid var(--line);
-    box-shadow: var(--hard) var(--hard) 0 var(--shadow-ink);
+    box-shadow: calc(var(--hard) * var(--sx, 1)) calc(var(--hard) * var(--sy, 1)) calc(var(--hard) * var(--sb, 0)) var(--shadow-ink);
     border-radius: var(--radius-md);
   }
   .brutal-hover {
@@ -589,7 +589,7 @@ html.theme-animating *::after {
   }
   .brutal-hover:hover {
     transform: translate(-3px, -3px);
-    box-shadow: calc(var(--hard) + 3px) calc(var(--hard) + 3px) 0 var(--shadow-ink);
+    box-shadow: calc((var(--hard) + 3px) * var(--sx, 1)) calc((var(--hard) + 3px) * var(--sy, 1)) calc((var(--hard) + 3px) * var(--sb, 0)) var(--shadow-ink);
   }
   .brutal-hover:active {
     transform: translate(var(--hard), var(--hard));

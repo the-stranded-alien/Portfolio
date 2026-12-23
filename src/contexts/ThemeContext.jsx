@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useLayoutEffect, useState } fro
 import { flushSync } from 'react-dom';
 import { prefersReduced } from '../lib/motion';
 import { THEMES, resolveTheme } from '../lib/themes';
+import { UI_STYLES, resolveUi } from '../lib/uiStyles';
 import { FONTS, SIZE, TYPE_DEFAULTS, loadFonts, nearestWeight } from '../lib/typography';
 
 const ThemeContext = createContext();
@@ -30,6 +31,7 @@ export const ThemeProvider = ({ children }) => {
   const [fontStyle, setFontStyle] = useState(() => (FONTS.some((f) => f.id === savedAppearance.fontStyle) ? savedAppearance.fontStyle : TYPE_DEFAULTS.fontStyle));
   const [fontWeight, setFontWeight] = useState(() => nearestWeight(savedAppearance.fontWeight));
   const [fontSize, setFontSize] = useState(() => (Number.isInteger(savedAppearance.fontSize) && savedAppearance.fontSize >= SIZE.min && savedAppearance.fontSize <= SIZE.max ? savedAppearance.fontSize : SIZE.base));
+  const [uiStyle, setUi] = useState(() => resolveUi(savedAppearance.uiStyle));
   const [highContrast, setHighContrast] = useState(() => Boolean(savedAppearance.highContrast));
 
   useLayoutEffect(() => {
@@ -48,24 +50,25 @@ export const ThemeProvider = ({ children }) => {
     const root = document.documentElement;
     root.dataset.fontStyle = fontStyle;
     root.dataset.fontWeight = String(fontWeight);
+    root.dataset.ui = uiStyle;
     root.dataset.contrast = highContrast ? 'high' : 'normal';
     const font = FONTS.find((f) => f.id === fontStyle);
-    loadFonts([font]);
+    // A style may bring its own font for big titles, unless one was chosen
+    const headline = UI_STYLES.find((s) => s.id === uiStyle).headline;
+    loadFonts([font, ...FONTS.filter((f) => f.id === headline && fontStyle === TYPE_DEFAULTS.fontStyle)]);
     root.style.setProperty('--font-sans', font.family);
     root.style.setProperty('--type-weight', String(fontWeight));
     root.style.setProperty('--type-shift', String(fontWeight - TYPE_DEFAULTS.fontWeight));
     root.style.setProperty('--type-size', `${fontSize}px`);
     try {
-      localStorage.setItem('portfolio-appearance', JSON.stringify({ fontStyle, fontWeight, fontSize, highContrast }));
+      localStorage.setItem('portfolio-appearance', JSON.stringify({ fontStyle, fontWeight, fontSize, highContrast, uiStyle }));
     } catch {
       // Keep the current appearance when storage is unavailable.
     }
-  }, [fontStyle, fontWeight, fontSize, highContrast]);
+  }, [fontStyle, fontWeight, fontSize, highContrast, uiStyle]);
 
-  const changeTheme = useCallback((next) => {
-    if (!THEMES.some((item) => item.id === next)) return;
-    if (next === theme) return;
-    const update = () => setTheme(next);
+  // Cross-fades the whole page into its new look
+  const fade = useCallback((update) => {
     if (prefersReduced()) {
       update();
       return;
@@ -78,7 +81,13 @@ export const ThemeProvider = ({ children }) => {
       return;
     }
     document.startViewTransition(() => flushSync(update));
-  }, [theme]);
+  }, []);
+  const changeTheme = useCallback((next) => {
+    if (next !== theme && THEMES.some((item) => item.id === next)) fade(() => setTheme(next));
+  }, [fade, theme]);
+  const setUiStyle = useCallback((next) => {
+    if (next !== uiStyle && resolveUi(next) === next) fade(() => setUi(next));
+  }, [fade, uiStyle]);
   const cycleTheme = useCallback(() => {
     const index = THEMES.findIndex((item) => item.id === theme);
     changeTheme(THEMES[(index + 1) % THEMES.length].id);
@@ -88,7 +97,7 @@ export const ThemeProvider = ({ children }) => {
     <ThemeContext.Provider value={{
       theme, toggleTheme: cycleTheme, setTheme: changeTheme,
       fontStyle, setFontStyle, fontWeight, setFontWeight, fontSize, setFontSize,
-      highContrast, setHighContrast,
+      highContrast, setHighContrast, uiStyle, setUiStyle,
     }}>{children}</ThemeContext.Provider>
   );
 };

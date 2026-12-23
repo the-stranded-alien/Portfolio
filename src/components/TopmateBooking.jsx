@@ -36,7 +36,7 @@ export default function TopmateBooking({ user, profileUrl, onClose }) {
       <div ref={back} className="absolute inset-0 bg-[rgba(10,6,25,0.55)] backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
       <div
         ref={panel}
-        className="relative flex h-[88vh] w-full max-w-[560px] flex-col overflow-hidden rounded-[24px] border-[3px] border-line bg-[color:var(--surface)] shadow-[10px_10px_0_var(--shadow-ink)]"
+        className="panel relative flex h-[88vh] w-full max-w-[560px] flex-col overflow-hidden rounded-[24px] border-[3px] border-line bg-[color:var(--surface)] shadow-[10px_10px_0_var(--shadow-ink)]"
       >
         <div className="flex flex-none items-center justify-between gap-3 border-b-[3px] border-line bg-amber px-4 py-3 text-[#120d2b] sm:px-5">
           <h2 id="tm-title" className="inline-flex items-center gap-2 text-base font-extrabold sm:text-lg">

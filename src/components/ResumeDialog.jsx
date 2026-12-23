@@ -64,7 +64,7 @@ export default function ResumeDialog({ data, pdf, options, onChange, fit, onClos
     <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-6" role="presentation">
       <div ref={back} className="absolute inset-0 bg-[rgba(10,6,25,0.5)] backdrop-blur-[6px]" onClick={onClose} aria-hidden="true" />
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="resume-dialog-title"
-        className="relative flex max-h-full w-full max-w-[980px] flex-col overflow-hidden rounded-[22px] border-[3px] border-line bg-[color:var(--surface)] shadow-[8px_8px_0_var(--shadow-ink)]">
+        className="panel relative flex max-h-full w-full max-w-[980px] flex-col overflow-hidden rounded-[22px] border-[3px] border-line bg-[color:var(--surface)] shadow-[8px_8px_0_var(--shadow-ink)]">
         <div className="flex shrink-0 items-center justify-between gap-3 border-b-[3px] border-line px-4 py-3 sm:px-5">
           <h2 id="resume-dialog-title" className="text-lg font-extrabold">Take a copy</h2>
           <button ref={closeButton} type="button" onClick={onClose} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-lg border-2 border-line hover:bg-[color:var(--surface-3)]"><Close size={18} /></button>

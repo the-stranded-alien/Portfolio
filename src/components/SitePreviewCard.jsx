@@ -74,7 +74,7 @@ function ExpandedBrowser({ item, host, headerClass, headerDark = false, onClose 
       aria-label={`${item.title} live preview`}
     >
       <div className="absolute inset-0 bg-[rgba(10,6,25,0.6)] backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
-      <div className="relative flex h-[86vh] w-full max-w-6xl flex-col overflow-hidden rounded-[22px] border-[3px] border-line bg-[color:var(--surface)] shadow-[10px_10px_0_var(--shadow-ink)]">
+      <div className="panel relative flex h-[86vh] w-full max-w-6xl flex-col overflow-hidden rounded-[22px] border-[3px] border-line bg-[color:var(--surface)] shadow-[10px_10px_0_var(--shadow-ink)]">
         <div className={`flex flex-wrap items-center gap-2 border-b-[2.5px] border-line px-3 py-2.5 sm:gap-3 sm:px-4 ${headerClass} ${headerDark ? 'text-white' : 'text-[#120d2b]'}`}>
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <button type="button" onClick={onClose} className="h-3.5 w-3.5 rounded-full border-2 border-[#120d2b] bg-coral" aria-label="Close preview" />

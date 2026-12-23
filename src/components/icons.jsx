@@ -63,6 +63,7 @@ import {
   Copy as IpCopy,
   Command as IpCommand,
   Printer as IpPrinter,
+  Layers as IpLayers,
   Platte as IpPalette,
   ListCheckbox as IpChecklist,
   Timer as IpTimer,
@@ -160,6 +161,7 @@ export const Pen = wrap(IpPen);
 export const Team = wrap(IpTeam);
 export const Plug = wrap(IpPlug);
 export const Palette = wrap(IpPalette);
+export const Layers = wrap(IpLayers);
 export const Checklist = wrap(IpChecklist);
 export const Timer = wrap(IpTimer);
 export const Vault = wrap(IpVault);

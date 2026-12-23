@@ -5,12 +5,14 @@ import { BACKGROUND_DEFAULTS, BUNDLES, LIMITS, MOTIONS, PATTERNS, PATTERN_MOTION
 import { THEMES as COLOR_THEMES, themeIconColor } from '../lib/themes';
 import { installSteps, promptInstall, useInstallState } from '../lib/install';
 import { FONTS, SIZE, TYPE_DEFAULTS, WEIGHTS, loadFonts } from '../lib/typography';
+import { UI_STYLES } from '../lib/uiStyles';
 import RangeSlider from './RangeSlider';
 import Shape from './Shape';
-import { Close, Download, Eye, Font, Palette, Sliders, Sparkles, THEME_ICONS } from './icons';
+import { Close, Download, Eye, Font, Layers, Palette, Sliders, Sparkles, THEME_ICONS } from './icons';
 
 const TABS = [
   { id: 'theme', label: 'Theme', Icon: Palette },
+  { id: 'style', label: 'Style', Icon: Layers },
   { id: 'text', label: 'Text', Icon: Font },
   { id: 'background', label: 'Background', Icon: Sparkles },
 ];
@@ -74,6 +76,27 @@ function ThemeTab({ onDone }) {
         <span className="flex-1">High contrast</span>
         <span className="mono text-[10px] uppercase tracking-wide text-ink-3">{highContrast ? 'On' : 'Off'}</span>
       </button>
+    </>
+  );
+}
+
+function StyleTab() {
+  const { uiStyle, setUiStyle } = useTheme();
+  // Two of the previews are set in their style's own title font
+  useEffect(() => { loadFonts(FONTS.filter((f) => UI_STYLES.some((s) => s.headline === f.id))); }, []);
+  return (
+    <>
+      <p className={`${HEADING} mb-1.5`}>Interface style</p>
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Interface style">
+        {UI_STYLES.map(({ id, label, blurb }) => (
+          <button key={id} type="button" onClick={() => setUiStyle(id)} aria-pressed={uiStyle === id} className={`p-2 text-left ${tile(uiStyle === id)}`}>
+            <span className="ui-demo" data-demo={id} aria-hidden="true"><b /></span>
+            <span className="mt-2 block px-1 text-[13px] font-extrabold leading-tight">{label}</span>
+            <span className="mt-0.5 block px-1 text-[11px] leading-snug text-ink-3">{blurb}</span>
+          </button>
+        ))}
+      </div>
+      <p className="mt-3 px-1 text-[11px] text-ink-3">Every style works with every colour theme.</p>
     </>
   );
 }
@@ -304,12 +327,12 @@ export default function ViewSettings({ menu, tab, onTab, forFullScreen }) {
   };
 
   return (
-    <div ref={anchorRef} className="sm:relative">
+    <div ref={anchorRef}>
       <button
         type="button"
         onClick={toggle}
         className="icon-btn"
-        aria-label="View settings: theme, text and background"
+        aria-label="View settings: theme, style, text and background"
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls="view-settings"
@@ -323,7 +346,7 @@ export default function ViewSettings({ menu, tab, onTab, forFullScreen }) {
           id="view-settings"
           role="group"
           aria-label="View settings"
-          className="scroll-slim absolute inset-x-0 top-full z-[70] mt-2.5 max-h-[calc(100dvh-108px)] overflow-y-auto rounded-2xl border-[2.5px] border-line bg-[color:var(--surface)] p-3.5 text-ink-1 shadow-[7px_7px_0_var(--shadow-ink)] sm:left-auto sm:w-[560px]"
+          className="panel menu-panel scroll-slim absolute right-0 top-full z-[70] mt-2.5 w-full max-w-[640px] overflow-y-auto overscroll-contain rounded-2xl border-[2.5px] border-line bg-[color:var(--surface)] p-3.5 text-ink-1 shadow-[7px_7px_0_var(--shadow-ink)]"
         >
           <div className="sticky -top-3.5 z-10 -mt-3.5 mb-3 border-b-2 border-line/15 bg-[color:var(--surface)] pb-2.5 pt-3.5">
             <div className="flex items-center justify-between gap-2">
@@ -331,7 +354,7 @@ export default function ViewSettings({ menu, tab, onTab, forFullScreen }) {
                 {TABS.map(({ id, label, Icon }) => (
                   <button key={id} type="button" role="tab" id={`vs-tab-${id}`} aria-selected={tab === id} aria-controls="vs-panel" tabIndex={tab === id ? 0 : -1} onClick={() => onTab(id)}
                     className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-2 py-1.5 text-[12px] font-extrabold transition-colors sm:px-3 sm:text-[13px] ${tab === id ? 'border-line bg-violet text-white shadow-[2px_2px_0_var(--shadow-ink)]' : 'border-transparent hover:bg-[color:var(--surface-3)]'}`}>
-                    <Icon size={14} /> {label}
+                    <Icon size={14} className="hidden sm:block" /> {label}
                   </button>
                 ))}
               </div>
@@ -348,6 +371,7 @@ export default function ViewSettings({ menu, tab, onTab, forFullScreen }) {
           {forFullScreen && <InstallApp forFullScreen />}
           <div role="tabpanel" id="vs-panel" aria-labelledby={`vs-tab-${tab}`}>
             {tab === 'theme' && <ThemeTab onDone={() => setOpen(false)} />}
+            {tab === 'style' && <StyleTab />}
             {tab === 'text' && <TextTab />}
             {tab === 'background' && <><ShapeSettings /><PatternSettings /><RippleSettings /></>}
           </div>

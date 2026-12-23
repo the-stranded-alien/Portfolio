@@ -1,0 +1,165 @@
+/* ── Interface styles ─────────────────────────────────────────────────────
+   Neobrutalism is the design as written in index.css. The others change the
+   dials that postcss.config.js wires into every border, corner and shadow:
+     --edge   border width        --round  corner size
+     --sx --sy --sb  shadow offset and blur, per px of the original offset
+   Colours stay with the theme. High contrast keeps its solid outlines. */
+
+/* Header menus: Promptuary and View settings share one size */
+.menu-panel { height: min(620px, calc(100dvh - 116px)); }
+
+/* ── Liquid glass ── */
+:root[data-ui='glass'] {
+  --edge: 0.5; --round: 1.35; --sx: 0; --sy: 1.5; --sb: 4.5;
+  --radius-sm: 12px; --radius-md: 20px; --radius-lg: 30px; --glass-blur: 22px;
+}
+:root[data-ui='glass'][data-contrast='normal'] {
+  --line: color-mix(in srgb, var(--text-1) 26%, transparent);
+  --shadow-ink: color-mix(in srgb, var(--deep) 17%, transparent);
+  --shadow-fixed: color-mix(in srgb, var(--deep) 17%, transparent);
+  --glass-fill: color-mix(in srgb, var(--surface) 58%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 26%, transparent);
+}
+:root.dark[data-ui='glass'][data-contrast='normal'] {
+  --line: color-mix(in srgb, var(--text-1) 24%, transparent);
+  --shadow-ink: rgb(0 0 0 / 0.34);
+  --shadow-fixed: rgb(0 0 0 / 0.34);
+}
+:root[data-ui='glass'] .card-solid {
+  background: color-mix(in srgb, var(--surface) 66%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+}
+:root[data-ui='glass'] :is(.btn, .icon-btn, .chip, .sticker) { border-radius: 999px; }
+/* A bright rim along the top edge, as light catches the lip of a lens */
+:root[data-ui='glass'] :is(.btn, .chip, .sticker, .card-solid, .panel) {
+  box-shadow:
+    0 8px 26px var(--shadow-ink),
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(255 255 255 / 0.14);
+}
+:root.dark[data-ui='glass'] :is(.card-solid, .panel, .chip) {
+  box-shadow: 0 8px 26px var(--shadow-ink), inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+:root[data-ui='glass'] .panel { background: color-mix(in srgb, var(--surface) 90%, transparent); }
+/* The menus' fixed top row frosts what scrolls beneath it */
+:root[data-ui='glass'] .menu-panel > .sticky { background: transparent; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+
+/* ── Retrofuturism ── */
+:root[data-ui='retro'] { --edge: 0.7; --sx: 0; --sy: 0; --sb: 3.2; --round: 0.8; --radius-md: 4px 18px; --radius-lg: 4px 28px; }
+:root[data-ui='retro'][data-contrast='normal'] {
+  --line: color-mix(in srgb, var(--accent-ink) 78%, var(--text-1));
+  --shadow-ink: color-mix(in srgb, var(--violet) 48%, transparent);
+  --shadow-fixed: color-mix(in srgb, var(--violet) 48%, transparent);
+  --glass-fill: color-mix(in srgb, var(--surface) 82%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 62%, transparent);
+}
+:root.dark[data-ui='retro'][data-contrast='normal'] {
+  --shadow-ink: color-mix(in srgb, var(--magenta) 62%, transparent);
+  --shadow-fixed: color-mix(in srgb, var(--magenta) 62%, transparent);
+}
+:root[data-ui='retro'] .btn { border-radius: 4px 16px; letter-spacing: 0.02em; }
+:root[data-ui='retro'] .icon-btn { border-radius: 4px 12px; }
+:root[data-ui='retro'] :is(.chip, .sticker) { border-radius: 3px 10px; }
+/* Scan lines on glass surfaces, in place of the soft highlight */
+:root[data-ui='retro'] .glass::before {
+  background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent-ink) 9%, transparent) 0 1px, transparent 1px 4px);
+  mix-blend-mode: normal; opacity: 1;
+}
+:root[data-ui='retro'] .display:not(.outline-text) { text-shadow: 0.035em 0.035em 0 color-mix(in srgb, var(--cyan) 55%, transparent); }
+:root[data-ui='retro'][data-font-style='sans'] .display { font-family: 'Space Grotesk Variable', var(--font-sans); letter-spacing: -0.02em; font-weight: 700; }
+
+/* ── Retro film ── */
+:root[data-ui='film'] { --edge: 0.5; --round: 0.3; --sx: 0; --sy: 0.7; --sb: 2.4; --radius-sm: 2px; --radius-md: 3px; --radius-lg: 5px; }
+:root[data-ui='film'][data-contrast='normal'] {
+  --line: color-mix(in srgb, var(--text-1) 55%, transparent);
+  --shadow-ink: color-mix(in srgb, var(--deep) 30%, transparent);
+  --shadow-fixed: color-mix(in srgb, var(--deep) 30%, transparent);
+  --glass-fill: color-mix(in srgb, var(--surface) 90%, transparent);
+  --glass-fill-2: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+:root.dark[data-ui='film'][data-contrast='normal'] { --shadow-ink: rgb(0 0 0 / 0.55); --shadow-fixed: rgb(0 0 0 / 0.55); }
+:root[data-ui='film'] :is(.btn, .icon-btn, .chip) { border-radius: 3px; }
+:root[data-ui='film'] .glass::before { opacity: 0.25; }
+:root[data-ui='film'][data-font-style='sans'] .display { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; }
+
+/* Blurred shadows in solid black would smother high contrast */
+:root:is([data-ui='glass'], [data-ui='retro'], [data-ui='film'])[data-contrast='high'] { --shadow-ink: rgb(0 0 0 / 0.3); --shadow-fixed: rgb(0 0 0 / 0.3); }
+
+/* Soft shadows have no edge to press into, so buttons lift and settle instead */
+:root:is([data-ui='glass'], [data-ui='retro'], [data-ui='film']) :is(.btn, .icon-btn, .brutal-hover):hover { transform: translateY(-2px); }
+:root:is([data-ui='glass'], [data-ui='retro'], [data-ui='film']) :is(.btn, .icon-btn, .brutal-hover):active { transform: scale(0.97); }
+
+/* ── Scenery (components/StyleScene.jsx), always behind the content ── */
+.scene-retro, .scene-film { position: absolute; inset: 0; overflow: hidden; }
+.scene-sun {
+  position: absolute; left: 50%; bottom: 24%; width: min(46vw, 420px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; opacity: 0.4;
+  background: linear-gradient(var(--amber), var(--magenta) 70%);
+  -webkit-mask-image: linear-gradient(#000 46%, transparent 46% 48%, #000 48% 56%, transparent 56% 59%, #000 59% 66%, transparent 66% 70%, #000 70% 76%, transparent 76%);
+  mask-image: linear-gradient(#000 46%, transparent 46% 48%, #000 48% 56%, transparent 56% 59%, #000 59% 66%, transparent 66% 70%, #000 70% 76%, transparent 76%);
+}
+.scene-floor {
+  position: absolute; inset: 66% 0 0; overflow: hidden; perspective: 260px; perspective-origin: 50% 0; border-top: 1.5px solid var(--magenta); opacity: 0.5;
+  -webkit-mask-image: linear-gradient(#000, rgb(0 0 0 / 0.35)); mask-image: linear-gradient(#000, rgb(0 0 0 / 0.35));
+}
+.scene-floor > i {
+  position: absolute; inset: -64px -60% -100%; transform-origin: 50% 64px; transform: rotateX(62deg);
+  background:
+    repeating-linear-gradient(90deg, var(--magenta) 0 1.5px, transparent 1.5px 64px) 50% 0,
+    repeating-linear-gradient(0deg, var(--magenta) 0 1.5px, transparent 1.5px 64px);
+  animation: scene-floor 3.2s linear infinite;
+}
+@keyframes scene-floor { to { transform: rotateX(62deg) translateY(64px); } }
+
+.scene-leak {
+  position: absolute; inset: 0; opacity: 0.5; animation: scene-leak 14s ease-in-out infinite alternate;
+  background: radial-gradient(60vw 90vh at 104% 12%, rgb(255 120 40 / 0.6), transparent 70%), radial-gradient(40vw 60vh at -6% 92%, rgb(255 190 70 / 0.5), transparent 70%);
+}
+@keyframes scene-leak { to { opacity: 0.22; } }
+.scene-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 52%, rgb(30 14 4 / 0.34)); }
+.dark .scene-vignette { background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgb(0 0 0 / 0.62)); }
+.scene-grain {
+  position: absolute; inset: -90px; opacity: 0.2; animation: scene-grain 0.9s steps(1) infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes scene-grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-48px, 30px); } 40% { transform: translate(36px, -52px); } 60% { transform: translate(-22px, -36px); } 80% { transform: translate(54px, 44px); } }
+.scene-scratch { position: absolute; top: 0; bottom: 0; left: 31%; width: 1px; background: var(--text-1); opacity: 0; animation: scene-scratch 7s steps(1) infinite; }
+@keyframes scene-scratch { 0% { opacity: 0; } 62% { opacity: 0.22; left: 31%; } 64% { opacity: 0; } 81% { opacity: 0.16; left: 72%; } 82.5% { opacity: 0; } }
+/* Film edges with sprocket holes, where the page has empty margins to spare */
+.scene-strip { display: none; position: absolute; top: 0; bottom: 0; left: 0; width: 34px; background: #17120d; opacity: 0.92; }
+.scene-strip::before {
+  content: ''; position: absolute; inset: 0 9px;
+  background: repeating-linear-gradient(transparent 0 9px, #efe3cd 9px 31px, transparent 31px 40px);
+}
+.scene-strip-right { left: auto; right: 0; }
+@media (min-width: 1400px) { .scene-strip { display: block; } }
+
+/* ── Style picker: a small card drawn in each style ── */
+.ui-demo { position: relative; display: block; height: 104px; overflow: hidden; border-radius: 10px; background: var(--bg); }
+.ui-demo > b { position: absolute; left: 50%; top: 50%; width: 118px; height: 62px; transform: translate(-50%, -50%); background: var(--surface); }
+.ui-demo > b::before { content: 'Aa'; position: absolute; left: 11px; top: 6px; font-size: 20px; line-height: 1.3; font-weight: 800; color: var(--text-1); }
+.ui-demo > b::after { content: ''; position: absolute; left: 11px; bottom: 10px; width: 46px; height: 13px; background: var(--violet); }
+.ui-demo[data-demo='brutal'] > b { border: 2.5px solid var(--text-1); border-radius: 10px; box-shadow: 5px 5px 0 0 var(--text-1); }
+.ui-demo[data-demo='brutal'] > b::after { border: 2px solid var(--text-1); border-radius: 5px; }
+.ui-demo[data-demo='glass'] { background: radial-gradient(circle at 24% 30%, var(--violet), transparent 46%), radial-gradient(circle at 78% 72%, var(--teal), transparent 50%), var(--bg); }
+.ui-demo[data-demo='glass'] > b { border: 1px solid rgb(255 255 255 / 0.5); border-radius: 18px; background: color-mix(in srgb, var(--surface) 55%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 8px 20px rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.6); }
+.ui-demo[data-demo='glass'] > b::after { border-radius: 99px; }
+.ui-demo[data-demo='retro'] { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--magenta) 45%, transparent) 62% 63.5%, transparent 63.5%), repeating-linear-gradient(90deg, transparent 0 15px, color-mix(in srgb, var(--magenta) 30%, transparent) 15px 16px), radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--amber) 80%, transparent) 0 38px, transparent 39px), var(--bg); }
+.ui-demo[data-demo='retro'] > b { border: 1.5px solid var(--accent-ink); border-radius: 3px 18px; box-shadow: 0 0 16px var(--magenta); }
+.ui-demo[data-demo='retro'] > b::before { font-family: 'Space Grotesk Variable', sans-serif; text-shadow: 1.5px 1.5px 0 var(--cyan); }
+.ui-demo[data-demo='retro'] > b::after { border-radius: 2px 7px; }
+.ui-demo[data-demo='film'] { background: linear-gradient(100deg, transparent 50%, rgb(255 130 50 / 0.5)), var(--bg); }
+.ui-demo[data-demo='film']::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 18px; background: repeating-linear-gradient(transparent 0 5px, #efe3cd 5px 15px, transparent 15px 20px) 5px 0 / 8px 100% no-repeat, #17120d; }
+.ui-demo[data-demo='film'] > b { border: 1px solid color-mix(in srgb, var(--text-1) 45%, transparent); border-radius: 2px; box-shadow: 0 4px 14px rgb(0 0 0 / 0.3); }
+.ui-demo[data-demo='film'] > b::before { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; }
+
+/* Tablets: whoever picks glass gets real blur; phones keep the lighter fill */
+@media (pointer: coarse) and (min-width: 700px) {
+  :root[data-ui='glass'][data-contrast='normal'] .glass { -webkit-backdrop-filter: blur(14px) saturate(170%) !important; backdrop-filter: blur(14px) saturate(170%) !important; }
+}
+@media (pointer: coarse) and (max-width: 699px) {
+  :root[data-ui='glass'][data-contrast='normal'] { --glass-fill: color-mix(in srgb, var(--surface) 88%, transparent); --glass-fill-2: color-mix(in srgb, var(--surface) 74%, transparent); }
+  :root[data-ui='glass'] .card-solid { background: color-mix(in srgb, var(--surface) 88%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .scene-scratch { display: none; } }
+@media (prefers-reduced-transparency: reduce) { :root[data-ui='glass'] :is(.card-solid, .panel) { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }

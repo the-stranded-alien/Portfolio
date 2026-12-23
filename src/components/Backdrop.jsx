@@ -3,6 +3,7 @@ import { animate, createAnimatable, createTimeline, utils } from 'animejs';
 import { prefersReduced } from '../lib/motion';
 import FloatingShapes from './FloatingShapes';
 import Ripples from './Ripples';
+import StyleScene from './StyleScene';
 
 // Aurora / mesh backdrop (Promptuary marketing style) that gives the liquid
 // glass something vivid to refract, plus the floating shapes and a light beam
@@ -98,6 +99,7 @@ export default function Backdrop() {
           />
         ))}
       </div>
+      <StyleScene />
       {/* Dot grid that ripples like water */}
       <Ripples />
       {!lite && (

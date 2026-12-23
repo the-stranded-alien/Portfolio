@@ -26,7 +26,7 @@ const CATEGORY_META = [
   { key: 'Courses', label: 'Free courses', blurb: 'Learn AI & engineering', Icon: School, chip: 'bg-magenta text-white' },
 ];
 
-const PANEL_WIDTH = 560;
+const PANEL_WIDTH = 640; // same as View settings
 const GAP = 10;
 const MARGIN = 12;
 
@@ -89,10 +89,14 @@ export function PromptuaryAppsPopover({
   const measure = useCallback(() => {
     const el = anchorRef.current;
     if (!el) return;
-    const r = el.getBoundingClientRect();
+    // In the header the panel hangs from the bar itself, exactly where View settings opens
+    const bar = el.closest('nav');
+    const box = (bar || el).getBoundingClientRect();
+    const edge = bar?.clientLeft || 0; // View settings sits inside the bar's border
+    const r = { left: box.left + edge, right: box.right - edge, top: box.top + edge, bottom: box.bottom - edge, width: box.width - edge * 2 };
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const width = Math.min(PANEL_WIDTH, vw - MARGIN * 2);
+    const width = Math.min(PANEL_WIDTH, vw - MARGIN * 2, bar ? r.width : Infinity);
 
     let left;
     if (align === 'right') left = r.right - width;
@@ -150,7 +154,7 @@ export function PromptuaryAppsPopover({
         width: pos.width,
         maxHeight: pos.maxHeight,
       } : { opacity: 0, pointerEvents: 'none' }}
-      className="scroll-slim fixed z-[70] overflow-y-auto rounded-2xl border-[2.5px] border-line bg-[color:var(--surface)] p-3.5 text-ink-1 shadow-[7px_7px_0_var(--shadow-ink)]"
+      className="panel menu-panel scroll-slim fixed z-[70] overflow-y-auto overscroll-contain rounded-2xl border-[2.5px] border-line bg-[color:var(--surface)] p-3.5 text-ink-1 shadow-[7px_7px_0_var(--shadow-ink)]"
     >
       <div className="sticky -top-3.5 z-10 -mt-3.5 mb-3 flex items-center justify-between gap-3 border-b-2 border-line/15 bg-[color:var(--surface)] px-1 pb-2.5 pt-3.5">
         <div className="flex items-center gap-2.5">
@@ -262,7 +266,7 @@ export function PromptuaryAppsModal({ apps = [], onClose }) {
       />
       <div
         ref={sheetRef}
-        className="relative flex max-h-[86vh] w-full max-w-4xl flex-col overflow-hidden rounded-[24px] border-[3px] border-line bg-[color:var(--surface)] text-ink-1 shadow-[10px_10px_0_var(--shadow-ink)]"
+        className="panel relative flex max-h-[86vh] w-full max-w-4xl flex-col overflow-hidden rounded-[24px] border-[3px] border-line bg-[color:var(--surface)] text-ink-1 shadow-[10px_10px_0_var(--shadow-ink)]"
       >
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b-[2.5px] border-line bg-violet px-5 py-4 text-white sm:px-6">

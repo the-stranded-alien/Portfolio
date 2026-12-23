@@ -133,7 +133,7 @@ export default function CommandPalette({ data, initial, onReady, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Search the portfolio"
-        className="relative flex max-h-[72vh] w-full max-w-[620px] flex-col overflow-hidden rounded-[22px] border-[3px] border-line bg-[color:var(--surface)] shadow-[10px_10px_0_var(--shadow-ink)]"
+        className="panel relative flex max-h-[72vh] w-full max-w-[620px] flex-col overflow-hidden rounded-[22px] border-[3px] border-line bg-[color:var(--surface)] shadow-[10px_10px_0_var(--shadow-ink)]"
       >
         <div className="flex items-center gap-3 border-b-[3px] border-line px-4 py-3 sm:px-5">
           <Search size={20} className="shrink-0 text-ink-2" />
