@@ -6,14 +6,15 @@ import { prefersReduced } from '../lib/motion';
 import { rankResults } from '../lib/search';
 import { SECTIONS } from '../lib/sections';
 import { useTheme } from '../contexts/ThemeContext';
+import { useTour } from '../contexts/TourContext';
 import {
-  ArrowRight, Book, Calendar, Certificate, Code, Copy, Cube, Download, Github, Home, LinkedIn, Moon, Search, Sparkles, Sun, SunDim,
+  ArrowRight, Book, Calendar, Certificate, Code, Copy, Cube, Download, Github, Home, LinkedIn, Moon, Refresh, Search, Sparkles, Sun, SunDim,
 } from './icons';
 
 const TOPMATE = 'https://topmate.io/sahil_gupta_1611/';
 const PROMPTUARY = 'https://promptuary.in/';
 
-function buildItems(data, { setTheme, email }) {
+function buildItems(data, { setTheme, resetTour, email }) {
   const items = [];
   SECTIONS.forEach((s) => items.push({
     group: 'Pages', id: `p${s.path}`, label: s.name, sub: s.blurb, to: s.path,
@@ -26,6 +27,7 @@ function buildItems(data, { setTheme, email }) {
     { group: 'Actions', id: 'a-li', label: 'LinkedIn', sub: 'Open profile', href: data.personal.social.linkedin, Icon: LinkedIn, color: '#1ec8ff' },
     { group: 'Actions', id: 'a-gh', label: 'GitHub', sub: 'Open profile', href: data.personal.social.github, Icon: Github, color: '#6a1bff' },
     { group: 'Actions', id: 'a-pr', label: 'Promptuary', sub: 'What I am building', href: PROMPTUARY, Icon: Sparkles, color: '#ff4d4f' },
+    { group: 'Actions', id: 'a-tour', label: 'Restart tour', sub: 'Reset explored sections', run: () => resetTour(), note: 'Tour reset', Icon: Refresh, color: '#00c49a', keep: true },
     { group: 'Actions', id: 't-light', label: 'Theme: Light', sub: 'Switch colours', run: () => setTheme('light'), Icon: Sun, color: '#ffb000', keep: true },
     { group: 'Actions', id: 't-dim', label: 'Theme: Paper', sub: 'Switch colours', run: () => setTheme('dim'), Icon: SunDim, color: '#ffb000', keep: true },
     { group: 'Actions', id: 't-dark', label: 'Theme: Dark', sub: 'Switch colours', run: () => setTheme('dark'), Icon: Moon, color: '#6a1bff', keep: true },
@@ -55,6 +57,7 @@ const GROUP_ORDER = ['Pages', 'Actions', 'Projects', 'Skills', 'Certifications',
 export default function CommandPalette({ data, initial, onReady, onClose }) {
   const navigate = useNavigate();
   const { setTheme } = useTheme();
+  const { resetTour } = useTour();
   const [q, setQ] = useState(() => initial?.current || '');
   const [sel, setSel] = useState(0);
   const [note, setNote] = useState('');
@@ -63,7 +66,7 @@ export default function CommandPalette({ data, initial, onReady, onClose }) {
   const back = useRef(null);
   const list = useRef(null);
   const email = data.personal.email;
-  const all = useMemo(() => buildItems(data, { setTheme, email }), [data, setTheme, email]);
+  const all = useMemo(() => buildItems(data, { setTheme, resetTour, email }), [data, setTheme, resetTour, email]);
 
   const results = useMemo(() => rankResults(all, q, GROUP_ORDER), [q, all]);
 
@@ -102,7 +105,7 @@ export default function CommandPalette({ data, initial, onReady, onClose }) {
     }
     if (typeof item.run === 'function') {
       item.run();
-      setNote(`${item.label.replace('Theme: ', '')} theme on`);
+      setNote(item.note || `${item.label.replace('Theme: ', '')} theme on`);
       if (item.keep) return;
     }
     if (item.href) window.open(item.href, '_blank', 'noopener,noreferrer');

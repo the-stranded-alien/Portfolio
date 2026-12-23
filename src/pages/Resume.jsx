@@ -194,14 +194,20 @@ function PrintButtons({ onPick }) {
 // On the resume, a certificate programme (the IIT Roorkee PGP) is listed under certifications,
 // next to headline exams such as AWS Solutions Architect
 const resumeEducation = (d) => (d.education || []).filter((e) => e.resumeAs !== 'certification');
-const resumeCerts = (d) => [
-  ...(d.certifications || []).filter((c) => c.featured).map((c) => ({
-    key: `c${c.id}`, title: c.title, by: c.institute, when: c.date, note: c.score ? `Score ${c.score}/${c.scoreMax}` : '',
-  })),
-  ...(d.education || []).filter((e) => e.resumeAs === 'certification').map((e) => ({
-    key: `e${e.id}`, title: [e.degree.replace(/^Post Graduation Program \(PGP\)$/, 'PGP'), e.field].filter(Boolean).join(', '), by: short(e.institution), when: `${e.startDate} – ${e.endDate}`, note: '',
-  })),
-];
+const resumeCerts = (d) => {
+  const featured = (d.certifications || []).filter((c) => c.featured);
+  const seenLinks = new Set(featured.map((c) => c.certificateLink).filter(Boolean));
+  return [
+    ...featured.map((c) => ({
+      key: `c${c.id}`, title: c.title, by: c.institute, when: c.date, note: c.score ? `Score ${c.score}/${c.scoreMax}` : '',
+    })),
+    ...(d.education || [])
+      .filter((e) => e.resumeAs === 'certification' && !(e.certificateLink && seenLinks.has(e.certificateLink)))
+      .map((e) => ({
+        key: `e${e.id}`, title: [e.degree.replace(/^Post Graduation Program \(PGP\)$/, 'PGP'), e.field].filter(Boolean).join(', '), by: short(e.institution), when: `${e.startDate} – ${e.endDate}`, note: '',
+      })),
+  ];
+};
 
 // Print-only one-pager: plain black on white, built from the same data as the site.
 // index.css hides everything else when printing.

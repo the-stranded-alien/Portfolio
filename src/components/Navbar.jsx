@@ -134,7 +134,10 @@ export default function Navbar({ personalData, promptuaryApps }) {
                 >
                   {s.name}
                   {visited.has(s.path) && !active && (
-                    <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-teal" aria-label="(visited)" />
+                    <>
+                      <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+                      <span className="sr-only"> (visited)</span>
+                    </>
                   )}
                 </Link>
               );
