@@ -3377,6 +3377,13 @@
     "link": "https://news.promptuary.in/",
     "rss": "https://news.promptuary.in/rss.xml"
   },
+  "research": {
+    "title": "Research",
+    "description": "AI and computing papers, explained in plain words.",
+    "cta": "Read papers",
+    "link": "https://research.promptuary.in/",
+    "rss": "https://research.promptuary.in/rss.xml"
+  },
   "papers": [],
   "resume": {
     "pdfUrl": "/Resume.pdf",

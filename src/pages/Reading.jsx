@@ -4,7 +4,7 @@ import { animate, stagger } from 'animejs';
 import PageHeader from '../components/PageHeader';
 import SitePreviewCard from '../components/SitePreviewCard';
 import { useAnime, revealAll, prefersReduced } from '../lib/motion';
-import { ArrowRight, Book, Brain, Close, Connection, Link as LinkIcon, Mail, Pen, School, Sparkles } from '../components/icons';
+import { ArrowRight, Book, Brain, Close, Connection, Link as LinkIcon, Mail, Notebook, Pen, School, Sparkles } from '../components/icons';
 
 const COURSE_ICONS = { Brain, Connection, School };
 const COURSE_THEMES = [
@@ -179,6 +179,7 @@ export default function Reading({ data }) {
   const books = data.books || [];
   const blogs = data.blogs;
   const newsletter = data.newsletter;
+  const research = data.research;
   const papers = data.papers || [];
   const courses = useMemo(
     () => (data.promptuaryApps || []).filter((a) => a.category === 'Courses'),
@@ -299,13 +300,21 @@ export default function Reading({ data }) {
       {/* 4. Papers */}
       <section className="wrap pb-12" aria-labelledby="papers-h">
         <div className="mb-6">
-          <p className="eyebrow">Reading list</p>
+          <p className="eyebrow">Live on Promptuary</p>
           <h2 id="papers-h" className="mt-1 inline-flex items-center gap-2 text-2xl font-extrabold sm:text-3xl">
             <Book size={24} /> Papers
           </h2>
         </div>
-        {papers.length > 0 ? (
-          <div className="grid gap-4 md:grid-cols-2" data-stagger="up" data-step="60">
+        {research?.link && (
+          <SitePreviewCard
+            item={research}
+            Icon={Notebook}
+            headerClass="bg-cyan"
+            badgeClass="bg-white text-[#120d2b]"
+          />
+        )}
+        {papers.length > 0 && (
+          <div className="mt-6 grid gap-4 md:grid-cols-2" data-stagger="up" data-step="60">
             {papers.map((p) => (
               <a
                 key={p.id || p.link || p.title}
@@ -326,18 +335,6 @@ export default function Reading({ data }) {
                 {p.description && <p className="mt-2 text-sm leading-relaxed text-ink-2">{p.description}</p>}
               </a>
             ))}
-          </div>
-        ) : (
-          <div className="card flex flex-col items-center justify-center gap-4 p-8 text-center sm:p-10" data-reveal="pop">
-            <span data-wiggle className="grid h-16 w-16 place-items-center rounded-2xl border-[2.5px] border-line bg-amber text-[#120d2b] shadow-[4px_4px_0_var(--shadow-ink)]">
-              <Book size={30} />
-            </span>
-            <div>
-              <h3 className="text-2xl font-extrabold">Papers I&apos;ve read</h3>
-              <p className="mt-1 max-w-md text-ink-2">
-                Nothing listed yet — I&apos;ll be adding the research papers I&apos;ve read and my notes on them here.
-              </p>
-            </div>
           </div>
         )}
       </section>
