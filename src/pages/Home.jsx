@@ -393,7 +393,7 @@ export default function Home({ data }) {
   return (
     <div ref={root} className="page">
       {/* ── Hero ── */}
-      <section className="wrap grid min-h-[100svh] items-center gap-10 pb-12 pt-28 sm:gap-12 sm:pb-16 sm:pt-32 lg:grid-cols-[1.25fr_1fr] lg:pt-28">
+      <section className="wrap grid min-h-[100svh] items-center gap-10 pb-12 pt-28 sm:gap-12 sm:pb-16 sm:pt-32 lg:grid-cols-[1.25fr_1fr] lg:pt-28 xl:grid-cols-[1.42fr_1fr]">
         <div className="relative">
           <div data-hero className="mb-6 flex flex-wrap items-center gap-3">
             <span className="sticker bg-teal"><Pin size={14} /> {personal.location?.split(',')[0]}</span>
@@ -404,8 +404,8 @@ export default function Home({ data }) {
             <span ref={last} className="block text-magenta dark:text-accent-ink" style={{ opacity: introDone ? undefined : 0 }}>{lineB}</span>
           </h1>
           <div data-hero className="mt-5 sm:mt-6">
-            <p className="text-[clamp(1.2rem,5.6vw,1.6rem)] font-extrabold leading-tight tracking-tight text-ink-1 sm:text-4xl lg:text-[1.75rem] xl:text-[2.15rem]">{jobTitle}</p>
-            {work[0]?.company && <p className="mt-1.5 text-xl font-bold leading-snug text-accent-ink sm:text-[1.7rem]">{work[0].company}</p>}
+            <p className="text-balance text-[clamp(1.44rem,6.72vw,1.92rem)] font-extrabold leading-tight tracking-[-0.035em] text-ink-1 sm:text-[2.7rem] lg:text-[2.1rem] xl:text-[2.58rem]">{jobTitle}</p>
+            {work[0]?.company && <p className="mt-1.5 text-2xl font-bold leading-snug text-accent-ink sm:text-[2.04rem]">{work[0].company}</p>}
           </div>
           {otherTitles.map((t) => (
             <p key={t} data-hero className="mt-7 text-xl font-bold leading-snug tracking-tight text-ink-2 sm:mt-9 sm:text-[1.7rem]">{t}</p>
