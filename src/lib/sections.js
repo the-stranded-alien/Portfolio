@@ -8,7 +8,7 @@ export const SECTIONS = [
   { name: 'Skills', desc: '238 skills across 11 areas, from agentic AI and backend systems to cloud, security and data, each marked by how well Sahil Gupta knows it.', hex: '#00c49a', path: '/skills', num: '04', color: 'var(--teal)', blurb: 'What I use' },
   { name: 'Projects', desc: 'Projects Sahil Gupta has built: Promptuary, voice agents, agentic platforms and microservices, with the stack and highlights of each.', hex: '#1ec8ff', path: '/projects', num: '05', color: 'var(--cyan)', blurb: 'What I built' },
   { name: 'Certifications', desc: 'Certifications earned by Sahil Gupta: six from Anthropic on Claude, plus Databricks, MongoDB, system design and DSA, and the AWS certifications planned next.', hex: '#6a1bff', path: '/certifications', num: '06', color: 'var(--violet)', blurb: 'What I earned' },
-  { name: 'Reading', desc: 'Blogs, a daily newsletter, free courses, books and papers from Sahil Gupta on engineering, systems and AI.', hex: '#ff2d95', path: '/reading', num: '07', color: 'var(--magenta)', blurb: 'What I read' },
+  { name: 'Library', desc: 'Blogs, a daily newsletter, free courses, books and papers from Sahil Gupta on engineering, systems and AI.', hex: '#ff2d95', path: '/reading', num: '07', color: 'var(--magenta)', blurb: 'What I write & read' },
   { name: 'Resume', desc: "Sahil Gupta's one-page resume: experience, skills and education, with a PDF to download.", hex: '#ffb000', path: '/resume', num: '08', color: 'var(--amber)', blurb: 'The one-pager' },
 ];
 

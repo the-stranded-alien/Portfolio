@@ -45,12 +45,12 @@ function buildItems(data, { setTheme, email }) {
     group: 'Certifications', id: `c${c.id}`, label: c.title, sub: c.institute || 'Certificate', to: '/certifications', Icon: Certificate, color: '#6a1bff',
   }));
   (data.books || []).forEach((b) => items.push({
-    group: 'Reading', id: `b${b.id}`, label: b.title, sub: b.author, to: '/reading', Icon: Book, color: '#ff2d95',
+    group: 'Library', id: `b${b.id}`, label: b.title, sub: b.author, to: '/reading', Icon: Book, color: '#ff2d95',
   }));
   return items;
 }
 
-const GROUP_ORDER = ['Pages', 'Actions', 'Projects', 'Skills', 'Certifications', 'Reading'];
+const GROUP_ORDER = ['Pages', 'Actions', 'Projects', 'Skills', 'Certifications', 'Library'];
 
 export default function CommandPalette({ data, initial, onReady, onClose }) {
   const navigate = useNavigate();

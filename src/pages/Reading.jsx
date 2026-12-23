@@ -207,7 +207,7 @@ export default function Reading({ data }) {
   return (
     <div ref={root} className="page">
       <PageHeader
-        title="Reading"
+        title="Library"
         lede="My blogs and daily newsletter, free courses I built, the books on my desk, and papers I'm collecting."
       />
       {open && <OpenBook book={open} i={books.indexOf(open)} onClose={closeBook} />}
