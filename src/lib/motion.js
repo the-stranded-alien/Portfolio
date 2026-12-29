@@ -78,13 +78,18 @@ export function splitIn(el, { delay = 0, step = 28, reduce = false } = {}) {
     return null;
   }
   const split = splitText(el, { chars: { wrap: 'clip' }, words: true });
+  // The wrappers hide each letter until it rises, but a tight box also cuts wide
+  // letters and title shadows. Leave room around it, and drop it once they land.
+  const boxes = split.chars.map((c) => c.parentElement);
+  boxes.forEach((b) => { b.style.overflow = 'visible'; b.style.clipPath = 'inset(-0.3em -0.3em -0.15em)'; });
   utils.set(el, { opacity: 1 });
   animate(split.chars, {
-    y: ['110%', '0%'],
+    y: ['135%', '0%'],
     rotate: [12, 0],
     duration: 900,
     delay: stagger(step, { start: delay }),
     ease: EASE,
+    onComplete: () => boxes.forEach((x) => { x.style.clipPath = 'none'; }),
   });
   return split;
 }
