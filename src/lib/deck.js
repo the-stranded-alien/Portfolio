@@ -29,12 +29,13 @@ export const twoRows = (items, room = 520) => {
 
 // The first clause of a long sentence, for points on a slide
 export const clause = (text, from = 55) => {
+  if (/, etc\.$/.test(text)) return text; // a list of names stays whole
   const cut = text.indexOf(', ', from);
   return (cut === -1 ? text : text.slice(0, cut)).replace(/\.$/, '');
 };
 // What to show of each job, by its place in the job's list of achievements
-const WORK_POINTS = { 'GE HealthCare': [0, 1, 2], 'RevSure AI': [0, 1, 2, 3], 'Rugged Monitoring': [0, 1, 2], 'Beskar Technologies': [0, 1, 2], Finvolv: [2, 1] };
-const ABOUT_POINTS = [5, 3, 4, 6, 7];
+const WORK_POINTS = { 'GE HealthCare': [0, 1], 'AI LINC': [0, 1, 2], 'RevSure AI': [0, 1, 3], 'Rugged Monitoring': [0, 1, 2], 'Beskar Technologies': [0, 1, 2], Finvolv: [2, 1] };
+const ABOUT_POINTS = [5, 3, 4, 7, 8];
 const plain = (name) => name.replace(/ ?\[.*\]/, '').replace('Institute of Information Technology', 'Institute (JIIT)');
 const span = ({ startDate, endDate }) => `${startDate} – ${endDate}`;
 const years = (item) => span(item).replace(/[A-Z][a-z]+ (?=\d{4})/g, '').replace(/^(\d{4}) – \1$/, '$1');
@@ -58,11 +59,11 @@ export const deckSlides = (data) => {
     link: p.demo ? bare(p.demo) : 'View on GitHub',
   }));
   const job = (w, i) => ({
-    company: w.company, position: w.position, dates: span(w), place: w.location?.split(',')[0], logo: w.logo, href: w.website, fill: ['violet', 'coral', 'teal', 'amber', 'cyan'][i % 5],
+    company: w.company, position: w.position, dates: span(w), place: w.location?.split(',')[0], logo: w.logo, href: w.website, fill: ['violet', 'coral', 'teal', 'amber', 'cyan', 'magenta'][i % 6],
     // Team size is told once, as a total, on Home and About
     headlines: (w.headlines || []).filter((x) => !/engineers/.test(x.label)),
     points: (WORK_POINTS[w.company] || [0, 1, 2]).map((n) => w.achievements[n]).filter(Boolean).map((t) => clause(t)),
-    tags: twoRows(w.technologies.map((name) => ({ name })), i < 2 ? 500 : 310).map((t) => t.name),
+    tags: twoRows(w.technologies.map((name) => ({ name })), 310).map((t) => t.name),
   });
   const jobs = work.map(job);
   const school = (e) => ({ degree: e.degree, field: e.field, institution: plain(e.institution), dates: span(e), years: years(e), gpa: e.gpa, logo: e.logo, highlights: (e.highlights || []).slice(0, 3), soon: /expected/.test(e.endDate) });
@@ -92,9 +93,10 @@ export const deckSlides = (data) => {
       ],
     },
     { id: 'now', path: '/', job: jobs[0], bio: personal.bio, stats: STATS },
-    { id: 'about', path: '/about', heading: 'Who I am', lines: about.description.split(/(?<=\.) /), points: ABOUT_POINTS.map((n) => about.highlights[n]).filter(Boolean).map((t) => (t.length > 150 ? clause(t) : t)), interests: about.interests },
-    { id: 'work', path: '/work', layout: 'work', heading: 'Where I shipped', jobs: jobs.slice(0, 2) },
-    { id: 'work-2', path: '/work', layout: 'work', heading: 'Earlier roles', jobs: jobs.slice(2, 5) },
+    { id: 'about', path: '/about', heading: 'Who I am', // The teaching line is left to the highlights beside it
+      lines: about.description.split(/(?<=\.) /).filter((t) => !/AI LINC/.test(t)), points: ABOUT_POINTS.map((n) => about.highlights[n]).filter(Boolean).map((t) => (t.length > 150 ? clause(t) : t)), interests: about.interests },
+    { id: 'work', path: '/work', layout: 'work', heading: 'Where I shipped', jobs: jobs.slice(0, 3) },
+    { id: 'work-2', path: '/work', layout: 'work', heading: 'Earlier roles', jobs: jobs.slice(3) },
     { id: 'education', path: '/education', heading: 'What I studied', degrees, schools: education.filter((e) => /CBSE/.test(e.degree)).map(school) },
     {
       id: 'skills', path: '/skills',

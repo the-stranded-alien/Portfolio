@@ -49,6 +49,15 @@ describe('pack', () => {
     expect([a.row, b.row]).toEqual([0, 0]);
   });
 
+  it('keeps an ongoing role whole and stacks a second one under it', () => {
+    const main = { from: 2026.5, to: 2027, now: true };
+    const side = { from: 2026 + 11 / 12, to: 2027, now: true };
+    expect(pack([main, side])).toBe(2);
+    expect([main.to, main.row, side.row]).toEqual([2027, 0, 1]);
+    const sameMonth = { from: 2026.5, to: 2026 + 11 / 12, now: true };
+    expect(pack([sameMonth, { ...side, to: side.from }])).toBe(2);
+  });
+
   it('stacks study that genuinely overlaps', () => {
     const bits = role('January 2024', 'December 2025');
     const iitr = role('May 2025', 'April 2026');

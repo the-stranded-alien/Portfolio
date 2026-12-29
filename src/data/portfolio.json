@@ -32,7 +32,7 @@
       "id": "teach",
       "kicker": "Open to teach",
       "title": "Mentor, instructor or TA",
-      "text": "Part-time roles teaching what I build every day: agentic AI, backend engineering and system design.",
+      "text": "Part-time roles teaching what I build every day: agentic AI, backend engineering and system design. Currently a freelance AI trainer with AI LINC.",
       "tags": [
         "1:1 mentorship",
         "Part-time instructor",
@@ -81,7 +81,7 @@
     }
   ],
   "about": {
-    "description": "I'm a Senior Forward Deployed AI Engineer at GE HealthCare with 5+ years of experience building scalable, secure, and AI-driven enterprise platforms across healthcare, SaaS, cloud-native, and distributed systems. My expertise spans Agentic AI, multi-agent architectures, backend and microservices development, and Kubernetes-based infrastructure. I specialize in designing secure authentication and authorization systems (SSO, OAuth, IdP/SP), building high-performance data pipelines, and developing robust third-party integrations. I'm passionate about forward-deployed engineering, collaborating directly with global customers to drive onboarding, data integrations, security integrations, and production adoption of innovative AI solutions.",
+    "description": "I'm a Senior Forward Deployed AI Engineer at GE HealthCare with 5+ years of experience building scalable, secure, and AI-driven enterprise platforms across healthcare, SaaS, cloud-native, and distributed systems. My expertise spans Agentic AI, multi-agent architectures, backend and microservices development, and Kubernetes-based infrastructure. I specialize in designing secure authentication and authorization systems (SSO, OAuth, IdP/SP), building high-performance data pipelines, and developing robust third-party integrations. I'm passionate about forward-deployed engineering, collaborating directly with global customers to drive onboarding, data integrations, security integrations, and production adoption of innovative AI solutions. Alongside this, I teach live AI sessions as a freelance trainer with AI LINC, for clients like Be10X, ADaSci, etc.",
     "highlights": [
       "Pioneered agentic AI features by integrating LLM-based intelligent agents into workflows, automating repetitive tasks and improving customer productivity",
       "Built Model Context Protocol (MCP) server and designed multi-agent systems for complex workflow automation with intelligent task delegation",
@@ -90,7 +90,8 @@
       "Engineered scalable Kubernetes-based systems achieving 40% cost efficiency improvements through intelligent workload management",
       "Led and managed 25+ engineers across roles, providing technical mentorship and overseeing project delivery",
       "Built privacy-compliant analytics service with cookieless tracking, enabling real-time user behavior monitoring across customer websites",
-      "Holds M.Tech in Cloud Computing from BITS Pilani and Post Graduation in GenAI & Agentic AI from IIT Roorkee, complementing 5+ years of hands-on engineering experience at companies like GE HealthCare and RevSure AI"
+      "Holds M.Tech in Cloud Computing from BITS Pilani and Post Graduation in GenAI & Agentic AI from IIT Roorkee, complementing 5+ years of hands-on engineering experience at companies like GE HealthCare and RevSure AI",
+      "Teaches live generative AI and prompt engineering sessions as a freelance AI trainer with AI LINC, for clients like Be10X, ADaSci, etc."
     ],
     "interests": [
       "Agentic AI & Generative AI",
@@ -153,6 +154,38 @@
         "Enabling local inference with small language models (SLMs) to keep sensitive healthcare data on-premises while meeting latency and cost requirements."
       ],
       "technologies": ["AI/ML", "Agentic AI", "Forward Deployed Engineering", "Healthcare Technology", "Enterprise AI", "AI Observability", "LLM Evals", "Small Language Models (SLMs)", "Local Inference", "AWS"]
+    },
+    {
+      "id": 5,
+      "company": "AI LINC",
+      "headlines": [
+        {
+          "value": "Live",
+          "label": "instructor-led AI sessions, online"
+        },
+        {
+          "value": "GenAI",
+          "label": "and prompt engineering, taught hands-on"
+        }
+      ],
+      "position": "Freelance AI Trainer",
+      "location": "Remote, India",
+      "startDate": "December 2026",
+      "endDate": "Present",
+      "level": "",
+      "logo": "/img/work/ailinc.svg",
+      "website": "https://ailinc.in/",
+      "clients": [
+        { "name": "Be10X", "url": "https://be10x.com/" },
+        { "name": "ADaSci", "url": "https://adasci.org/" }
+      ],
+      "description": "Part-time freelance trainer alongside my full-time role, delivering live AI sessions for AI LINC's clients, like Be10X, ADaSci, etc.",
+      "achievements": [
+        "Delivering live, instructor-led online sessions on AI, generative AI and prompt engineering for clients like Be10X, ADaSci, etc.",
+        "Designing and adapting session content to each client's learning objectives, with real-world examples and hands-on exercises.",
+        "Running Q&A and doubt-resolution within each session, so learners can apply what they practise."
+      ],
+      "technologies": ["AI Training", "Generative AI", "Prompt Engineering", "Live Workshops", "Curriculum Design"]
     },
     {
       "id": 1,
@@ -2532,6 +2565,9 @@
   ],
   "skillHighlights": ["AI & Agentic System Design", "Agentic AI", "Multi-Agent Systems", "Model Context Protocol", "LangGraph", "RAG Architectures", "Context Engineering", "LLM Evals", "AI Observability", "LangFuse", "OpenAI, Anthropic, Gemini", "Claude Code", "Python", "Python - FastAPI, Django", "APIs & Microservices", "Distributed Systems", "Multi-Tenant Architecture", "Event Driven Architecture", "PostgreSQL & MySQL", "Kubernetes", "AWS"],
   "skillProof": {
+    "Prompt Engineering": [
+      "AI LINC: taught in live sessions"
+    ],
     "AI & Agentic System Design": [
       "GE HealthCare: agentic AI for healthcare workflows",
       "RevSure AI: multi-agent workflow automation"
@@ -2685,7 +2721,8 @@
       "RevSure AI: 40% cheaper data extraction on Kubernetes"
     ],
     "Team Leadership & Mentoring": [
-      "Rugged Monitoring: led 10+ engineers and interns"
+      "Rugged Monitoring: led 10+ engineers and interns",
+      "AI LINC: live AI training sessions for client learners"
     ],
     "Forward-deployed Engineering": [
       "GE HealthCare: AI with enterprise healthcare customers",
@@ -3387,7 +3424,7 @@
   "papers": [],
   "resume": {
     "pdfUrl": "/Resume.pdf",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-29",
     "sections": {
       "summary": "Senior Forward Deployed AI Engineer with 5+ years of experience building scalable, secure, and AI-driven enterprise platforms across SaaS, cloud-native, and distributed systems. Proven expertise in Agentic AI, multi-agent architectures, AI observability and evaluation, local inference with small language models, backend and microservices development, and Kubernetes-based infrastructure. Strong background in designing secure authentication and authorization systems (SSO, OAuth, IdP/SP), building high-performance data pipelines, and developing robust third-party integrations. Experienced in forward-deployed engineering, collaborating directly with global customers to drive onboarding, data integrations, security integrations, and production adoption. Adept at delivering reliable, privacy-compliant, and highly scalable systems in fast-paced, multi-tenant environments.",
       "highlights": [
@@ -3398,7 +3435,8 @@
         "Architected secure authentication and authorization services implementing SP & IdP-based SSO, Keycloak integration, and API token-based access control for multi-tenant SaaS deployments",
         "Designed and optimized data integrations across 25+ enterprise SaaS platforms, improving data accuracy and reducing sync latency by 30%",
         "Engineered scalable data extraction worker system on Kubernetes with auto-scaling and fault tolerance, achieving 40% cost efficiency improvements",
-        "Led and managed 25+ engineers across roles, providing technical mentorship and overseeing project delivery"
+        "Led and managed 25+ engineers across roles, providing technical mentorship and overseeing project delivery",
+        "Delivering live generative AI and prompt engineering sessions as a freelance AI trainer with AI LINC, for clients like Be10X, ADaSci, etc."
       ]
     }
   }

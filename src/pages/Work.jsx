@@ -158,6 +158,16 @@ export default function Work({ data }) {
 
                   <p className="mt-4 text-[15px] leading-relaxed text-ink-2 sm:mt-6 sm:text-[17px]">{job.description}</p>
 
+                  {job.clients?.length > 0 && (
+                    <p className="mt-4 flex flex-wrap items-center gap-2 text-sm font-bold text-ink-2 sm:text-[15px]">
+                      Clients
+                      {job.clients.map((c) => (
+                        <a key={c.name} href={c.url} target="_blank" rel="noopener noreferrer" className="chip inline-flex items-center gap-1.5">{c.name} <LinkIcon size={13} /></a>
+                      ))}
+                      etc.
+                    </p>
+                  )}
+
                   {job.achievements?.length > 0 && (
                     <Expand label="What I delivered" count={job.achievements.length}>
                       <ul className="mt-5 space-y-3">

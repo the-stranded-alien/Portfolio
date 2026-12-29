@@ -207,7 +207,7 @@ export default function CareerTimeline({ work = [], education = [], certificatio
                       const light = !DARK_FILL.includes(it.color);
                       const narrow = it.to - it.from < 0.9;
                       return (
-                        <li key={it.id} className="absolute" style={{ left: pct(it.from), width: `calc(${pct(it.to)} - ${pct(it.from)})`, top: it.row * 46 }}>
+                        <li key={it.id} className="absolute" style={{ left: pct(it.from), width: `calc(${pct(it.to)} - ${pct(it.from)})`, minWidth: 38, top: it.row * 46 }}>
                           <button
                             type="button"
                             data-bar

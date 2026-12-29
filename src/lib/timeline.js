@@ -22,14 +22,15 @@ export function pack(items) {
   const rows = [];
   items.sort((a, b) => a.from - b.from);
   // A month shared by two back-to-back roles belongs to the new one
+  // (an ongoing role hands nothing over: it keeps running beside the new one)
   items.forEach((it, i) => {
     const next = items[i + 1];
-    if (next && it.to > next.from && it.to - next.from <= 1 / 12 + 0.001) it.to = next.from;
+    if (next && !it.now && it.to > next.from && it.to - next.from <= 1 / 12 + 0.001) it.to = next.from;
   });
   items.forEach((it) => {
     let r = rows.findIndex((end) => end <= it.from + 0.001);
     if (r === -1) { r = rows.length; rows.push(0); }
-    rows[r] = it.to;
+    rows[r] = it.now ? Infinity : it.to;
     it.row = r;
   });
   return Math.max(rows.length, 1);
