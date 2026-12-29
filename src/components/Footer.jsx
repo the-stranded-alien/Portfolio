@@ -88,7 +88,7 @@ export default function Footer({ personalData }) {
         </div>
       </div>
       <div className="wrap mono flex flex-wrap gap-2 border-t-2 border-white/15 py-4 pb-24 text-xs text-white/75 sm:pb-4">
-        <span>© {new Date().getFullYear()} {personalData?.name}</span>
+        <span>© {Math.max(2027, new Date().getFullYear())} {personalData?.name}</span>
       </div>
     </footer>
   );
